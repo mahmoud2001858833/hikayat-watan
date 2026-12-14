@@ -84,8 +84,6 @@ input[type=text],textarea,select{width:100%;background:#FBF6EA;border:1px solid 
 textarea{resize:vertical;min-height:84px}
 .status{font-family:var(--display);font-size:13.5px;padding:4px 10px;border:1px dashed var(--sand-4);display:inline-block;color:var(--ink-2);line-height:1.5}
 .status.on{color:var(--olive);border-color:var(--olive)}
-.code-box{display:grid;gap:8px;padding:14px;background:#FBF6EA;border:1px dashed var(--thread);min-width:0}
-.code-box code{display:block;font-size:12.5px;direction:ltr;text-align:left;word-break:break-all;max-height:88px;overflow:auto;font-family:ui-monospace,Consolas,monospace}
 
 /* العرض السينمائي */
 .film{position:relative;overflow:hidden;background:var(--night);color:#FBF3E4;aspect-ratio:16/9;width:100%;border-radius:2px}
@@ -342,7 +340,6 @@ dialog::backdrop{background:rgba(20,12,8,.62)}
 .final p{color:#D4C5AA}
 .srcs{columns:2;column-gap:28px;padding:0;margin:0;list-style:none;font-size:14px;line-height:1.7}
 .srcs li{break-inside:avoid;margin-bottom:6px}
-.teacher{margin-top:20px;padding:18px;display:grid;gap:10px}
 @media (max-width:760px){.final-grid{grid-template-columns:minmax(0,1fr)}.srcs{columns:1}}
 
 /* صقل شامل */
@@ -529,7 +526,8 @@ section.ch:nth-of-type(even){background:#EFE3D7;box-shadow:0 0 0 100vmax #EFE3D7
 .ch-head p{font-size:17.5px;line-height:1.9;max-width:62ch}
 
 /* الأسطح */
-.panel,.mapbox,.pass,.quiz,.ledger,.ordbox,.game,.qcard,.cine,.memcard,.gcard,.exhibit,.pcard,.stampc,.code-box,.treewrap,.addform,.dlg{border-radius:var(--r)}
+[hidden]{display:none!important}
+.panel,.mapbox,.pass,.quiz,.ledger,.ordbox,.game,.qcard,.cine,.memcard,.gcard,.exhibit,.pcard,.stampc,.treewrap,.addform,.dlg{border-radius:var(--r)}
 .panel,.mapbox,.pass,.quiz,.ledger,.ordbox,.game,.qcard,.memcard{background:var(--sand-2);border:1px solid rgba(110,60,45,.1);box-shadow:var(--shadow)}
 .film,.pstage .viewer{border-radius:16px;overflow:hidden}
 .exhibit,.pcard,.cine{overflow:hidden}
@@ -854,7 +852,7 @@ window.GATE=new Promise(function(done){
   <a class="brand" href="#top">حكاية وطن</a>
   <a class="passchip" id="navPass" href="#passport">جوازي 0/12</a>
   <nav aria-label="أقسام المنصة">
-    <a href="#cinema">السينما</a><a href="#minute">في دقيقة</a><a href="#mapch">الخريطة</a><a href="#quran">في القرآن</a><a href="#piece">قطعة تحكي</a><a href="#museum">المتحف</a><a href="#stitch">زيتونة الحكاية</a><a href="#grandma">اسأل الجدة</a><a href="#quizch">التحدي</a><a href="#order">رتّب الحكاية</a><a href="#guess">مين هاد المعلم؟</a><a href="#fazaa">سجل الفزعة</a><a href="#classesCh">تحدي الصفوف</a>
+    <a href="#cinema">السينما</a><a href="#minute">في دقيقة</a><a href="#mapch">الخريطة</a><a href="#quran">في القرآن</a><a href="#piece">قطعة تحكي</a><a href="#museum">المتحف</a><a href="#stitch">زيتونة الحكاية</a><a href="#grandma">اسأل الجدة</a><a href="#quizch">التحدي</a><a href="#order">رتّب الحكاية</a><a href="#guess">مين هاد المعلم؟</a><a href="#fazaa">سجل الفزعة</a><a href="#classesCh">تحدي الصفوف</a><a href="https://www.afaqalilm.com">آفاق العلم</a>
   </nav>
 </div></div>
 
@@ -908,7 +906,7 @@ window.GATE=new Promise(function(done){
     <button class="btn bigplay" id="mStart" type="button">شغّل الفيلم</button>
   </div>
   <div class="under">
-    <div class="row"><button class="btn ghost small" id="mSave" type="button" hidden>احفظ الفيلم</button><span class="note" id="mSaveMsg" role="status"></span></div>
+    <div class="row"><button class="btn ghost small" id="mSave" type="button">احفظ الفيلم</button><span class="note" id="mSaveMsg" role="status"></span></div>
     <div class="src" id="mSrc"></div>
   </div>
   <p class="note" style="margin-top:6px">المشاهد تصوّرات فنية من عمل الحاسوب، وليست تصويراً حقيقياً.</p>
@@ -959,9 +957,8 @@ window.GATE=new Promise(function(done){
     <label class="f">اسم القطعة<input type="text" id="mTitleIn" maxlength="60" required placeholder="مثال: مهباش جدّي"></label>
     <label class="f">اسم صاحب القطعة والصف<input type="text" id="mByIn" maxlength="40" required placeholder="مثال: أحمد خالد، التاسع"></label>
     <label class="f full">حكايتها<textarea id="mStoryIn" maxlength="500" required placeholder="من أين جاءت؟ من استخدمها؟ وماذا تذكّر العائلة؟"></textarea></label>
-    <label class="f full" id="mPhotoWrap" hidden>صورة القطعة (دون وجوه)<input type="file" id="mPhotoIn" accept="image/*"></label>
+    <label class="f full">صورة القطعة (دون وجوه، اختيارية)<input type="file" id="mPhotoIn" accept="image/*"></label>
     <div class="full row"><button class="btn" type="submit">أضف القطعة واصنع الباركود</button><span class="note" id="mMsg" role="status"></span></div>
-    <div class="full code-box" id="mCode" hidden></div>
   </form>
 </section>
 
@@ -977,7 +974,6 @@ window.GATE=new Promise(function(done){
       <label class="f">ماذا تحكي حبتك؟<input type="text" id="sStory" maxlength="120" placeholder="مثال: زيتونة بيت جدّي في عجلون"></label>
       <button class="btn" id="addStitch" type="button">علّق حبتي على الزيتونة</button>
       <p class="note" id="sMsg" role="status"></p>
-      <div class="code-box" id="sCode" hidden></div>
     </div>
     <div class="gownbox">
       <div class="gowninfo"><div class="top"><span class="gcount" id="gCount"></span><span class="status" id="gStatus"></span></div><div class="gbar"><i id="gBar" style="width:0"></i></div></div>
@@ -1010,11 +1006,11 @@ window.GATE=new Promise(function(done){
         <label class="f">ماذا قالت أو قال؟<textarea id="memText" maxlength="400" required placeholder="اكتب الجواب بكلماتها، وبإذنها."></textarea></label>
         <div class="two"><label class="f">من روى؟<select id="memWho"><option>جدتي</option><option>جدي</option><option>أحد كبار العائلة</option></select></label><label class="f">الصف<select id="memGrade"></select></label></div>
         <p class="note" id="memPlace">اضغط على الخريطة لتحديد المكان.</p>
-        <button class="btn" type="submit">أضف إلى الذاكرة</button><p class="note" id="memMsg" role="status"></p><div class="code-box" id="memCode" hidden></div>
+        <button class="btn" type="submit">أضف إلى الذاكرة</button><p class="note" id="memMsg" role="status"></p>
       </form></div>
     <div class="mapbox"><svg class="jmap" id="memMap" role="group" aria-label="خريطة ذاكرة المدرسة"></svg><div id="memList" style="max-height:340px;overflow:auto"></div></div>
   </div>
-  <details class="how"><summary>كيف تعمل المهمة؟</summary><ol><li>يتغير السؤال تلقائياً كل أسبوع.</li><li>يسأل الطالب أحد كبار عائلته بإذنه، ويكتب الجواب دون أرقام هواتف أو عناوين.</li><li>يضغط على الخريطة في مكان القصة ثم يرسل.</li><li>يراجع المعلم الجواب من لوحته في أسفل الصفحة، ولا يظهر للجميع قبل موافقته.</li><li>كل جواب موافق عليه يصبح نقطة حمراء تفتح حكايته.</li></ol></details>
+  <details class="how"><summary>كيف تعمل المهمة؟</summary><ol><li>يتغير السؤال تلقائياً كل أسبوع.</li><li>يسأل الطالب أحد كبار عائلته بإذنه، ويكتب الجواب دون أرقام هواتف أو عناوين.</li><li>يضغط على الخريطة في مكان القصة ثم يرسل.</li><li>تراجع الإدارة الجواب، ولا يظهر للجميع قبل موافقتها.</li><li>كل جواب موافق عليه يصبح نقطة حمراء تفتح حكايته.</li></ol></details>
 </section>
 
 <section class="ch wrap" id="quizch">
@@ -1051,7 +1047,6 @@ window.GATE=new Promise(function(done){
       <label class="f">الصف<select id="fClass"></select></label>
       <button class="btn" type="submit">دوّن الموقف</button>
       <p class="note" id="fMsg" role="status"></p>
-      <div class="code-box" id="fCode" hidden></div>
     </form>
   </div>
 </section>
@@ -1059,7 +1054,7 @@ window.GATE=new Promise(function(done){
 <section class="ch wrap" id="classesCh" style="position:relative;z-index:1">
   <div class="ch-head"><h2>تحدي الصفوف</h2><p>كل صف يضيء خريطة المدرسة بمشاركته. النقاط للمشاركة فقط، وليست للدرجات.</p></div>
   <div class="memgrid clsgrid"><div class="panel" style="padding:20px"><div class="classes" id="classes"></div><p class="note" id="classEmpty" style="margin-top:10px"></p></div><div class="mapbox"><svg class="jmap" id="clsMap" role="img" aria-label="خريطة تحدي الصفوف"></svg><p class="note" id="clsLit" style="padding:6px 10px;text-align:center"></p></div></div>
-  <details class="how"><summary>كيف تُحسب النقاط؟</summary><ol><li>حبة على الزيتونة: 5 نقاط للصف. جواب موافق عليه في «اسأل الجدة»: 5 نقاط. موقف في سجل الفزعة: 3 نقاط.</li><li>يضيف كل ختم في جواز الطالب نقطة واحدة لصفه، حين تكون له صلاحية السجل المشترك.</li><li>كل 25 نقطة من مجموع المدرسة تضيء محافظة، فالمدرسة كلها تعمل لهدف واحد.</li><li>لا يظهر أي ترتيب بالخسارة أو الفوز، بل تقدم كل صف.</li></ol></details>
+  <details class="how"><summary>كيف تُحسب النقاط؟</summary><ol><li>تُحسب المشاركة بعد الموافقة عليها. حبة على الزيتونة: 5 نقاط للصف. جواب موافق عليه في «اسأل الجدة»: 5 نقاط. موقف في سجل الفزعة: 3 نقاط.</li><li>يضيف كل ختم في جواز الطالب نقطة واحدة لصفه، بعد أن تُعلّق حبته على الزيتونة.</li><li>كل 25 نقطة من مجموع المدرسة تضيء محافظة، فالمدرسة كلها تعمل لهدف واحد.</li><li>لا يظهر أي ترتيب بالخسارة أو الفوز، بل تقدم كل صف.</li></ol></details>
 </section>
 </div>
 
@@ -1071,12 +1066,7 @@ window.GATE=new Promise(function(done){
         <p>تجمع وزارة الثقافة عبر منصة «قصص من الأردن» الوثائق والقصص والشهادات المرتبطة بالسردية الوطنية. ما تجمعه من بيتك يمكن أن يصبح مساهمة حقيقية في توثيقها.</p>
         <p><a href="https://www.jordanianstories.jo" target="_blank" rel="noopener">افتح منصة «قصص من الأردن»</a> · <a href="https://www.albalqatoday.com/article/144331" target="_blank" rel="noopener">اقرأ عن إطلاقها</a></p>
         <p class="note" style="color:#B7A78F">مشروع مدرسي مستلهم من مشروع السردية الأردنية، وليس منصة رسمية تابعة لوزارة الثقافة. تحتاج المعلومات التاريخية إلى مراجعة معلم التاريخ قبل النشر العام.</p>
-        <div class="teacher panel" id="teacher" hidden style="color:var(--ink)">
-          <b id="pendTitle" style="font-family:var(--display);font-weight:500"></b><div id="pendBox"></div>
-          <b style="font-family:var(--display);font-weight:500">لوحة المعلم: إضافة رمز من طالب</b>
-          <textarea id="tCode" aria-label="رمز الطالب" placeholder="الصق هنا الرمز الذي أرسله الطالب"></textarea>
-          <div class="row"><button class="btn small" id="tAdd" type="button">أضف إلى المشترك</button><span class="note" id="tMsg" role="status"></span></div>
-        </div>
+        <p><a href="https://www.afaqalilm.com">ارجع إلى آفاق العلم</a></p>
       </div>
       <details class="srcbox" id="srcBox"><summary>المصادر (<span id="srcN"></span>)</summary><ul class="srcs" id="srcs"></ul></details>
     </div>
@@ -1092,7 +1082,7 @@ window.GATE=new Promise(function(done){
 <script>
 "use strict";
 /* رابط المنصة المنشور، وتبنى عليه رموز QR */
-const SHARE_URL = "https://claude.ai/artifact/8wN9gebjQEWySQLuEoRAqp";
+const SHARE_URL = "https://hikayat-watan-f6hi.vercel.app/";
 const GEO = {"w":620,"h":696,"minx":34.9495,"maxy":33.3715,"k":0.854633327795271,"s":161.67080412916036,"g":{"irbid":{"ar":"إربد","d":"M166.5,148.2L163.5,145.5L156.0,133.4L155.6,125.8L149.0,125.4L144.4,119.5L140.7,116.4L125.9,113.0L123.3,110.8L119.2,112.0L111.6,116.8L104.9,122.0L101.6,121.6L94.7,127.6L94.4,129.5L96.4,139.1L94.6,147.8L97.1,151.3L94.3,155.7L96.1,156.7L93.2,161.2L92.3,165.5L94.9,170.8L93.9,178.7L95.0,189.1L96.1,193.3L94.3,200.9L104.8,202.0L105.5,199.5L102.4,191.1L102.2,188.6L104.3,178.5L106.6,174.3L114.5,173.5L122.0,170.3L130.6,169.7L134.1,166.7L136.4,170.6L142.1,176.9L148.7,174.4L157.5,175.8L158.4,170.8L156.9,167.9L159.2,163.6L162.5,163.8L167.2,165.7L168.1,161.6L166.5,148.2Z","lp":[124,141],"r":27.8},"madaba":{"ar":"مادبا","d":"M80.1,323.3L83.1,322.5L93.5,322.9L107.4,327.6L111.9,328.1L116.2,326.7L123.9,326.4L130.0,327.8L134.0,323.6L136.4,316.2L139.2,311.7L137.5,307.6L137.0,301.6L131.0,295.1L129.0,288.4L128.9,285.4L133.1,278.3L132.8,266.7L130.9,265.5L127.0,266.8L120.1,266.8L114.9,268.2L107.7,270.0L105.1,272.3L101.3,280.7L97.6,283.3L86.4,282.6L83.3,289.8L81.1,301.5L80.3,313.9L80.1,323.3Z","lp":[109,303],"r":23.7},"karak":{"ar":"الكرك","d":"M64.9,405.9L72.9,411.5L77.3,412.2L79.8,409.7L80.6,403.1L82.6,395.7L84.7,394.0L92.3,394.2L97.7,397.7L109.6,398.3L131.7,407.1L136.6,412.6L141.6,415.0L146.6,420.6L152.5,425.1L158.5,431.1L174.6,400.7L181.7,378.0L178.4,369.1L176.1,353.2L134.3,352.2L132.4,349.0L134.7,338.9L133.4,333.7L130.0,327.8L123.9,326.4L116.2,326.7L111.9,328.1L107.4,327.6L93.5,322.9L83.1,322.5L80.1,323.3L79.6,328.6L77.1,335.1L74.5,339.7L75.4,344.4L71.6,351.8L73.7,360.3L77.2,367.6L78.2,372.1L77.6,376.7L71.1,389.5L70.2,399.3L68.7,402.3L64.9,405.9Z","lp":[108,367],"r":30.5},"tafilah":{"ar":"الطفيلة","d":"M53.5,438.7L68.9,449.9L72.2,455.0L78.9,456.7L90.1,457.5L103.8,457.1L108.5,457.5L121.4,455.8L131.2,453.4L136.2,449.6L139.2,449.3L142.8,450.9L147.9,448.9L158.5,431.1L152.5,425.1L146.6,420.6L141.6,415.0L136.6,412.6L131.7,407.1L109.6,398.3L97.7,397.7L92.3,394.2L84.7,394.0L82.6,395.7L80.6,403.1L79.8,409.7L77.3,412.2L72.9,411.5L64.9,405.9L61.5,411.2L61.2,418.5L59.9,423.6L56.5,426.9L53.5,438.7Z","lp":[102,428],"r":29.8},"aqaba":{"ar":"العقبة","d":"M53.5,438.7L45.4,455.3L39.4,475.1L38.7,478.9L36.3,485.6L36.3,489.4L39.0,494.4L39.1,498.9L36.6,504.3L34.2,520.2L37.1,530.0L37.1,535.1L34.8,540.6L28.9,549.6L27.2,557.9L25.5,561.9L24.4,567.4L24.3,577.3L23.7,580.5L17.3,598.2L16.3,602.3L15.6,611.3L12.4,618.4L10.8,626.4L13.7,627.5L16.6,630.4L16.7,633.0L13.7,639.6L12.7,643.8L11.8,658.5L10.0,659.9L41.7,665.6L82.4,672.8L119.3,679.3L118.9,677.9L112.1,626.7L103.1,589.4L95.9,572.7L93.8,569.5L88.6,564.4L83.4,561.9L79.2,561.1L67.9,562.3L63.7,560.5L60.8,557.2L58.3,550.7L60.2,538.4L68.3,522.3L69.4,517.5L69.1,499.3L75.3,479.6L78.1,466.8L78.9,456.7L72.2,455.0L68.9,449.9L53.5,438.7Z","lp":[62,620],"r":47.8},"balqa":{"ar":"البلقاء","d":"M86.4,282.6L97.6,283.3L101.3,280.7L105.1,272.3L107.7,270.0L114.9,268.2L115.4,263.6L117.2,258.6L116.1,256.4L109.7,254.5L108.4,251.9L111.4,248.3L119.5,244.2L123.0,241.7L131.2,232.7L138.6,229.9L142.9,225.7L147.0,224.3L141.5,220.4L140.8,216.3L135.7,212.5L133.1,209.6L128.4,208.2L116.5,208.5L113.0,206.5L107.1,204.8L104.8,202.0L94.3,200.9L94.3,206.7L90.9,213.8L92.3,217.7L89.2,222.4L89.4,229.9L91.0,233.7L91.7,242.7L89.4,244.8L92.8,257.8L91.4,260.9L94.3,269.6L89.9,274.6L86.4,282.6Z","lp":[109,226],"r":19.9},"mafraq":{"ar":"المفرق","d":"M398.5,280.9L424.6,273.0L486.8,255.1L517.8,246.1L564.6,232.6L569.4,230.6L589.8,211.4L606.5,197.3L610.0,192.2L607.1,181.3L605.1,176.4L602.3,174.7L576.1,181.9L573.7,178.6L566.7,154.9L577.5,151.5L568.3,117.7L555.4,70.9L538.5,10.0L504.6,30.5L475.1,48.9L439.3,70.9L398.0,97.1L350.7,127.1L311.7,151.8L290.6,165.4L268.4,180.5L264.6,181.0L255.8,178.7L250.4,180.1L245.4,176.3L221.5,173.4L219.3,172.0L211.5,171.3L206.7,169.2L194.6,157.8L185.7,151.8L179.7,146.5L176.7,148.5L173.5,147.7L166.5,148.2L168.1,161.6L167.2,165.7L162.5,163.8L159.2,163.6L156.9,167.9L158.4,170.8L157.5,175.8L155.6,179.8L149.3,186.8L148.0,189.3L153.8,200.0L158.3,203.3L157.2,208.0L159.3,210.1L167.0,207.6L172.1,211.2L176.1,211.6L182.2,209.8L187.8,210.4L195.8,214.9L200.0,215.5L205.0,212.7L215.0,213.3L221.9,218.6L226.7,221.5L398.5,280.9Z","lp":[472,161],"r":94.4},"maan":{"ar":"معان","d":"M323.9,353.4L176.1,353.2L178.4,369.1L181.7,378.0L174.6,400.7L158.5,431.1L147.9,448.9L142.8,450.9L139.2,449.3L136.2,449.6L131.2,453.4L121.4,455.8L108.5,457.5L103.8,457.1L90.1,457.5L78.9,456.7L78.1,466.8L75.3,479.6L69.1,499.3L69.4,517.5L68.3,522.3L60.2,538.4L58.3,550.7L60.8,557.2L63.7,560.5L67.9,562.3L79.2,561.1L83.4,561.9L88.6,564.4L93.8,569.5L95.9,572.7L103.1,589.4L112.1,626.7L118.9,677.9L119.3,679.3L157.4,686.0L161.2,685.9L164.7,684.4L194.3,659.4L221.1,636.8L252.6,582.4L255.8,578.8L259.6,576.8L323.5,563.3L358.3,556.0L361.2,553.3L381.0,504.5L386.0,498.9L427.8,475.1L428.9,474.3L406.9,448.2L376.6,412.3L359.6,392.2L323.9,353.4Z","lp":[265,462],"r":110.0},"amman":{"ar":"العاصمة","d":"M293.0,312.4L292.6,312.2L253.9,272.6L248.9,272.7L242.3,276.8L236.5,275.6L230.5,271.5L224.3,265.8L219.7,259.7L221.0,256.8L228.0,251.8L229.0,247.3L225.1,242.2L217.2,233.6L211.5,229.9L196.8,228.6L193.9,229.2L189.6,233.8L185.0,235.4L176.1,235.4L162.7,239.7L158.2,237.1L147.0,224.3L142.9,225.7L138.6,229.9L131.2,232.7L123.0,241.7L119.5,244.2L111.4,248.3L108.4,251.9L109.7,254.5L116.1,256.4L117.2,258.6L115.4,263.6L114.9,268.2L120.1,266.8L127.0,266.8L130.9,265.5L132.8,266.7L133.1,278.3L128.9,285.4L129.0,288.4L131.0,295.1L137.0,301.6L137.5,307.6L139.2,311.7L136.4,316.2L134.0,323.6L130.0,327.8L133.4,333.7L134.7,338.9L132.4,349.0L134.3,352.2L176.1,353.2L323.9,353.4L287.7,314.0L293.0,312.4Z","lp":[189,302],"r":51.6},"zarqa":{"ar":"الزرقاء","d":"M398.5,280.9L226.7,221.5L221.9,218.6L215.0,213.3L205.0,212.7L200.0,215.5L195.8,214.9L187.8,210.4L182.2,209.8L176.1,211.6L172.1,211.2L167.0,207.6L159.3,210.1L157.2,208.0L158.3,203.3L153.8,200.0L153.4,203.4L151.6,205.9L146.0,209.3L140.8,216.3L141.5,220.4L147.0,224.3L158.2,237.1L162.7,239.7L176.1,235.4L185.0,235.4L189.6,233.8L193.9,229.2L196.8,228.6L211.5,229.9L217.2,233.6L225.1,242.2L229.0,247.3L228.0,251.8L221.0,256.8L219.7,259.7L224.3,265.8L230.5,271.5L236.5,275.6L242.3,276.8L248.9,272.7L253.9,272.6L292.6,312.2L293.0,312.4L356.2,293.6L398.5,280.9Z","lp":[300,278],"r":30.4},"ajloun":{"ar":"عجلون","d":"M113.0,206.5L118.7,200.0L128.1,195.8L129.4,194.3L130.0,189.1L133.3,182.7L135.5,180.6L142.1,176.9L136.4,170.6L134.1,166.7L130.6,169.7L122.0,170.3L114.5,173.5L106.6,174.3L104.3,178.5L102.2,188.6L102.4,191.1L105.5,199.5L104.8,202.0L107.1,204.8L113.0,206.5Z","lp":[117,186],"r":13.4},"jerash":{"ar":"جرش","d":"M113.0,206.5L116.5,208.5L128.4,208.2L133.1,209.6L135.7,212.5L140.8,216.3L146.0,209.3L151.6,205.9L153.4,203.4L153.8,200.0L148.0,189.3L149.3,186.8L155.6,179.8L157.5,175.8L148.7,174.4L142.1,176.9L135.5,180.6L133.3,182.7L130.0,189.1L129.4,194.3L128.1,195.8L118.7,200.0L113.0,206.5Z","lp":[139,199],"r":12.1}}};
 const DUR = {"hijaz0": 11.94, "hijaz1": 9.67, "hijaz2": 8.05, "hijaz3": 8.23, "hijaz4": 8.65, "hijaz5": 7.94, "ain0": 12.09, "ain1": 7.34, "ain2": 7.55, "ain3": 10.34, "ain4": 8.41, "ain5": 8.88, "petra0": 9.22, "petra1": 7.73, "petra2": 5.85, "petra3": 6.4, "petra4": 8.86, "petra5": 9.98, "state0": 11.52, "state1": 9.35, "state2": 9.64, "state3": 11.02, "state4": 8.78, "state5": 10.74, "dallah0": 12.23, "dallah1": 12.7, "dallah2": 14.05, "mahbash0": 13.66, "mahbash1": 12.46, "mahbash2": 15.02, "jar0": 15.33, "jar1": 11.42, "jar2": 12.3};
 
@@ -1256,7 +1246,7 @@ function makeFilm(el){
     clear(){ imgs.forEach(i=>i.classList.remove('on')); last=null; }
   };
 }
-const imgFor=sc=>{ const p=(Data.photos||[]).find(x=>x.id===sc); return p&&/^[0-9a-f]{32}$/.test(p.asset||'')?'/_blob/'+p.asset:'img/'+sc+'.webp'; };
+const imgFor=sc=>'img/'+sc+'.webp';
 
 /* ========= الأردن في دقيقة ========= */
 const MIN=[{k:'hijaz',t:'سكة الحجاز',src:'gov'},{k:'ain',t:'تماثيل عين غزال',src:'ain'},{k:'petra',t:'البترا والأنباط',src:'petra'},{k:'state',t:'من الإمارة إلى الاستقلال',src:'trans'}];
@@ -1282,7 +1272,7 @@ vid.addEventListener('loadedmetadata',()=>{ $('dialNum').textContent=Math.round(
 vid.addEventListener('ended',()=>{ if(mSel<0&&mPart<3){ mPart++; mLoad(true); } else mEnd(); });
 $('mStart').onclick=()=>{ vid.play().catch(()=>{}); };
 [{t:'الفيلم كاملاً',i:-1},...MIN.map((m,i)=>({t:m.t,i}))].forEach(o=>$('mTabs').append(h('button',{class:'tab',type:'button',text:o.t,onclick(){ mSel=o.i; mPart=0; $('mStart').hidden=true; mLoad(true); }})));
-$('mSave').onclick=async()=>{ const s=curFilm(), m=$('mSaveMsg'); m.textContent='جارٍ التجهيز...'; try{ const r=await fetch(VID(s.k)); const b=await r.blob(); await Data.dl.save({filename:s.k+'.mp4',data:b}); m.textContent='حُفظ الفيلم.'; }catch(e){ m.textContent='لم يُحفظ الفيلم.'; } };
+$('mSave').onclick=()=>{ const s=curFilm(), a=h('a',{href:VID(s.k),download:s.k+'.mp4'}); document.body.append(a); a.click(); a.remove(); };
 
 /* ========= الخرائط ========= */
 const proj=(lat,lon)=>[(lon-GEO.minx)*GEO.k*GEO.s+10,(GEO.maxy-lat)*GEO.s+10];
@@ -1343,9 +1333,8 @@ const STOPS=[
 let storyMap, stopI=0, mapPlay=null, medals={};
 let cardArgs=null;
 function setCard(im,when,title,text,src,note){
-  cardArgs=[im,when,title,text,src,note]; const real=(Data.photos||[]).some(p=>p.id===im);
-  const tx=h('div',{class:'tx'},h('div',{class:'when',text:when}),h('h3',{text:title}),h('p',{text:text}),h('p',{class:'src'},'المصدر: ',srcLink(src)),h('p',{class:'art',hidden:(real||im.startsWith('ph_')||im.startsWith('icon:'))?'':null,text:note||'المشهد تصوّر من عمل الحاسوب.'}));
-  if(Data.canEdit&&Data.assets&&Data.db){ const inp=h('input',{type:'file',accept:'image/*',class:'sr',id:'cardPhoto'}); const lb=h('label',{class:'btn ghost small',for:'cardPhoto',text:'ضع صورة حقيقية لهذا المعلم'}); inp.addEventListener('change',async()=>{ const f=inp.files[0]; if(!f)return; lb.textContent='جارٍ الرفع...'; try{ const a=await Data.assets.upload(f); await Data.db.collection('photos').doc(im).set({asset:a.id,createdAt:Date.now()}); }catch(e){ lb.textContent='تعذّر الرفع'; } }); tx.append(h('div',null,inp,lb)); }
+  cardArgs=[im,when,title,text,src,note];
+  const tx=h('div',{class:'tx'},h('div',{class:'when',text:when}),h('h3',{text:title}),h('p',{text:text}),h('p',{class:'src'},'المصدر: ',srcLink(src)),h('p',{class:'art',hidden:(im.startsWith('ph_')||im.startsWith('icon:'))?'':null,text:note||'المشهد تصوّر من عمل الحاسوب.'}));
   let pic; if(im.startsWith('icon:')){ pic=h('div',{style:'aspect-ratio:16/9;background:radial-gradient(ellipse at center,#3A2A1F,#1D1410);display:grid;place-items:center'}); const sv=svgEl('svg',{viewBox:'0 0 60 60',width:'38%'}); sv.append(svgEl('path',{d:ICON[im.slice(5)],fill:'none',stroke:'#D9B14A','stroke-width':'1.15','stroke-linecap':'round','stroke-linejoin':'round'})); pic.append(sv); } else pic=h('img',{src:imgFor(im),alt:title}); $('stopCard').replaceChildren(pic,tx);
 }
 function showStop(i){
@@ -1849,49 +1838,70 @@ function renderPrev(){ const cv=$('olivePrev'), g=cv.getContext('2d'); g.clearRe
 (function(){ $('olvs').replaceChildren(...OLV.map((o,i)=>h('button',{class:'olv',type:'button',role:'radio','aria-checked':i===0?'true':'false',onclick(){ olvState.v=i; [...$('olvs').children].forEach((b,j)=>b.setAttribute('aria-checked',j===i)); renderPrev(); }},h('i',{style:`background:radial-gradient(circle at 34% 30%,${o.l},${o.b} 55%,${o.d})`}),h('span',{text:o.n})))); renderPrev(); })();
 function treeSnapshot(w){ const c=document.createElement('canvas'); c.width=w; c.height=Math.round(w*TH/TW); const g=c.getContext('2d'); g.scale(w/TW,w/TW); drawTree(g,null); drawOlives(g,w/TW,false); return c; }
 
-/* ========= الطبقة المشتركة ========= */
-const Data={db:null,user:null,dl:null,assets:null,canWrite:null,canEdit:false,stitches:[],fazaa:[],museum:[],photos:[],memories:[],progress:[],ready:false,
-  local:{stitches:mem.get('khayt.stitches',[]),fazaa:mem.get('khayt.fazaa',[]),museum:mem.get('khayt.museum',[]),memories:mem.get('khayt.memories',[])}};
+/* ========= الطبقة المشتركة =========
+   كل مشاركة تُرسل إلى خادم آفاق العلم، وتظهر للجميع بعد موافقة الإدارة (آفاق العلم ← لوحة الأدمن ← حكاية وطن).
+   نسخة المشاركة تبقى على جهاز صاحبها ليراها وهي تنتظر، وإن انقطع الإنترنت تُرسل وحدها لاحقاً. */
+const SHARED_API='https://esifpjjehdnpkhyilctv.supabase.co/functions/v1/volunteer-initiatives/hikaya';
+const PHOTO_URL='https://esifpjjehdnpkhyilctv.supabase.co/storage/v1/object/public/hikaya/';
+const KINDS=['stitches','fazaa','memories','museum'];
+const Data={online:null,stitches:[],fazaa:[],museum:[],memories:[],sl:0,
+  local:Object.fromEntries(KINDS.map(k=>{ const v=mem.get('khayt.'+k,[]); return [k,Array.isArray(v)?v:[]]; }))};
 const clean=(s,n)=>String(s==null?'':s).slice(0,n);
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const mineTag=x=>x.sent?'بانتظار الموافقة':'على جهازك، ولم تُرسل بعد';
+async function api(body,ms=20000){
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),ms);
+  try{ const res=await fetch(SHARED_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal}); const d=await res.json(); return {...d,http:res.status}; }
+  catch(e){ return {ok:false,code:'offline',error:'تعذّر الاتصال.'}; } finally{ clearTimeout(t); }
+}
 function statusLine(){
-  const shared=!!(Data.db&&Data.canWrite!==false);
-  const txt=!Data.db?'تُحفظ مساهماتك على هذا الجهاز':shared?'متصل بالسجل المشترك':'يمكنك القراءة، ومساهماتك تُحفظ على جهازك';
-  ['gStatus','fStatus','museumStatus'].forEach(id=>{ $(id).textContent=txt; $(id).classList.toggle('on',shared); });
-  $('teacher').hidden=!(Data.db&&Data.canEdit); renderPending();
-  $('mPhotoWrap').hidden=!(Data.assets&&Data.canWrite!==false); $('mSave').hidden=!Data.dl; if(cardArgs) setCard(...cardArgs);
+  const txt=Data.online===null?'جارٍ فتح السجل المشترك...':Data.online?'متصل بالسجل المشترك':'لا يوجد اتصال بالسجل المشترك الآن';
+  ['gStatus','fStatus','museumStatus'].forEach(id=>{ $(id).textContent=txt; $(id).classList.toggle('on',!!Data.online); });
 }
-function encodeCode(o){ const b=new TextEncoder().encode(JSON.stringify(o)); let s=''; b.forEach(x=>s+=String.fromCharCode(x)); return 'KH1.'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
-function decodeCode(t){ t=String(t).trim(); if(!t.startsWith('KH1.'))throw 0; const s=atob(t.slice(4).replace(/-/g,'+').replace(/_/g,'/')); return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0)))); }
-function showCode(boxId,code){
-  const box=$(boxId), inner=h('code',{text:code});
-  const b=h('button',{class:'btn ghost small',type:'button',text:'انسخ الرمز',onclick(){ const ok=()=>b.textContent='نُسخ الرمز'; const fb=()=>{ const r=document.createRange(); r.selectNodeContents(inner); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent='حدد النص وانسخه'; }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok,fb); else fb(); }});
-  box.replaceChildren(h('p',{class:'note',text:'أرسل هذا الرمز إلى معلمك ليضيف مساهمتك إلى السجل المشترك.'}),inner,h('div',null,b)); box.hidden=false;
+function setLocal(coll,list){ Data.local[coll]=list.slice(-30); mem.set('khayt.'+coll,Data.local[coll]); }
+const saveLocal=(coll,doc)=>setLocal(coll,[...Data.local[coll].filter(x=>x.id!==doc.id),doc]);
+/* يرسل المشاركة. النتيجة: sent وصلت · saved بلا اتصال فحُفظت لتُرسل لاحقاً · غير ذلك سبب الرفض */
+async function share(coll,doc,photo){
+  const {id,createdAt,...body}=doc, res=await api({action:'add',kind:coll,id,doc:body,photo},photo?60000:20000);
+  if(res.ok){ saveLocal(coll,{...doc,sent:true}); return {state:'sent',photo:res.photo}; }
+  if(res.code==='duplicate'||res.code==='invalid'||res.code==='full') return {state:'refused',error:res.error};
+  saveLocal(coll,doc); return {state:'saved'};
 }
-async function saveShared(coll,id,doc){
-  if(Data.db&&Data.canWrite!==false){
-    try{ await Data.db.collection(coll).doc(id).set(doc); return true; }
-    catch(e){ if(e&&e.code==='invalid_argument'&&Data.canWrite===null){ Data.canWrite=false; statusLine(); } return false; }
+async function resend(){
+  for(const coll of KINDS) for(const x of Data.local[coll].filter(y=>!y.sent)){
+    if(coll==='stitches'&&!validV(x.v)) continue;
+    const {id,createdAt,mine,...body}=x, res=await api({action:'add',kind:coll,id,doc:body});
+    if(res.ok) saveLocal(coll,{...x,sent:true});
+    else if(res.code==='invalid'||res.code==='duplicate') setLocal(coll,Data.local[coll].filter(y=>y.id!==x.id));
+    else return;
   }
-  return false;
 }
-function saveLocal(coll,doc){ Data.local[coll]=[...Data.local[coll],doc].slice(-30); mem.set('khayt.'+coll,Data.local[coll]); }
-function subscribe(coll,render){
-  const timer=setTimeout(()=>{ ['gStatus','fStatus','museumStatus'].forEach(i=>{ if(!Data.ready) $(i).textContent='لم يصل السجل المشترك بعد'; }); },10000);
-  Data.db.collection(coll).orderBy('createdAt').limit(600).onSnapshot(snap=>{
-    if(!snap.metadata.fromCache){ clearTimeout(timer); Data.ready=true; statusLine(); }
-    Data[coll]=snap.docs.map(d=>({id:d.id,...d.data()})); render();
-  },()=>{ clearTimeout(timer); statusLine(); });
+let refreshing=false, lastList='';
+async function refresh(){
+  if(refreshing) return; refreshing=true;
+  try{
+    if(KINDS.some(k=>Data.local[k].some(x=>!x.sent))) await resend();
+    const res=await api({action:'list',mine:KINDS.flatMap(kind=>Data.local[kind].filter(x=>x.sent).map(x=>({kind,id:x.id})))});
+    const was=Data.online; Data.online=!!res.ok; if(was!==Data.online) statusLine(); if(!res.ok) return;
+    syncProgress(); const now=JSON.stringify([KINDS.map(k=>res[k]),res.mine]); if(now===lastList) return; lastList=now;
+    KINDS.forEach(k=>Data[k]=res[k]||[]);
+    /* ما قُبل صار في السجل المشترك، وما لم يُقبل يُزال من الجهاز */
+    (res.mine||[]).forEach(m=>{ if(m.status==='pending') return; const gone=Data.local[m.kind].find(x=>x.id===m.id); setLocal(m.kind,Data.local[m.kind].filter(x=>x.id!==m.id));
+      if(m.status==='rejected'&&m.kind==='stitches'&&gone){ const my=mem.get('khayt.my',null); if(my&&my.key===nameKey(gone.first,gone.father)) mem.set('khayt.my',null); } });
+    Data.sl++; renderGown(); renderFazaa(); renderMem(); renderShelf(); renderClasses(); renderMyPiece();
+  } finally{ refreshing=false; }
 }
-async function initCaps(){
-  if(!window.claude||!claude.use) { statusLine(); return; }
-  statusLine();
-  const [db,user,dl,assets]=await Promise.all(['db','user','downloads','assets'].map(n=>claude.use(n).catch(()=>null)));
-  Data.db=db; Data.user=user; Data.dl=dl; Data.assets=assets;
-  if(user){ try{ Data.canWrite=await user.can('data.write'); }catch(e){} try{ Data.canEdit=await user.canEdit(); }catch(e){} }
-  else if(db) Data.canWrite=null;
-  statusLine();
-  if(db){ subscribe('stitches',()=>{Data.sl=(Data.sl||0)+1;renderGown();renderClasses();renderMyPiece();}); subscribe('fazaa',()=>{renderFazaa();renderClasses();}); subscribe('memories',()=>{renderMem();renderPending();renderClasses();}); subscribe('progress',renderClasses); subscribe('museum',renderShelf); subscribe('photos',()=>{ if(cardArgs) setCard(...cardArgs); renderShelf();  }); }
+function startShared(){
+  statusLine(); refresh();
+  setInterval(()=>{ if(!document.hidden) refresh(); },60000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) refresh(); }); addEventListener('online',refresh);
+}
+function download(blob,filename){ const a=h('a',{href:URL.createObjectURL(blob),download:filename}); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),10000); }
+/* صورة صغيرة بلا بيانات الموقع المخفية داخل ملف الهاتف */
+async function shrinkPhoto(file){
+  const url=URL.createObjectURL(file);
+  try{ const im=new Image(); im.src=url; await im.decode(); const k=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)), c=h('canvas',{width:Math.round(im.naturalWidth*k),height:Math.round(im.naturalHeight*k)}); const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); return c.toDataURL('image/jpeg',.8).split(',')[1]; }
+  finally{ URL.revokeObjectURL(url); }
 }
 
 /* ========= حبات الزيتونة المشتركة ========= */
@@ -1904,7 +1914,7 @@ function allStitches(){ const shared=Data.stitches.filter(validStitch), keys=new
 function renderGown(){
   const items=allStitches(); treeItems=items; const done=items.length>=GMAX; check100(items.length);
   const loc=items.filter(i=>Data.local.stitches.some(l=>l.id===i.id)).length;
-  $('gCount').textContent=done?'100 من 100 حبة':`${items.length} من 100 حبة`+(loc?` (${loc} على جهازك)`:'');
+  $('gCount').textContent=done?'100 من 100 حبة':`${items.length} من 100 حبة`+(loc?` (منها ${loc} بانتظار الموافقة)`:'');
   $('gBar').style.width=items.length+'%'; $('gDone').hidden=!done;
   $('addStitch').disabled=done; if(done) $('addStitch').textContent='اكتملت الزيتونة';
   $('names').replaceChildren(...items.map((it,i)=>h('button',{type:'button',text:`${displayName(it)} · ${clean(it.grade,14)}`,onclick(){ showStitch(it); const s=TREE.spots[i]; flyTo(3.2,s.x,s.y,900); }})));
@@ -1915,25 +1925,21 @@ function showStitch(it){
   const g=$('gThumb').getContext('2d'); g.clearRect(0,0,88,88); g.fillStyle='#F7F3EA'; g.beginPath(); g.arc(44,44,43,0,7); g.fill(); g.strokeStyle='#D8CDB4'; g.lineWidth=1; g.stroke(); g.strokeStyle='#5E6A3C'; g.lineWidth=2.2; g.beginPath(); g.moveTo(40,4); g.quadraticCurveTo(46,12,44,20); g.stroke(); drawOlive(g,44,50,27,oliveV(it),.08);
   $('gWho').textContent=displayName(it)+' · الصف '+clean(it.grade,14); $('gWhat').textContent=clean(it.story,120)||'لم يكتب حكاية بعد.';
   const old=$('gCard').querySelector('.mini'); old&&old.remove();
-  if(Data.canEdit&&it.id&&!Data.local.stitches.some(l=>l.id===it.id)) $('gCard').lastElementChild.append(confirmDelete('stitches',it.id));
 }
-function confirmDelete(coll,id){ const b=h('button',{class:'mini',type:'button',text:'احذف'}); let armed=false; b.onclick=async()=>{ if(!armed){armed=true;b.textContent='اضغط مرة أخرى للتأكيد';return;} try{ await Data.db.collection(coll).doc(id).delete(); b.textContent='حُذف'; }catch(e){ b.textContent='تعذّر الحذف'; } }; return b; }
 $('addStitch').onclick=async()=>{
   const v=olvState.v, first=$('sFirst').value.trim(), father=$('sFather').value.trim(), grade=$('sGrade').value, msg=$('sMsg'), word=/^[\p{L}\p{M}]{2,20}$/u;
-  $('sCode').hidden=true;
   if(!word.test(first)){ msg.textContent='اكتب اسمك الأول كلمة واحدة.'; $('sFirst').focus(); return; }
   if(!word.test(father)){ msg.textContent='اكتب اسم الأب كلمة واحدة.'; $('sFather').focus(); return; }
   if(!grade){ msg.textContent='اختر صفك.'; $('sGrade').focus(); return; }
   const items=allStitches(), key=nameKey(first,father), dup=`الاسم ${first} ${father} له حبة على الزيتونة، ولكل اسم حبة واحدة.`;
   if(items.length>=GMAX){ msg.textContent='اكتملت الزيتونة بمئة حبة.'; return; }
   if(items.some(i=>nameKey(i.first,i.father)===key)){ msg.textContent=dup; return; }
-  const id=hashId(key), doc={v,first,father,grade,story:clean($('sStory').value.trim(),120),createdAt:Date.now()}, btn=$('addStitch'); btn.disabled=true;
-  if(Data.db&&Data.canWrite!==false){ try{ const ex=await Data.db.collection('stitches').doc(id).get(); if(ex.exists){ btn.disabled=false; msg.textContent=dup; return; } }catch(e){} }
-  const ok=await saveShared('stitches',id,doc); btn.disabled=false;
+  const id=hashId(key), doc={id,v,first,father,grade,story:clean($('sStory').value.trim(),120),createdAt:Date.now()}, btn=$('addStitch'); btn.disabled=true; msg.textContent='جارٍ الإرسال...';
+  const res=await share('stitches',doc); btn.disabled=false;
+  if(res.state==='refused'){ msg.textContent=res.error; return; }
   mem.set('khayt.my',{key,first,father,grade,v,story:doc.story});
-  if(ok) msg.textContent='عُلّقت حبتك على الزيتونة المشتركة.';
-  else { saveLocal('stitches',{id,...doc}); msg.textContent='عُلّقت حبتك على الزيتونة في جهازك.'; showCode('sCode',encodeCode({k:'stitches',v,first,father,grade,story:doc.story})); }
-  stamp('stitch'); $('sStory').value=''; renderGown(); showStitch({...doc,id}); renderMyPiece(); zoomMyPiece();
+  msg.textContent=res.state==='sent'?'عُلّقت حبتك. تراها أنتَ الآن، ويراها الجميع بعد موافقة الإدارة.':'عُلّقت حبتك على جهازك، وتُرسل وحدها حين يعود الاتصال.';
+  stamp('stitch'); $('sStory').value=''; renderGown(); showStitch(doc); renderMyPiece(); zoomMyPiece();
 };
 
 /* ========= سجل الفزعة ========= */
@@ -1946,8 +1952,7 @@ function renderFazaa(){
   const rows=(all.length?all:FEX).map(f=>{
     const meta=h('div',{class:'m'},h('span',{text:f.ex?clean(f.cls,20):(clean(f.cls,20)?'الصف '+clean(f.cls,20):'')}));
     if(f.createdAt) meta.append(h('span',{text:new Date(f.createdAt).toLocaleDateString('ar-JO',{day:'numeric',month:'long',year:'numeric'})}));
-    if(f.mine) meta.append(h('span',{text:'على جهازك'}));
-    if(Data.canEdit&&f.id&&!f.mine) meta.append(confirmDelete('fazaa',f.id));
+    if(f.mine) meta.append(h('span',{text:mineTag(f)}));
     return h('div',{class:'entry'},h('div',{class:'stamp',text:clean(f.kind,14)}),h('div',null,h('p',{class:'t',text:clean(f.text,240)}),meta));
   });
   $('fList').replaceChildren(...rows);
@@ -1955,10 +1960,9 @@ function renderFazaa(){
 $('fForm').addEventListener('submit',async e=>{
   e.preventDefault(); const text=$('fText').value.trim(); if(!text)return;
   const doc={id:newId('f'),kind:$('fKind').value,text:clean(text,240),cls:clean($('fClass').value.trim(),20),createdAt:Date.now()};
-  $('fCode').hidden=true;
-  const ok=await saveShared('fazaa',doc.id,{kind:doc.kind,text:doc.text,cls:doc.cls,createdAt:doc.createdAt});
-  if(ok) $('fMsg').textContent='دُوّن الموقف في السجل المشترك.';
-  else{ saveLocal('fazaa',doc); $('fMsg').textContent='دُوّن الموقف على جهازك.'; showCode('fCode',encodeCode({k:'fazaa',kind:doc.kind,text:doc.text,cls:doc.cls})); }
+  $('fMsg').textContent='جارٍ الإرسال...'; const res=await share('fazaa',doc);
+  if(res.state==='refused'){ $('fMsg').textContent=res.error; return; }
+  $('fMsg').textContent=res.state==='sent'?'وصل الموقف، ويظهر للجميع بعد موافقة الإدارة.':'حُفظ الموقف على جهازك، ويُرسل وحده حين يعود الاتصال.';
   $('fText').value=''; stamp('fazaa'); renderFazaa(); renderClasses();
 });
 
@@ -1971,16 +1975,9 @@ const MEX=[
 ];
 function allPieces(){ const s=Data.museum.filter(p=>typeof p.title==='string'); const l=Data.local.museum.filter(x=>!s.some(y=>y.id===x.id)).map(x=>({...x,mine:true})); return [...s,...l]; }
 function pieceThumb(id){ const c=h('canvas',{width:400,height:300,class:'pic','aria-hidden':'true'}); const g=c.getContext('2d'); g.fillStyle='#241A16'; g.fillRect(0,0,400,300); const k=Object.keys(TPL); let n=0; for(const ch of String(id)) n=(n*31+ch.charCodeAt(0))%997; const cells=TPL[k[n%k.length]], t=66; for(let y=0;y<5;y++)for(let x=0;x<7;x++) drawTile(g,cells,x*t-31,y*t-15,t/N); return c; }
-const assetOk=id=>typeof id==='string'&&/^[0-9a-f]{32}$/.test(id);
-const pieceImg=p=>p.photoSc?imgFor(p.photoSc):(assetOk(p.photo)?'/_blob/'+p.photo:null);
-/* ترميز القطعة داخل الرابط، لتفتح حكايتها حتى لمن لم يسجل الدخول */
-const B32='abcdefghijklmnopqrstuvwxyz234567';
-function packPiece(p){
-  const txt=[clean(p.title,60),clean(p.by,40),clean(p.story,200)].join('\n'); const bytes=[]; for(const ch of txt){ const c=ch.codePointAt(0); if(c<0x80) bytes.push(c); else if(c>=0x600&&c<0x680) bytes.push(0x80+c-0x600); else bytes.push(63); }
-  let bits=0,val=0,out=''; for(const b of bytes){ val=(val<<8)|b; bits+=8; while(bits>=5){ out+=B32[(val>>>(bits-5))&31]; bits-=5; } val&=(1<<bits)-1; } if(bits) out+=B32[(val<<(5-bits))&31]; return out;
-}
-function unpackPiece(sx){ let bits=0,val=0,out=''; for(const ch of sx){ const i=B32.indexOf(ch); if(i<0)continue; val=(val<<5)|i; bits+=5; if(bits>=8){ const b=(val>>>(bits-8))&255; bits-=8; val&=(1<<bits)-1; out+=b<0x80?String.fromCharCode(b):String.fromCharCode(0x600+b-0x80); } } const [title,by,...r]=out.split('\n'); return {title:title||'',by:by||'',story:r.join(' ')}; }
-const pieceUrl=p=>SHARE_URL+'#piece-'+p.id+(p.real?'':'--'+packPiece(p));
+const photoOk=f=>typeof f==='string'&&/^[0-9a-f-]{36}\.(jpg|webp)$/.test(f);
+const pieceImg=p=>p.photoSc?imgFor(p.photoSc):(photoOk(p.photo)?PHOTO_URL+p.photo:null);
+const pieceUrl=p=>SHARE_URL+'#piece-'+p.id;
 function qrInto(cv,url){
   if(typeof qrcode==='undefined') return false;
   const q=qrcode(0,'L'); q.addData(url); q.make(); const n=q.getModuleCount(), s=6, m=3; cv.width=cv.height=(n+m*2)*s; const g=cv.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,cv.width,cv.height); g.fillStyle='#000';
@@ -1991,13 +1988,15 @@ function renderShelf(){
   $('shelf').replaceChildren(...list.map(p=>{
     const src=pieceImg(p), pic=src?h('img',{class:'pic',src,alt:clean(p.title,60),loading:p.photoSc?'eager':'lazy'}):pieceThumb(p.id);
     const qr=h('canvas',{class:'miniqr','aria-hidden':'true'}); const ok=SHARE_URL&&qrInto(qr,pieceUrl(p));
-    return h('button',{class:'exhibit',type:'button',onclick(){openPiece(p);}},pic,h('span',{class:'cap'},h('span',{class:'ex-tag',text:p.real?'من تراث الأردن':(p.mine?'من الطلاب · على جهازك':'من الطلاب')}),h('h3',{text:clean(p.title,60)}),h('span',{class:'note',text:clean(p.by,40)})),ok?qr:null);
+    return h('button',{class:'exhibit',type:'button',onclick(){openPiece(p);}},pic,h('span',{class:'cap'},h('span',{class:'ex-tag',text:p.real?'من تراث الأردن':(p.mine?'من الطلاب · '+mineTag(p):'من الطلاب')}),h('h3',{text:clean(p.title,60)}),h('span',{class:'note',text:clean(p.by,40)})),ok?qr:null);
   }));
   routePiece();
 }
+let routedHash='';
 function routePiece(){
-  const m=location.hash.match(/^#piece-([a-z0-9-]+?)(?:--([a-z2-7]+))?$/); if(!m||$('pieceDlg').open) return;
-  const f=[...allPieces(),...MEX].find(p=>p.id===m[1]); if(f) openPiece(f); else if(m[2]) openPiece({id:m[1],...unpackPiece(m[2]),fromLink:true});
+  if(location.hash===routedHash) return;
+  const m=location.hash.match(/^#piece-([a-z0-9-]+)$/); if(!m||$('pieceDlg').open) return;
+  const f=[...allPieces(),...MEX].find(p=>p.id===m[1]); if(f){ routedHash=location.hash; openPiece(f); } else if(Data.sl){ routedHash=location.hash; toast('هذه القطعة غير متاحة الآن. ربما ما زالت بانتظار الموافقة.'); }
 }
 function labelCanvas(p,qr){
   const W=600,H=820,c=h('canvas',{width:W,height:H}),g=c.getContext('2d'); g.fillStyle='#F4ECDC'; g.fillRect(0,0,W,H); g.strokeStyle='#A8462F'; g.lineWidth=5; g.strokeRect(14,14,W-28,H-28);
@@ -2010,17 +2009,15 @@ function openPiece(p){
   if(src) kids.push(h('img',{class:'ph',src,alt:clean(p.title,60)}));
   kids.push(h('h3',{id:'dTitle',text:clean(p.title,60)}),h('p',{class:'note',text:clean(p.by,40)}),h('p',{style:'font-family:var(--voice);font-size:21px;line-height:1.7',text:clean(p.story,500)}));
   if(p.real) kids.push(h('p',{class:'src'},'المصدر: ',srcLink(p.src),' · الصورة تصوّر فني مولّد بالحاسوب.'));
-  if(SHARE_URL&&!p.fromLink){
+  if(SHARE_URL){
     const cv=h('canvas',{'aria-label':'باركود هذه القطعة'});
     if(qrInto(cv,pieceUrl(p))){
-      const info=h('div',{style:'display:grid;gap:8px'},h('p',{class:'note',text:'هذا باركود القطعة. اطبعه وألصقه بجانبها في المعرض، ويعمل بعد مشاركة رابط المنصة.'}));
-      if(Data.dl) info.append(h('div',null,h('button',{class:'btn small',type:'button',text:'احفظ بطاقة الباركود',onclick(ev){ labelCanvas(p,cv).toBlob(b=>Data.dl.save({filename:`barcode-${p.id}.png`,data:b}).then(()=>{ev.target.textContent='حُفظت البطاقة';}).catch(()=>{ev.target.textContent='لم تُحفظ البطاقة';})); }})));
-      else info.append(h('p',{class:'note',text:'لحفظه، اضغط عليه مطولاً أو خذ لقطة شاشة.'}));
+      const info=h('div',{style:'display:grid;gap:8px'},h('p',{class:'note',text:'هذا باركود القطعة. اطبعه وألصقه بجانبها في المعرض، فيفتح حكايتها على أي هاتف'+(p.mine?' بعد الموافقة عليها.':'.')}));
+      info.append(h('div',null,h('button',{class:'btn small',type:'button',text:'احفظ بطاقة الباركود',onclick(){ labelCanvas(p,cv).toBlob(b=>download(b,`barcode-${p.id}.png`)); }})));
       kids.push(h('div',{class:'qr'},cv,info));
     }
   }
   const row=h('div',{class:'row'},h('button',{class:'btn ghost small',type:'button',text:'أغلق',onclick(){dlg.close();}}));
-  if(Data.canEdit&&!p.real&&!p.mine&&!p.fromLink) row.append(confirmDelete('museum',p.id));
   kids.push(row);
   $('dlgBody').replaceChildren(...kids);
   if(!dlg.open) dlg.showModal();
@@ -2029,28 +2026,15 @@ $('pieceDlg').addEventListener('click',e=>{ if(e.target===$('pieceDlg')) $('piec
 $('museumForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const doc={id:newId('p'),title:clean($('mTitleIn').value.trim(),60),by:clean($('mByIn').value.trim(),40),story:clean($('mStoryIn').value.trim(),500),createdAt:Date.now()};
-  $('mCode').hidden=true; $('mMsg').textContent='جارٍ الحفظ...';
-  const file=$('mPhotoIn').files[0];
-  if(file&&Data.assets&&Data.canWrite!==false){ try{ const a=await Data.assets.upload(file); doc.photo=a.id; }catch(err){ $('mMsg').textContent='تعذّر رفع الصورة، فحُفظت القطعة دونها.'; } }
-  const {id,...body}=doc; const ok=await saveShared('museum',id,body);
-  if(ok){ $('mMsg').textContent='أضيفت القطعة، وهذا باركودها.'; if(!Data.museum.some(x=>x.id===id)) Data.museum=[...Data.museum,doc]; }
-  else { saveLocal('museum',doc); $('mMsg').textContent='حُفظت القطعة على جهازك، وهذا باركودها.'; showCode('mCode',encodeCode({k:'museum',title:doc.title,by:doc.by,story:doc.story})); }
-  $('museumForm').reset(); stamp('museum'); renderShelf(); openPiece(ok?doc:{...doc,mine:true});
+  const btn=$('museumForm').querySelector('button'), file=$('mPhotoIn').files[0]; btn.disabled=true; $('mMsg').textContent='جارٍ الإرسال...';
+  let photo, note=''; if(file){ try{ photo=await shrinkPhoto(file); }catch(err){ note=' لم نستطع قراءة الصورة، فأُرسلت القطعة دونها.'; } }
+  const res=await share('museum',doc,photo); btn.disabled=false;
+  if(res.state==='refused'){ $('mMsg').textContent=res.error; return; }
+  if(photo&&!res.photo) note=' لم تصل الصورة.';
+  $('mMsg').textContent=(res.state==='sent'?'وصلت القطعة، وتظهر للجميع بعد موافقة الإدارة. وهذا باركودها.':'حُفظت القطعة على جهازك، وتُرسل وحدها حين يعود الاتصال. وهذا باركودها.')+note;
+  $('museumForm').reset(); stamp('museum'); renderShelf(); openPiece({...doc,mine:true});
 });
-addEventListener('hashchange',routePiece);
-
-/* ========= لوحة المعلم ========= */
-$('tAdd').onclick=async()=>{
-  const msg=$('tMsg'); let o; try{ o=decodeCode($('tCode').value); }catch(e){ msg.textContent='الرمز غير صحيح. تأكد من نسخه كاملاً.'; return; }
-  const now=Date.now(); let coll,doc;
-  if(o.k==='stitches'&&(validV(o.v)||validCells(o.cells))&&o.first&&o.father){ if(Data.stitches.filter(validStitch).length>=GMAX){ msg.textContent='اكتملت الزيتونة بمئة حبة.'; return; } const key=nameKey(o.first,o.father); if(Data.stitches.some(x=>validStitch(x)&&nameKey(x.first,x.father)===key)){ msg.textContent='هذا الاسم له حبة على الزيتونة.'; return; } coll='stitches'; doc={...(validV(o.v)?{v:o.v}:{cells:o.cells}),first:clean(o.first,20),father:clean(o.father,20),grade:clean(o.grade,14),story:clean(o.story,120),createdAt:now}; var fixedId=hashId(key); }
-  else if(o.k==='fazaa'&&o.text){ coll='fazaa'; doc={kind:clean(o.kind,14),text:clean(o.text,240),cls:clean(o.cls,20),createdAt:now}; }
-  else if(o.k==='memories'&&o.text){ coll='memories'; doc={q:clean(o.q,120),text:clean(o.text,400),who:clean(o.who,20),grade:clean(o.grade,14),gov:clean(o.gov,12),x:+o.x||0,y:+o.y||0,ok:true,createdAt:now}; }
-  else if(o.k==='museum'&&o.title){ coll='museum'; doc={title:clean(o.title,60),by:clean(o.by,40),story:clean(o.story,500),createdAt:now}; }
-  else { msg.textContent='الرمز لا يخص هذه المنصة.'; return; }
-  const ok=await saveShared(coll,(typeof fixedId!=='undefined'&&coll==='stitches')?fixedId:newId('t'),doc);
-  msg.textContent=ok?'أضيفت المساهمة.':'تعذّرت الإضافة. جرّب مرة أخرى.'; if(ok) $('tCode').value='';
-};
+addEventListener('hashchange',()=>{ routedHash=''; routePiece(); });
 
 /* ========= الجواز ========= */
 const GRADES=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر'];
@@ -2076,7 +2060,8 @@ function renderPass(){
   const n=pCount(); $('pCount').textContent=`${n} من 12 ختماً`; $('certBtn').disabled=n<12; $('navPass').textContent=`جوازي ${n}/12`; $('navPass').setAttribute('aria-label',`جوازي: ${n} من 12 ختماً`); renderNext();
 }
 function fillIdentity(){ for(const [id,v] of [['sFirst',Pass.first],['sFather',Pass.father],['sGrade',Pass.grade],['memGrade',Pass.grade],['fClass',Pass.grade]]){ const e=$(id); if(e&&!e.value&&v) e.value=v; } }
-function syncProgress(){ if(!Data.db||Data.canWrite===false||!Pass.first||!Pass.father||!Pass.grade) return; const id=hashId(nameKey(Pass.first,Pass.father)); Data.db.collection('progress').doc(id).set({grade:Pass.grade,stamps:pCount(),createdAt:Date.now()}).catch(()=>{}); }
+let sentStamps=0;
+function syncProgress(){ const n=pCount(), my=mem.get('khayt.my',null); if(!Data.online||n<=sentStamps||!my) return; api({action:'stamps',first:my.first,father:my.father,stamps:n}).then(x=>{ if(x.ok) sentStamps=Math.max(sentStamps,n); }); }
 function myV(){ const m=mem.get('khayt.my',null); return m?oliveV(m):0; }
 function drawCert(){
   const W=1600,H=1130,c=$('certView'); c.width=W;c.height=H; const g=c.getContext('2d'); g.fillStyle='#F4ECDC'; g.fillRect(0,0,W,H);
@@ -2087,7 +2072,7 @@ function drawCert(){
   drawSprig(g,W/2-176,650,.63,myV());
   g.fillStyle='#655141'; g.font='400 30px "Noto Naskh Arabic",serif'; g.fillText(new Date().toLocaleDateString('ar-JO',{day:'numeric',month:'long',year:'numeric'}),W/2,975); g.font='400 24px "Noto Naskh Arabic",serif'; g.fillText('نشاط مدرسي، وليست وثيقة رسمية',W/2,1030);
 }
-async function saveCanvas(cv,filename,btn,msg){ const b=await new Promise(r=>cv.toBlob(r,'image/png')); if(!Data.dl){ msg.textContent='لحفظها، اضغط على الصورة مطولاً أو خذ لقطة شاشة.'; return; } try{ await Data.dl.save({filename,data:b}); msg.textContent='حُفظت الصورة.'; }catch(e){ msg.textContent='لم تُحفظ الصورة.'; } }
+async function saveCanvas(cv,filename,btn,msg){ const b=await new Promise(r=>cv.toBlob(r,'image/png')); download(b,filename); msg.textContent='حُفظت الصورة.'; }
 
 /* ========= كلمة اليوم ========= */
 const WORDS=[
@@ -2119,18 +2104,17 @@ const THEN={irbid:['أم قيس','ph_qais'],ajloun:['قلعة عجلون','ph_aj
 const QS=['شو الأكلة اللي كنتو تعملوها بالعيد وما عاد حدا يعملها؟','احكيلي عن أول مدرسة رحتي عليها.','شو كانت لعبتكم المفضلة وأنتو صغار؟','شو أول مرة شفتي فيها عمّان؟','كيف كان الجيران يفزعوا لبعض؟','شو المثل الشعبي اللي بتحبيه، وليش؟','شو أحلى ذكرى من موسم الزيتون أو الحصاد؟','كيف كان شكل العرس زمان؟'];
 const weekQ=()=>QS[Math.floor(Date.now()/(7*864e5))%QS.length];
 let memMap=null, memPick=null;
-function memAll(){ const s=Data.memories.filter(m=>typeof m.text==='string'&&m.ok); const l=Data.local.memories.filter(x=>!Data.memories.some(y=>y.id===x.id)).map(x=>({...x,mine:true})); return [...s,...l]; }
-function memCard(m){ const meta=h('div',{class:'m'},h('span',{text:clean(m.who,20)+(m.grade?' · الصف '+clean(m.grade,14):'')}),h('span',{text:GEO.g[m.gov]?GEO.g[m.gov].ar:''})); if(m.mine) meta.append(h('span',{text:'على جهازك'})); return h('div',{class:'memcard'},m.q?h('div',{class:'note',text:clean(m.q,120)}):null,h('p',{class:'t',text:clean(m.text,400)}),meta); }
+function memAll(){ const s=Data.memories.filter(m=>typeof m.text==='string'); const l=Data.local.memories.filter(x=>!Data.memories.some(y=>y.id===x.id)).map(x=>({...x,mine:true})); return [...s,...l]; }
+function memCard(m){ const meta=h('div',{class:'m'},h('span',{text:clean(m.who,20)+(m.grade?' · الصف '+clean(m.grade,14):'')}),h('span',{text:GEO.g[m.gov]?GEO.g[m.gov].ar:''})); if(m.mine) meta.append(h('span',{text:mineTag(m)})); return h('div',{class:'memcard'},m.q?h('div',{class:'note',text:clean(m.q,120)}):null,h('p',{class:'t',text:clean(m.text,400)}),meta); }
 function renderMem(){ if(!memMap)return; const o=memMap.over; o.replaceChildren(); const list=memAll(); list.forEach(m=>{ if(!(m.x>=0&&m.x<=GEO.w&&m.y>=0&&m.y<=GEO.h))return; const d=svgEl('circle',{class:'memdot',cx:m.x,cy:m.y,r:7,tabindex:'0',role:'button','aria-label':'ذكرى'}); d.addEventListener('click',e=>{e.stopPropagation();$('memList').replaceChildren(memCard(m));}); o.append(d); }); if(memPick) o.append(svgEl('circle',{class:'memnew',cx:memPick.x,cy:memPick.y,r:8})); $('memList').replaceChildren(...(list.length?list.slice(-5).reverse().map(memCard):[h('p',{class:'note',style:'padding:12px',text:'لا توجد ذكريات بعد. كن أول من يضع نقطة على الخريطة.'})])); }
 function memInit(){ const svg=$('memMap'); memMap=initMap(svg,()=>{}); svg.addEventListener('click',e=>{ const t=e.target; if(!t.classList||!t.classList.contains('g'))return; const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; const p=pt.matrixTransform(svg.getScreenCTM().inverse()); memPick={x:Math.round(p.x),y:Math.round(p.y),gov:t.dataset.id}; $('memPlace').textContent='المكان: '+GEO.g[t.dataset.id].ar; renderMem(); }); for(const id in GEO.g){ const G=GEO.g[id],l=svgEl('text',{x:G.lp[0],y:G.lp[1]+4,'text-anchor':'middle',class:'gname',style:`font-size:${G.r>34?15:(G.r>18?11:9)}px;pointer-events:none`}); l.textContent=G.ar; svg.insertBefore(l,memMap.over); } $('qWeek').replaceChildren(h('small',{text:'سؤال هذا الأسبوع'}),weekQ()); }
-$('memForm').addEventListener('submit',async e=>{ e.preventDefault(); const msg=$('memMsg'); $('memCode').hidden=true; if(!memPick){ msg.textContent='اضغط على الخريطة لتحديد مكان القصة.'; return; } const text=$('memText').value.trim(); if(!text)return; const doc={id:newId('m'),q:weekQ(),text:clean(text,400),who:$('memWho').value,grade:$('memGrade').value,gov:memPick.gov,x:memPick.x,y:memPick.y,ok:!!Data.canEdit,createdAt:Date.now()}; const {id,...body}=doc; const ok=await saveShared('memories',id,body);
-  if(ok) msg.textContent=doc.ok?'أضيفت الذكرى إلى الخريطة.':'وصلت الذكرى، وتظهر بعد موافقة المعلم.'; else { saveLocal('memories',doc); msg.textContent='حُفظت الذكرى على جهازك.'; showCode('memCode',encodeCode({k:'memories',q:doc.q,text:doc.text,who:doc.who,grade:doc.grade,gov:doc.gov,x:doc.x,y:doc.y})); }
+$('memForm').addEventListener('submit',async e=>{ e.preventDefault(); const msg=$('memMsg'); if(!memPick){ msg.textContent='اضغط على الخريطة لتحديد مكان القصة.'; return; } const text=$('memText').value.trim(); if(!text)return; const doc={id:newId('m'),q:weekQ(),text:clean(text,400),who:$('memWho').value,grade:$('memGrade').value,gov:memPick.gov,x:memPick.x,y:memPick.y,createdAt:Date.now()}; msg.textContent='جارٍ الإرسال...'; const res=await share('memories',doc); if(res.state==='refused'){ msg.textContent=res.error; return; }
+  msg.textContent=res.state==='sent'?'وصلت الذكرى، وتظهر للجميع بعد موافقة الإدارة.':'حُفظت الذكرى على جهازك، وتُرسل وحدها حين يعود الاتصال.';
   $('memText').value=''; memPick=null; $('memPlace').textContent='اضغط على الخريطة لتحديد المكان.'; stamp('grandma'); renderMem(); renderClasses(); });
-function renderPending(){ const box=$('pendBox'); if(!box)return; const p=Data.memories.filter(m=>typeof m.text==='string'&&!m.ok); $('pendTitle').textContent=`ذكريات بانتظار الموافقة: ${p.length}`; box.replaceChildren(...p.map(m=>{ const a=h('button',{class:'btn small',type:'button',text:'وافق',onclick:async()=>{ const {id,...rest}=m; await Data.db.collection('memories').doc(id).set({...rest,ok:true}); }}); const c=memCard(m); c.append(h('div',{class:'row'},a,confirmDelete('memories',m.id))); return c; })); }
 
 /* ========= تحدي الصفوف ========= */
 let clsMap=null;
-function classPoints(){ const P={}; GRADES.forEach(g=>P[g]=0); Data.stitches.filter(validStitch).forEach(x=>{ if(P[x.grade]!==undefined) P[x.grade]+=5; }); Data.fazaa.forEach(x=>{ if(P[x.cls]!==undefined) P[x.cls]+=3; }); Data.memories.filter(m=>m.ok).forEach(x=>{ if(P[x.grade]!==undefined) P[x.grade]+=5; }); Data.progress.forEach(x=>{ if(P[x.grade]!==undefined) P[x.grade]+=Math.min(12,+x.stamps||0); }); return P; }
+function classPoints(){ const P={}; GRADES.forEach(g=>P[g]=0); Data.stitches.filter(validStitch).forEach(x=>{ if(P[x.grade]!==undefined) P[x.grade]+=5+Math.min(12,+x.stamps||0); }); Data.fazaa.forEach(x=>{ if(P[x.cls]!==undefined) P[x.cls]+=3; }); Data.memories.forEach(x=>{ if(P[x.grade]!==undefined) P[x.grade]+=5; }); return P; }
 function classRows(all){ const P=classPoints(), max=Math.max(25,...Object.values(P)); return GRADES.filter(g=>all||P[g]>0).map(g=>{ const t=h('div',{class:'ctrack'}),i=h('i',{style:`width:${P[g]/max*100}%`}); t.append(i); return h('div',{class:'crow'+(P[g]?'':' zero')},h('span',{text:g}),t,h('span',{text:P[g]+' نقطة'})); }); }
 function renderClasses(){ const r=classRows(true), P=classPoints(), total=Object.values(P).reduce((a,b)=>a+b,0), n=Math.min(12,Math.floor(total/25)); $('classes').replaceChildren(...r); $('classEmpty').textContent=total?`مجموع المدرسة ${total} نقطة.`+(n<12?` باقي ${25-total%25} نقطة لتضيء محافظة جديدة.`:' أضاءت الخريطة كلها.'):'كل 25 نقطة تضيء محافظة. تبدأ النقاط مع أول مشاركة في السجل المشترك.'; $('clsLit').textContent=`أضاءت المدرسة ${n} من 12 محافظة`; if(clsMap) Object.keys(GEO.g).forEach((id,i)=>clsMap.paths[id].classList.toggle('lit',i<n)); }
 
@@ -2157,10 +2141,10 @@ function showSlides(){ const items=allStitches(), slides=[];
   const r=classRows(); if(r.length) slides.push(()=>{ const box=h('div',{class:'classes',style:'width:min(100%,1100px)'},...r); return h('div',{class:'ssl one'},h('h2',{text:'تحدي الصفوف'}),box); });
   return slides; }
 function showNext(){ const b=$('showBody'); if(!b)return; const sl=showSlides(); b.querySelectorAll('video').forEach(v=>v.pause()); b.replaceChildren(sl[showI%sl.length]()); showI++; clearTimeout(showT); showT=setTimeout(showNext,12000); }
-function showOpen(){ if($('show'))return; vid.pause(); stopPiece(); const ov=h('div',{id:'show',role:'dialog','aria-label':'شاشة المدرسة'},h('div',{class:'top'},h('span',{text:'حكاية وطن'}),h('span',{text:'حكاية وطن... يرويها جيل'})),h('div',{id:'showBody'}),h('div',{class:'ctl'},h('button',{class:'btn onblack small',type:'button',text:'التالي',onclick:showNext}),h('button',{class:'btn onblack small',type:'button',text:'ملء الشاشة',onclick(){ const d=document.documentElement; (document.fullscreenElement?document.exitFullscreen():ov.requestFullscreen&&ov.requestFullscreen())?.catch?.(()=>{}); }}),Data.canEdit?h('button',{class:'btn onblack small',type:'button',text:'جرّب لحظة الحبة 100',onclick(){celebrate();}}):null,h('button',{class:'btn onblack small',type:'button',text:'خروج',onclick:showClose})));
+function showOpen(){ if($('show'))return; vid.pause(); stopPiece(); const ov=h('div',{id:'show',role:'dialog','aria-label':'شاشة المدرسة'},h('div',{class:'top'},h('span',{text:'حكاية وطن'}),h('span',{text:'حكاية وطن... يرويها جيل'})),h('div',{id:'showBody'}),h('div',{class:'ctl'},h('button',{class:'btn onblack small',type:'button',text:'التالي',onclick:showNext}),h('button',{class:'btn onblack small',type:'button',text:'ملء الشاشة',onclick(){ const d=document.documentElement; (document.fullscreenElement?document.exitFullscreen():ov.requestFullscreen&&ov.requestFullscreen())?.catch?.(()=>{}); }}),h('button',{class:'btn onblack small',type:'button',text:'خروج',onclick:showClose})));
   document.body.append(ov); showI=0; showNext(); const f=ov.querySelector('.ctl button'); f&&f.focus(); }
 function showClose(){ clearTimeout(showT); const o=$('show'); if(o){ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); o.querySelectorAll('video').forEach(v=>v.pause()); o.remove(); $('showOpen').focus(); } }
-function check100(n){ if(Data.db&&!Data.sl) return; if(prev100===null||(Data.db&&Data.sl===1)){ prev100=n; return; } if(prev100<100&&n>=100) celebrate(); prev100=n; }
+function check100(n){ if(!Data.sl) return; if(prev100===null){ prev100=n; return; } if(prev100<100&&n>=100) celebrate(); prev100=n; }
 function celebrate(){ if($('c100'))return; const cv=h('canvas',{}),ov=h('div',{id:'c100',role:'dialog','aria-label':'اكتملت الزيتونة'},cv,h('div',null,h('h2',{text:'اكتملت الزيتونة'}),h('p',{text:'مئة حبة، ومئة اسم، وحكاية واحدة.'}),h('button',{class:'btn onblack',type:'button',text:'أغلق',style:'margin-top:22px',onclick(){cancelAnimationFrame(rf);ov.remove();}}))); document.body.append(ov); cv.width=innerWidth; cv.height=innerHeight; const g=cv.getContext('2d'); const P=Array.from({length:170},(_,i)=>({x:Math.random()*cv.width,y:-Math.random()*cv.height,s:8+Math.random()*14,v:1+Math.random()*2.6,r:Math.random()*6,vr:(Math.random()-.5)*.06,o:i%3===0?-1:Math.floor(Math.random()*4)})); let rf=0; (function loop(){ g.fillStyle='rgba(14,18,12,.25)'; g.fillRect(0,0,cv.width,cv.height); P.forEach(p=>{ if(p.o<0) drawLeaf(g,p.x,p.y,p.r,p.s*2.6,p.s*.4,LEAFC[(p.s|0)%LEAFC.length]); else drawOlive(g,p.x,p.y,p.s*.7,p.o,p.r*.2); p.y+=p.v; p.r+=p.vr; p.x+=Math.sin(p.y/60)*.5; if(p.y>cv.height+30) p.y=-30; }); if(!REDUCED) rf=requestAnimationFrame(loop); })(); }
 
 /* ========= التشغيل ========= */
@@ -2180,7 +2164,7 @@ pSelect(0);
 ['pGrade','memGrade'].forEach(id=>{ $(id).replaceChildren(h('option',{value:'',text:'اختر الصف'}),...GRADES.map(g=>h('option',{text:g}))); }); $('fClass').replaceChildren(h('option',{value:'',text:'اختر الصف'}),...GRADES.map(g=>h('option',{text:g})));
 $('pFirst').value=Pass.first||''; $('pFather').value=Pass.father||''; $('pGrade').value=Pass.grade||'';
 ['pFirst','pFather','pGrade'].forEach(id=>$(id).addEventListener('input',()=>{ Pass.first=$('pFirst').value.trim(); Pass.father=$('pFather').value.trim(); Pass.grade=$('pGrade').value; savePass(); renderPass(); fillIdentity(); }));
-$('certBtn').onclick=()=>{ if(pCount()<12)return; if(!Pass.first||!Pass.father||!Pass.grade){ $('certMsg').textContent='اكتب اسمك الأول واسم الأب والصف أولاً.'; return; } $('certMsg').textContent=''; drawCert(); $('certView').hidden=false; $('certSave').hidden=!Data.dl; if(!Data.dl) $('certMsg').textContent='لحفظها، اضغط على الصورة مطولاً أو خذ لقطة شاشة.'; };
+$('certBtn').onclick=()=>{ if(pCount()<12)return; if(!Pass.first||!Pass.father||!Pass.grade){ $('certMsg').textContent='اكتب اسمك الأول واسم الأب والصف أولاً.'; return; } $('certMsg').textContent=''; drawCert(); $('certView').hidden=false; $('certSave').hidden=false; };
 $('certSave').onclick=()=>saveCanvas($('certView'),'certificate.png',$('certSave'),$('certMsg'));
 
 /* ========= سينما الحكاية ========= */
@@ -2223,7 +2207,6 @@ new IntersectionObserver(es=>{ gm.vis=es[0].isIntersecting; if(gm.vis) gameTick(
   const io=new IntersectionObserver(es=>{ es.forEach(e=>{ const a=links[e.target.id]; if(!a)return; a.classList.toggle('on',e.isIntersecting); if(a.classList.contains('passchip')&&e.isIntersecting) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); if(e.isIntersecting&&a.parentElement===nav) nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:REDUCED?'auto':'smooth'}); }); },{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('section.ch').forEach(s=>io.observe(s)); })();
 $('pieceDlg').addEventListener('click',e=>{ if(e.target===e.currentTarget) e.currentTarget.close(); });
-addEventListener('hashchange',routePiece);
 document.addEventListener('keydown',e=>{
   if($('c100')){ if(e.key==='Escape') $('c100').querySelector('button').click(); return; }
   if($('show')){ if(e.key==='Escape') showClose(); else if(e.key==='ArrowLeft'||e.key===' '){ if(e.target.tagName!=='BUTTON'||e.key==='ArrowLeft'){ e.preventDefault(); showNext(); } } return; }
@@ -2240,7 +2223,7 @@ renderGown(); renderFazaa(); renderShelf(); renderMyPiece();
 (function(){ if(!('IntersectionObserver' in window)) return; const els=[...document.querySelectorAll('section.ch>.ch-head, section.ch>*:not(.ch-head):not(dialog):not(canvas[hidden]), .wordbar')]; els.forEach(e=>e.classList.add('rv')); const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px',threshold:.06}); els.forEach(e=>io.observe(e)); })();
 buildThread(); (window.GATE||Promise.resolve()).then(()=>stitchTitle()).then(buildThread);
 init3D(); P3&&P3.show(PIECES[pSel].k);
-initCaps();
+startShared();
 new ResizeObserver(()=>{ clearTimeout(window.__rt); window.__rt=setTimeout(buildThread,150); }).observe($('story'));
 let gw=0; new ResizeObserver(es=>{ const w=es[0].contentRect.width; if(Math.abs(w-gw)>2){ gw=w; drawTreeView(); } }).observe($('treeWrap'));
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ buildThread(); reqTree(); });
@@ -2269,7 +2252,7 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ buildTh
  /* قائمة الفصول */
  const bar=document.querySelector('.bar .wrap'), mb=document.createElement('button'); mb.className='menubtn'; mb.type='button'; mb.setAttribute('aria-expanded','false'); mb.setAttribute('aria-controls','chMenu'); mb.innerHTML='<span aria-hidden="true"></span><b>الفصول</b>'; mb.setAttribute('aria-label','قائمة الفصول'); bar.append(mb);
  const menu=document.createElement('div'); menu.className='chmenu'; menu.id='chMenu'; menu.setAttribute('role','dialog'); menu.setAttribute('aria-modal','true'); menu.setAttribute('aria-label','فصول الحكاية');
- menu.innerHTML='<div class="cm-bg"></div><button class="cm-x" type="button" aria-label="أغلق القائمة"></button><div class="cm-in wrap"><span class="b-k" style="color:#E3BE79">فصول الحكاية</span><ol></ol><div class="cm-foot"><a class="btn" href="#passport">افتح جوازك</a><button class="btn onblack" type="button" id="cmShow">شاشة المدرسة</button></div></div>';
+ menu.innerHTML='<div class="cm-bg"></div><button class="cm-x" type="button" aria-label="أغلق القائمة"></button><div class="cm-in wrap"><span class="b-k" style="color:#E3BE79">فصول الحكاية</span><ol></ol><div class="cm-foot"><a class="btn" href="#passport">افتح جوازك</a><button class="btn onblack" type="button" id="cmShow">شاشة المدرسة</button><a class="btn onblack" href="https://www.afaqalilm.com">آفاق العلم</a></div></div>';
  const ol=menu.querySelector('ol'), cbg=menu.querySelector('.cm-bg');
  info.forEach((c,i)=>{ const li=document.createElement('li'); li.style.setProperty('--i',i); li.innerHTML='<a href="#'+c.id+'"><span>'+pad(c.n)+'</span><em style="font-style:normal"></em></a>'; li.querySelector('em').textContent=c.t; const a=li.firstChild; const show=()=>{ cbg.classList.remove('on'); cbg.style.backgroundImage='url('+c.img+')'; requestAnimationFrame(()=>cbg.classList.add('on')); }; a.addEventListener('mouseenter',show); a.addEventListener('focus',show); ol.append(li); });
  document.body.append(menu);
