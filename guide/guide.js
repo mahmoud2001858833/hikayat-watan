@@ -496,7 +496,7 @@
     catch (e) { note(e.message); return false; }
   }
   // the model's text: escape it, then allow only line breaks and "• " bullets
-  const fmtReply = t => esc(t).split('\n').map(l => l.trim()).filter(Boolean).map(l => /^[•\-]\s*/.test(l) ? `<li>${l.replace(/^[•\-]\s*/, '')}</li>` : `<p>${l}</p>`).join('').replace(/(<li>.*?<\/li>)+/g, m => `<ul>${m}</ul>`);
+  const fmtReply = t => esc(String(t || '').replace(/\*\*|__|^#+\s*/gm, '')).split('\n').map(l => l.trim()).filter(Boolean).map(l => /^[•\-]\s*/.test(l) ? `<li>${l.replace(/^[•\-]\s*/, '')}</li>` : `<p>${l}</p>`).join('').replace(/(<li>.*?<\/li>)+/g, m => `<ul>${m}</ul>`);
   function siteChips(ids) {
     return `<div class="gcsites">${ids.map(id => BY[id]).filter(Boolean).map(s => { const im = imgUrl(s.id); return `<button type="button" class="gcsite" data-cs="${s.id}">${im ? `<img src="${im}" alt="" loading="lazy">` : '<span class="ph"></span>'}<span>${esc(s.n)}</span></button>`; }).join('')}</div>`;
   }
