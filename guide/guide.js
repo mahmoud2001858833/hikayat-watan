@@ -238,9 +238,9 @@
     const sp = await startPoint();
     const body = { action: 'guide_plan', days: P.days, interests: P.interests, pace: P.pace, group: P.group, month: +$('#pMonth').value, request: $('#pRequest').value, ...sp };
     if (change && plan.data) Object.assign(body, { previous: plan.data, change, days: plan.data.meta.days });
-    $('#pOut').innerHTML = `<div class="gwait panel"><svg viewBox="0 0 220 60"><path d="M5 40 Q 40 5 75 35 T 145 30 T 215 25"/></svg><p>${change ? 'الدليل يعيد خياطة رحلتك...' : 'الدليل يخيط رحلتك من حكايات الأردن...'}</p><span class="note">يختار المواقع، يرتّبها على الطريق، ويكتب حكاية كل محطة.</span></div>`;
+    $('#pOut').innerHTML = `<div class="gwait panel"><svg viewBox="0 0 220 60"><path d="M5 40 Q 40 5 75 35 T 145 30 T 215 25"/></svg><p>${change ? 'الدليل يعيد خياطة رحلتك...' : 'الدليل يخيط رحلتك من حكايات الأردن...'}</p><span class="note">يختار المواقع، يرتّبها على الطريق، ويتأكد إنه ما في يوم قيادته طويلة. قد ياخد دقيقة.</span></div>`;
     $('#pGo').disabled = true;
-    const r = await api(body, 90000);
+    const r = await api(body, 150000);
     plan.busy = false; $('#pGo').disabled = false;
     if (!r.ok) { $('#pOut').innerHTML = `<p class="gwarn panel" style="padding:16px">${esc(r.error || 'تعذّر تصميم الرحلة.')}</p>`; return; }
     plan.data = r.plan; plan.data.cover = null;
@@ -288,6 +288,7 @@
                     <div class="gart" data-artbox="${s.id}"></div>
                   </div>
                 </div>`).join('')}
+              ${day.back ? `<div class="gstop"><div class="t"></div><div><div class="lg">بالسيارة ~${fmtMin(day.back.min)} · ${day.back.km} كم</div><b>العودة إلى ${esc(day.back.to)}</b></div></div>` : ''}
               <div class="gextra">${day.night ? `<span><b>المبيت:</b> ${esc(day.night)}</span>` : ''}${day.food ? `<span><b>أكلة اليوم:</b> ${esc(day.food)}</span>` : ''}${day.drive ? `<span><b>قيادة اليوم:</b> ~${fmtMin(day.drive)}</span>` : ''}</div>
               ${day.tip ? `<p class="tp" style="color:var(--olive)">${esc(day.tip)}</p>` : ''}
             </div>
