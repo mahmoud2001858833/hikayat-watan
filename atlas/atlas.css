@@ -1,0 +1,652 @@
+/* ================================================================
+   أطلس الأردن — رحلة من الشمال إلى الجنوب
+   جميع القواعد محصورة تحت #atlas وبمتغيرات theme/museum.css فقط
+   ================================================================ */
+
+#atlas,
+#atlas *,
+#atlas *::before,
+#atlas *::after {
+  box-sizing: border-box;
+}
+
+#atlas {
+  position: relative;
+  color: var(--ink);
+  font-family: var(--text);
+}
+
+#atlas h2,
+#atlas h3,
+#atlas p,
+#atlas figure {
+  margin: 0;
+}
+
+/* ضمان سلوك الأزرار والتبويبات حتى عند تحميل الصفحة مستقلة */
+#atlas .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+#atlas .tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 15px;
+  cursor: pointer;
+  line-height: 1.4;
+  transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+}
+
+/* ---------- الترويسة والفلاتر ---------- */
+#atlas .at-head {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 48px;
+  max-width: 780px;
+}
+
+#atlas .at-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--ui);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ochre);
+  letter-spacing: .5px;
+}
+
+#atlas .at-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+
+#atlas .at-title {
+  font-family: var(--display);
+  font-size: clamp(34px, 4.8vw, 56px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+#atlas .at-lead {
+  font-family: var(--text);
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+#atlas .at-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 8px;
+}
+
+#atlas .at-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#atlas .at-geo-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+#atlas .at-geo-msg {
+  font-family: var(--ui);
+  font-size: 13.5px;
+  color: var(--ochre);
+}
+
+#atlas .at-geo-msg:empty {
+  display: none;
+}
+
+/* ---------- الشبكة الرئيسية (RTL: البطاقات يميناً، الخريطة يساراً) ---------- */
+#atlas .at-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+/* ---------- الخريطة اللاصقة ---------- */
+#atlas .at-map-col {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 84px;
+  align-self: start;
+}
+
+#atlas .at-map-box {
+  background: var(--sand);
+  border: 1px solid var(--sand-3);
+  border-radius: var(--r-lg);
+  padding: 20px 20px 16px;
+  display: grid;
+  gap: 14px;
+}
+
+#atlas .at-map-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+#atlas .at-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - 210px);
+  overflow: visible;
+}
+
+#atlas .at-gov {
+  fill: var(--sand-2);
+  stroke: var(--sand-4);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  transition: fill .35s var(--ease), stroke .35s var(--ease);
+}
+
+#atlas .at-gov.at-gov-on {
+  fill: var(--sand-2);
+  stroke: var(--gold);
+}
+
+#atlas .at-route {
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#atlas .at-dot {
+  cursor: pointer;
+  outline: none;
+  transition: opacity .3s var(--ease);
+}
+
+#atlas .at-dot.at-dim {
+  opacity: .25;
+}
+
+#atlas .at-dot-hit {
+  fill: transparent;
+}
+
+#atlas .at-dot-pt {
+  fill: var(--ochre);
+  stroke: var(--sand-2);
+  stroke-width: 1.4;
+  transition: fill .25s var(--ease), r .25s var(--ease);
+}
+
+#atlas .at-dot:hover .at-dot-pt,
+#atlas .at-dot:focus-visible .at-dot-pt {
+  fill: var(--ink);
+}
+
+#atlas .at-dot:focus-visible .at-dot-pt {
+  stroke: var(--gold);
+  stroke-width: 2.5;
+}
+
+#atlas .at-active-layer {
+  pointer-events: none;
+}
+
+#atlas .at-active-ring {
+  fill: var(--gold-2);
+  fill-opacity: .35;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+}
+
+#atlas .at-active-dot {
+  fill: var(--ink);
+  stroke: var(--sand-2);
+  stroke-width: 2.2;
+}
+
+#atlas .at-label-bg {
+  fill: var(--sand-2);
+  stroke: var(--gold-2);
+  stroke-width: 1.2;
+}
+
+#atlas .at-label-txt {
+  font-family: var(--ui);
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--ink);
+  direction: rtl;
+}
+
+#atlas .at-map-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sand-3);
+}
+
+#atlas .at-counter {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+#atlas .at-map-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 0;
+  text-align: end;
+}
+
+#atlas .at-map-site {
+  display: none;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+#atlas .at-map-gov {
+  font-family: var(--ui);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ochre);
+}
+
+/* ---------- بطاقات المعروضات ---------- */
+#atlas .at-cards {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  min-width: 0;
+}
+
+#atlas .at-card {
+  background: var(--sand-2);
+  border: 1px solid var(--sand-3);
+  border-radius: var(--r-lg);
+  padding: clamp(20px, 3vw, 32px);
+  display: grid;
+  gap: 22px;
+  scroll-margin-top: 96px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity .65s var(--ease),
+    transform .65s var(--ease),
+    border-color .35s var(--ease);
+}
+
+#atlas .at-card.at-in {
+  opacity: 1;
+  transform: none;
+}
+
+#atlas .at-card.on {
+  border-color: var(--gold-2);
+}
+
+#atlas .at-card[hidden] {
+  display: none;
+}
+
+/* إطار الصورة أو اللوحة الطباعية */
+#atlas .at-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: calc(100% - 18px);
+  margin: 9px auto;
+  border-radius: var(--r);
+  outline: 1px solid var(--gold-2);
+  outline-offset: 8px;
+  overflow: hidden;
+  background: var(--sand-2);
+}
+
+#atlas .at-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--r);
+}
+
+/* اللوحة الطباعية للمواقع بلا صورة */
+#atlas .at-plate {
+  width: 100%;
+  height: 100%;
+  background: var(--sand-2);
+  border: 1px solid var(--sand-3);
+  border-radius: var(--r);
+  padding: clamp(20px, 4vw, 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 12px;
+}
+
+#atlas .at-plate-rule {
+  width: 44px;
+  height: 1px;
+  background: var(--gold-2);
+  flex-shrink: 0;
+}
+
+#atlas .at-plate-center {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  max-width: 100%;
+}
+
+#atlas .at-plate-ar {
+  font-family: var(--display);
+  font-size: clamp(26px, 3.6vw, 44px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+#atlas .at-plate-en {
+  font-family: var(--ui);
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--ink-3);
+  letter-spacing: .06em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+#atlas .at-plate-coords {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--ui);
+  font-size: 13px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+#atlas .at-coord-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* رأس البطاقة: الرقم المفرّغ + الاسم */
+#atlas .at-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#atlas .at-card-titles {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+#atlas .at-name {
+  font-family: var(--display);
+  font-size: clamp(26px, 3.1vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+#atlas .at-en {
+  font-family: var(--ui);
+  font-size: 13.5px;
+  color: var(--ink-3);
+  letter-spacing: .04em;
+  direction: ltr;
+  unicode-bidi: isolate;
+  justify-self: start;
+}
+
+#atlas .at-num {
+  font-family: var(--display);
+  font-size: clamp(44px, 5vw, 56px);
+  font-weight: 700;
+  line-height: .95;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--gold);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* بطاقة المتحف (البيانات المختصرة) */
+#atlas .at-plaque {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  padding-block: 10px;
+  border-top: 1px solid var(--sand-3);
+  border-bottom: 1px solid var(--sand-3);
+  font-family: var(--ui);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+#atlas .at-plaque-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+#atlas .at-plaque-item[hidden] {
+  display: none;
+}
+
+#atlas .at-plaque-item + .at-plaque-item::before {
+  content: "·";
+  margin-inline: 10px;
+  color: var(--sand-4);
+  font-weight: 700;
+}
+
+#atlas .at-unesco {
+  color: var(--ochre);
+  border: 1px solid var(--gold-2);
+  background: var(--sand);
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+#atlas .at-dist {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* الوصف والموسم */
+#atlas .at-blurb {
+  font-family: var(--text);
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+
+#atlas .at-season {
+  font-family: var(--ui);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ochre);
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--gold-2);
+}
+
+/* أزرار الإجراءات */
+#atlas .at-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+/* ---------- الجوال (≤860px) ---------- */
+@media (max-width: 860px) {
+  #atlas .at-head {
+    margin-bottom: 24px;
+  }
+
+  #atlas .at-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  #atlas .at-map-col {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: 64px;
+    z-index: 5;
+  }
+
+  #atlas .at-cards {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 44px;
+  }
+
+  #atlas .at-map-box {
+    height: 120px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  #atlas .at-map-stage {
+    width: auto;
+    height: 100px;
+    flex-shrink: 0;
+  }
+
+  #atlas .at-svg {
+    height: 100px;
+    width: auto;
+    max-height: 100px;
+  }
+
+  #atlas .at-gov {
+    stroke-width: .85;
+  }
+
+  #atlas .at-active-label {
+    display: none;
+  }
+
+  #atlas .at-map-foot {
+    flex: 1;
+    min-width: 0;
+    border-top: 0;
+    padding-top: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  #atlas .at-map-meta {
+    align-items: flex-start;
+    text-align: start;
+    width: 100%;
+  }
+
+  #atlas .at-map-site {
+    display: block;
+  }
+
+  #atlas .at-counter {
+    font-size: 16px;
+    color: var(--ink-2);
+  }
+
+  #atlas .at-card {
+    padding: 18px;
+    gap: 16px;
+    scroll-margin-top: 204px;
+  }
+
+  #atlas .at-plate {
+    padding: 16px;
+  }
+
+  #atlas .at-plate-ar {
+    font-size: clamp(22px, 6.2vw, 32px);
+  }
+
+  #atlas .at-num {
+    font-size: 40px;
+  }
+}
+
+/* ---------- احترام تفضيل تقليل الحركة ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #atlas .at-card {
+    opacity: 1;
+    transform: none;
+    transition: border-color .2s;
+  }
+
+  #atlas .at-gov,
+  #atlas .at-dot,
+  #atlas .at-dot-pt,
+  #atlas .tab {
+    transition: none;
+  }
+}

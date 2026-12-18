@@ -1,0 +1,157 @@
+/* الأجنحة الثلاثة والصفحة التعريفية والمرشد العائم. يُحمَّل بعد museum.css. */
+
+/* ---------- إظهار الجناح الحالي فقط ---------- */
+html[data-wing="home"] #tourWing, html[data-wing="home"] #story,
+html[data-wing="tour"] #home, html[data-wing="tour"] #story,
+html[data-wing="history"] #home, html[data-wing="history"] #tourWing{display:none!important}
+html:not([data-wing="history"]) .rail, html:not([data-wing="history"]) .menubtn, html:not([data-wing="history"]) #threadSvg{display:none!important}
+.wing-anchor{display:block;height:0}
+
+/* ---------- تنقّل الأجنحة في الشريط ---------- */
+.wingnav{order:2;display:inline-flex;gap:4px;margin-inline-start:18px;padding:3px;border:1px solid var(--sand-3);border-radius:999px;background:var(--sand-2)}
+.wingnav a{font:500 14px var(--ui);color:var(--ink-2);text-decoration:none;padding:6px 14px;border-radius:999px;transition:background .3s,color .3s}
+.wingnav a:hover{color:var(--ink)}
+.wingnav a[aria-current="page"]{background:var(--ink);color:#FBF8F2}
+.bar .menubtn{order:3}
+.bar .passchip{order:4}
+html[data-wing="history"] .bar .menubtn{margin-inline-start:auto}
+html:not([data-wing="history"]) .bar .passchip{margin-inline-start:auto}
+@media (max-width:640px){
+  .bar .wrap{flex-wrap:wrap;row-gap:0;padding-block:6px}
+  .wingnav{order:5;flex-basis:100%;justify-content:center;margin:2px 0 4px}
+  .wingnav a{flex:1;text-align:center;padding:5px 8px}
+}
+
+/* ---------- الصفحة التعريفية ---------- */
+.ld-k{font:500 13.5px var(--ui);color:var(--ochre);letter-spacing:.5px;margin:0}
+.ld-hero{display:grid;align-content:center;justify-items:center;text-align:center;gap:8px;padding-block:clamp(32px,5vh,60px) clamp(60px,9vh,100px)}
+.ld-t{font:700 clamp(60px,8.5vw,116px)/1 var(--display);color:var(--ink);margin:6px 0 0}
+.ld-s{font:400 clamp(22px,2.6vw,32px)/1.4 var(--voice);color:var(--ink-2);margin:0}
+.ld-s::after{content:"";display:block;width:64px;height:1px;background:var(--gold);margin:22px auto 0}
+.ld-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);width:min(100%,920px);margin-top:clamp(26px,5vh,48px)}
+.ld-door{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:18px 18px 26px;border:1px solid var(--sand-3);border-radius:999px 999px var(--r-lg) var(--r-lg);background:var(--sand-2);transition:border-color .4s,transform .5s var(--ease)}
+.ld-arch{display:block;width:100%;aspect-ratio:16/10;border-radius:999px 999px 6px 6px;background:var(--sand-3) center/cover no-repeat;margin-bottom:10px;filter:saturate(.9);transition:filter .6s}
+.ld-dk{font:500 12.5px var(--ui);color:var(--ochre);letter-spacing:.5px}
+.ld-door b{font:700 clamp(30px,3.4vw,42px)/1.15 var(--display)}
+.ld-dd{font:400 15px/1.8 var(--text);color:var(--ink-2);max-width:34ch}
+.ld-go{margin-top:10px;font:500 14.5px var(--ui);padding:9px 20px;border-radius:999px;border:1px solid var(--ink);transition:background .3s,color .3s}
+.ld-door:hover{border-color:var(--gold-2);transform:translateY(-4px)}
+.ld-door:hover .ld-arch{filter:saturate(1.05)}
+.ld-door:hover .ld-go,.ld-door:focus-visible .ld-go{background:var(--ink);color:#FBF8F2}
+.ld-band{border-block:1px solid var(--sand-3);background:var(--sand-2)}
+.ld-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding-block:34px}
+.ld-nums div{display:grid;gap:2px}
+.ld-nums div+div{border-inline-start:1px solid var(--sand-3)}
+.ld-nums b{font:700 clamp(36px,4vw,52px)/1.1 var(--display);color:var(--ink)}
+.ld-nums span{font:500 13.5px var(--ui);color:var(--ink-2)}
+.ld-about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);padding-block:clamp(80px,10vw,130px);align-items:start}
+.ld-about h2,.ld-ai h2{font-size:clamp(32px,4vw,52px);line-height:1.2;margin:8px 0 14px}
+.ld-about p:not(.ld-k),.ld-ai p:not(.ld-k){color:var(--ink-2);font-size:17px;max-width:46ch}
+.ld-steps{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;gap:0}
+.ld-steps li{counter-increment:st;display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto;column-gap:16px;padding:20px 0;border-top:1px solid var(--sand-3)}
+.ld-steps li:last-child{border-bottom:1px solid var(--sand-3)}
+.ld-steps li::before{content:counter(st,decimal-leading-zero);grid-row:1/3;font:400 34px/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--gold)}
+.ld-steps b{font:700 21px/1.4 var(--display)}
+.ld-steps span{color:var(--ink-2);font-size:15.5px;line-height:1.8}
+.ld-ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:0 clamp(80px,10vw,130px)}
+.ld-ai .btn{margin-top:10px}
+.ld-ai-demo{display:grid;gap:10px;padding:24px;border:1px solid var(--sand-3);border-radius:var(--r-lg);background:var(--sand-2)}
+.dm{max-width:86%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.8}
+.dm.me{justify-self:start;background:var(--ink);color:#FBF8F2;border-start-start-radius:4px}
+.dm.ai{justify-self:end;background:var(--sand);border:1px solid var(--sand-3);border-start-end-radius:4px}
+@media (max-width:860px){
+  .ld-about,.ld-ai{grid-template-columns:minmax(0,1fr)}
+  .ld-nums{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+  .ld-nums div:nth-child(3){border-inline-start:0}
+}
+@media (max-width:600px){
+  .ld-hero{min-height:0;padding-top:34px}
+  .ld-doors{grid-template-columns:minmax(0,1fr)}
+  .ld-arch{aspect-ratio:16/10}
+}
+
+/* ---------- رأس جناح السياحة ---------- */
+.wing-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:calc(88svh - 64px);padding-block:clamp(40px,6vh,72px)}
+.wing-head h1{font:700 clamp(54px,7.4vw,104px)/1.05 var(--display);margin:8px 0 16px}
+.wing-head p:not(.ld-k){color:var(--ink-2);font-size:18px;max-width:44ch}
+.wh-acts{gap:10px;margin-top:22px;flex-wrap:wrap}
+.wh-img{height:min(70vh,600px);border-radius:999px 999px 6px 6px;background:var(--sand-3) center/cover no-repeat;outline:1px solid var(--gold-2);outline-offset:12px}
+@media (max-width:860px){
+  .wing-head{grid-template-columns:minmax(0,1fr);min-height:0}
+  .wh-img{order:-1;height:min(46vh,380px);margin:10px 12px 18px}
+}
+#guide .gtab-ask{background:var(--thread)!important;border-color:var(--thread)!important;color:#FBF8F2!important}
+
+/* ---------- المرشد العائم ---------- */
+.gfab{position:fixed;left:max(20px,env(safe-area-inset-left,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:120;display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;border:0;border-radius:999px;background:var(--ink);color:#FBF8F2;font:500 15px var(--ui);cursor:pointer;box-shadow:0 14px 34px -14px rgba(29,26,23,.6);transition:transform .4s var(--ease),opacity .3s}
+.gfab i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);position:relative}
+.gfab i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--gold);animation:fabPulse 2.6s ease-out 3}
+.gfab svg{width:18px;height:18px}
+.gfab:hover{transform:translateY(-2px)}
+@keyframes fabPulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.5);opacity:0}}
+html.dock-open .gfab{opacity:0;pointer-events:none;transform:translateY(10px)}
+.gdock{position:fixed;left:max(20px,env(safe-area-inset-left,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:130;width:min(420px,calc(100vw - 40px));height:min(720px,calc(100svh - 40px));display:grid;grid-template-rows:auto auto minmax(0,1fr);background:var(--sand-2);border:1px solid var(--sand-3);border-radius:18px;box-shadow:0 30px 80px -30px rgba(29,26,23,.55);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(14px) scale(.98);transform-origin:bottom left;transition:opacity .3s,transform .4s var(--ease),visibility 0s .4s}
+html.dock-open .gdock{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .4s var(--ease)}
+.gd-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--sand-3)}
+.gd-h .av{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;flex:0 0 auto}
+.gd-h .av svg{width:18px;height:18px}
+.gd-h b{display:block;font:700 18px/1.2 var(--display)}
+.gd-h small{display:block;font:400 12.5px var(--ui);color:var(--ink-2)}
+.gd-h .sp{flex:1}
+.gd-h button{width:36px;height:36px;border-radius:50%;border:1px solid var(--sand-3);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.gd-h button:hover{border-color:var(--ink)}
+.gd-h button svg{width:17px;height:17px}
+.gd-h button[aria-pressed="true"]{background:var(--ink);color:#FBF8F2;border-color:var(--ink)}
+.gdock .gcmap{height:0;min-height:0;border:0;border-radius:0;transition:height .45s var(--ease)}
+.gdock.mapon .gcmap{height:190px;border-bottom:1px solid var(--sand-3)}
+.gdock .gcside{height:auto;border:0;border-radius:0;padding:12px 14px;background:transparent;min-height:0}
+@media (max-width:600px){
+  .gfab{padding:8px 14px 8px 8px}
+  .gdock{left:0;bottom:0;width:100vw;height:100svh;border-radius:0;border:0}
+  .gdock.mapon .gcmap{height:200px}
+}
+@media (prefers-reduced-motion:reduce){.gfab i::after{animation:none}.gdock,.gdock .gcmap{transition:none}}
+@media print{.gfab,.gdock{display:none!important}}
+
+/* ---------- بداية جناح السياحة ---------- */
+.tw-how{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;counter-reset:tw;max-width:520px}
+.tw-how li{counter-increment:tw;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;padding:12px 0;border-top:1px solid var(--sand-3)}
+.tw-how li:last-child{border-bottom:1px solid var(--sand-3)}
+.tw-how li::before{content:counter(tw);grid-row:1/3;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--ochre);display:grid;place-items:center;font:500 14px var(--ui)}
+.tw-how b{font:700 18px/1.4 var(--display)}
+.tw-how span{color:var(--ink-2);font-size:14.5px;line-height:1.7}
+.tw-sec{padding-block:clamp(56px,7vw,96px) 0}
+.tw-h{display:grid;gap:6px;margin-bottom:28px;max-width:640px}
+.tw-h h2{font-size:clamp(32px,4.2vw,54px);line-height:1.15;margin:0}
+.tw-h p:not(.ld-k){color:var(--ink-2);margin:0}
+.tw-ask{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tw-opt{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:center;text-align:start;padding:20px 22px;border:1px solid var(--sand-3);border-radius:var(--r-lg);background:var(--sand-2);color:var(--ink);text-decoration:none;cursor:pointer;font:inherit;transition:border-color .3s,transform .4s var(--ease),background .3s}
+.tw-opt svg{grid-row:1/3;width:44px;height:44px;padding:10px;border-radius:50%;background:var(--sand);color:var(--thread);border:1px solid var(--sand-3);transition:background .3s,color .3s}
+.tw-opt b{font:700 20px/1.35 var(--display)}
+.tw-opt span{font-size:14px;line-height:1.6;color:var(--ink-2)}
+.tw-opt:hover,.tw-opt:focus-visible{border-color:var(--gold-2);transform:translateY(-3px)}
+.tw-opt:hover svg,.tw-opt:focus-visible svg{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+.tw-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--sand-3);border-radius:var(--r-lg);background:var(--sand-2);overflow:hidden}
+.tw-step{display:grid;align-content:start;gap:12px;padding:24px}
+.tw-step+.tw-step{border-inline-start:1px solid var(--sand-3)}
+.tw-n{font:400 34px/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--gold)}
+.tw-step b{font:700 21px/1.3 var(--display)}
+.tw-chips{display:flex;flex-wrap:wrap;gap:8px}
+.tw-chips button{font:500 14px var(--ui);padding:8px 15px;border-radius:999px;border:1px solid var(--sand-4);background:var(--sand-2);color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tw-chips button:hover{border-color:var(--ink)}
+.tw-chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#FBF8F2}
+.tw-go{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 24px;border-top:1px solid var(--sand-3);background:var(--sand)}
+.tw-go .btn{padding:13px 34px;font-size:16.5px}
+.tw-ready{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tw-trip{display:grid;grid-template-rows:auto auto 1fr auto auto;gap:8px;padding:10px 10px 18px;border:1px solid var(--sand-3);border-radius:var(--r-lg);background:var(--sand-2);transition:border-color .3s,transform .4s var(--ease)}
+.tw-trip:hover{border-color:var(--gold-2);transform:translateY(-3px)}
+.tw-pic{position:relative;aspect-ratio:16/10;border-radius:6px;background:var(--sand-3) center/cover no-repeat;margin-bottom:6px}
+.tw-days{position:absolute;top:10px;inset-inline-start:10px;font:500 12.5px var(--ui);padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink)}
+.tw-trip h3,.tw-trip p,.tw-trip .btn{margin-inline:8px}
+.tw-trip h3{font-size:24px;margin-block:0}
+.tw-trip p{margin-block:0;color:var(--ink-2);font-size:15px;line-height:1.75}
+.tw-trip .tw-stops{font:500 13px/1.7 var(--ui);color:var(--ochre)}
+.tw-trip .btn{justify-self:start;margin-top:6px}
+#tourWing #atlas{padding-top:clamp(64px,8vw,110px)}
+@media (max-width:980px){.tw-ask,.tw-ready{grid-template-columns:repeat(2,minmax(0,1fr))}.tw-plan{grid-template-columns:minmax(0,1fr)}.tw-step+.tw-step{border-inline-start:0;border-top:1px solid var(--sand-3)}}
+@media (max-width:600px){.tw-ask,.tw-ready{grid-template-columns:minmax(0,1fr)}.tw-opt{padding:16px}.tw-step{padding:18px}.tw-go{padding:16px 18px}.tw-go .btn{width:100%}}

@@ -218,8 +218,9 @@
       paint();
     });
     paint();
+    return paint;
   }
-  seg('#pInterests', 'interests', true); seg('#pPace', 'pace'); seg('#pGroup', 'group');
+  const repaint = [seg('#pInterests', 'interests', true), seg('#pPace', 'pace'), seg('#pGroup', 'group')];
 
   async function startPoint() {
     const v = $('#pStart').value;
@@ -403,9 +404,216 @@
     if (e.target.closest('#idAgain')) fileIn.click();
   });
 
+
+
+  // the guide floats in a corner on every wing: a button, and a panel with the chat and a fold-out map
+  const D = sel => document.querySelector(sel);
+  const ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 4.6L19 9l-4 3.4L16.2 18 12 15.3 7.8 18 9 12.4 5 9l5.1-1.4z"/></svg>';
+  const fab = document.createElement('button');
+  fab.className = 'gfab'; fab.type = 'button'; fab.setAttribute('aria-haspopup', 'dialog');
+  fab.innerHTML = `<i>${ICO}</i><span>المرشد الذكي</span>`;
+  const dock = document.createElement('aside');
+  dock.className = 'gdock'; dock.id = 'gDock'; dock.setAttribute('role', 'dialog'); dock.setAttribute('aria-label', 'المرشد الذكي');
+  dock.innerHTML = `<div class="gd-h"><span class="av">${ICO}</span><span><b>المرشد الذكي</b><small>يعرف مكانك، يرسم طريقك، ويصمم رحلتك</small></span><span class="sp"></span>
+    <button type="button" id="cMapT" aria-pressed="false" aria-label="الخريطة" title="الخريطة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
+    <button type="button" id="cNew" aria-label="محادثة جديدة" title="محادثة جديدة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg></button>
+    <button type="button" id="cX" aria-label="إغلاق" title="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="gcmap" id="cMap" aria-label="خريطة المرشد"></div>
+    <div class="gcside">
+      <div class="gclog" id="cLog" role="log" aria-live="polite"></div>
+      <div class="gcsugg" id="cSugg"></div>
+      <form class="gcform" id="cForm" autocomplete="off">
+        <button class="gcloc" type="button" id="cLoc" aria-label="شارك موقعي" title="شارك موقعي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></button>
+        <input type="text" id="cIn" maxlength="500" placeholder="بدي رحلة يومين للعيلة بالشمال…" aria-label="رسالتك للمرشد">
+        <button class="btn" type="submit" id="cSend">أرسل</button>
+      </form>
+      <p class="ghint">المواقع والمسافات من بيانات مدققة. تأكد من الأوقات والأسعار من المصادر الرسمية.</p>
+    </div>`;
+  document.body.append(fab, dock);
+  const R0 = document.documentElement;
+  function mapOn(on) {
+    dock.classList.toggle('mapon', on); D('#cMapT').setAttribute('aria-pressed', String(on));
+    if (on) chatMap().then(() => setTimeout(() => C.map && C.map.invalidateSize(), 480));
+  }
+  function openDock() { R0.classList.add('dock-open'); setTimeout(() => D('#cIn').focus({ preventScroll: true }), 300); }
+  function closeDock() { R0.classList.remove('dock-open'); fab.focus({ preventScroll: true }); }
+  fab.addEventListener('click', openDock);
+  D('#cX').addEventListener('click', closeDock);
+  D('#cMapT').addEventListener('click', () => mapOn(!dock.classList.contains('mapon')));
+  D('#cNew').addEventListener('click', () => { C.log = []; saveChat(); renderChat(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && R0.classList.contains('dock-open')) closeDock(); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-open-guide]')) { e.preventDefault(); openDock(); } });
+  /* ---------- 0) اسأل الدليل: محادثة تعرف مكانك وترسم الخريطة وتصمم الرحلة ---------- */
+  const C = { map: null, L: null, marks: [], route: null, me: null, log: [], busy: false };
+  try { C.log = JSON.parse(sessionStorage.getItem('guide.chat') || '[]').slice(-30); } catch (e) { C.log = []; }
+  const saveChat = () => { try { sessionStorage.setItem('guide.chat', JSON.stringify(C.log.slice(-30))); } catch (e) { } };
+  const WELCOME = 'أهلاً فيك! أنا دليل الحكاية. اسألني عن أي مكان بالأردن، أو قلّي شو بتحب وكم يوم عندك وبصمّملك رحلة، وبرسملك الطريق على الخريطة.';
+  const FIRST = ['شو أقرب موقع أثري إلي؟', 'رحلة يومين للعيلة بالشمال', 'وين أروح بالشتا؟'];
+  let chatMapP = null; // one shared setup: the map fold and the first answer may both ask for it at once
+  function chatMap() {
+    if (C.map) { setTimeout(() => C.map.invalidateSize(), 50); return Promise.resolve(true); }
+    if (!chatMapP) chatMapP = leaflet().then(L => {
+      C.L = L; C.map = baseMap(D('#cMap'), L);
+      if (M.me) chatMe(M.me);
+      return true;
+    }, () => { chatMapP = null; D('#cMap').innerHTML = '<p class="note" style="padding:20px">تعذّر تحميل الخريطة.</p>'; return false; });
+    return chatMapP;
+  }
+  function chatMe(p) {
+    C.me = { lat: p.lat, lon: p.lon };
+    if (!C.map) return;
+    if (C.meMark) C.meMark.setLatLng([p.lat, p.lon]);
+    else C.meMark = C.L.marker([p.lat, p.lon], { icon: C.L.divIcon({ className: '', html: '<div class="gme"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: 'أنت هنا' }).addTo(C.map);
+  }
+  async function chatShow(ids) {
+    const opening = !dock.classList.contains('mapon');
+    if (opening) mapOn(true);
+    if (!(await chatMap())) return;
+    if (opening) { await new Promise(r => setTimeout(r, 480)); C.map.invalidateSize(); }
+    C.marks.forEach(m => m.remove()); C.marks = [];
+    const pts = ids.map(id => BY[id]).filter(Boolean);
+    pts.forEach((s, i) => {
+      const mk = C.L.marker([s.lat, s.lon], { icon: pin(C.L, i + 1, s.u ? 'u' : ''), title: s.n }).addTo(C.map);
+      mk.bindTooltip(s.n, { direction: 'top', offset: [0, -26] });
+      C.marks.push(mk);
+    });
+    const all = pts.map(s => [s.lat, s.lon]); if (C.me) all.push([C.me.lat, C.me.lon]);
+    if (all.length === 1) C.map.flyTo(all[0], 11, { duration: .8 });
+    else if (all.length) C.map.flyToBounds(all, { padding: [40, 40], duration: .8, maxZoom: 11 });
+  }
+  async function chatRoute(id) {
+    const s = BY[id]; if (!s || !C.me) return null;
+    if (!dock.classList.contains('mapon')) await chatShow([id]);
+    if (!C.map) return null;
+    const r = await roadRoute([C.me, s]);
+    if (C.route) C.route.remove();
+    C.route = C.L.polyline(r.line, { color: '#8C3A28', weight: 5, opacity: .9, dashArray: r.road ? null : '8 8' }).addTo(C.map);
+    C.map.flyToBounds(C.route.getBounds(), { padding: [40, 40], duration: .8 });
+    return r;
+  }
+  async function chatLocate() {
+    try { const p = await locate(); setMe(p, false); chatMe(p); return true; }
+    catch (e) { note(e.message); return false; }
+  }
+  // the model's text: escape it, then allow only line breaks and "• " bullets
+  const fmtReply = t => esc(t).split('\n').map(l => l.trim()).filter(Boolean).map(l => /^[•\-]\s*/.test(l) ? `<li>${l.replace(/^[•\-]\s*/, '')}</li>` : `<p>${l}</p>`).join('').replace(/(<li>.*?<\/li>)+/g, m => `<ul>${m}</ul>`);
+  function siteChips(ids) {
+    return `<div class="gcsites">${ids.map(id => BY[id]).filter(Boolean).map(s => { const im = imgUrl(s.id); return `<button type="button" class="gcsite" data-cs="${s.id}">${im ? `<img src="${im}" alt="" loading="lazy">` : '<span class="ph"></span>'}<span>${esc(s.n)}</span></button>`; }).join('')}</div>`;
+  }
+  function bubble(m) {
+    const div = document.createElement('div');
+    div.className = 'gcmsg ' + (m.role === 'user' ? 'me' : 'ai');
+    if (m.role === 'user') div.textContent = m.content;
+    else {
+      div.innerHTML = fmtReply(m.content) + (m.ids && m.ids.length ? siteChips(m.ids) : '') +
+        (m.route ? `<p class="gcroute">الطريق إلى ${esc(BY[m.route.id] ? BY[m.route.id].n : '')}: نحو ${m.route.km} كم، ${fmtMin(m.route.min)} بالسيارة${m.route.road ? '' : ' (تقدير)'} · <a href="${gmaps(C.me, BY[m.route.id])}" target="_blank" rel="noopener">افتحه بخرائط Google</a></p>` : '') +
+        (m.locate ? '<button type="button" class="btn small ghost" data-cl="1">شارك موقعي</button>' : '') +
+        (m.plan ? `<div class="gcplan"><b>${esc(m.plan)}</b><button type="button" class="btn small" data-cp="1">افتح الرحلة كاملة</button></div>` : '');
+    }
+    return div;
+  }
+  // stick to the newest message, also after the site photos in it load
+  function toEnd() { const l = D('#cLog'); const go = () => { l.scrollTop = l.scrollHeight; }; requestAnimationFrame(go); setTimeout(go, 350); l.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', go, { once: true }); }); }
+  function renderChat() {
+    const log = D('#cLog');
+    log.innerHTML = '';
+    log.append(bubble({ role: 'assistant', content: WELCOME }));
+    C.log.forEach(m => log.append(bubble(m)));
+    toEnd();
+    if (!C.log.length) sugg(FIRST);
+  }
+  function sugg(items) {
+    D('#cSugg').innerHTML = (items || []).map(t => `<button type="button" class="gchip">${esc(t)}</button>`).join('');
+  }
+  function typing(on) {
+    let el = D('#cLog .gctyping');
+    if (on && !el) { el = document.createElement('div'); el.className = 'gcmsg ai gctyping'; el.innerHTML = '<i></i><i></i><i></i>'; D('#cLog').append(el); D('#cLog').scrollTop = 1e9; }
+    if (!on && el) el.remove();
+  }
+  async function ask(text) {
+    text = String(text || '').trim();
+    if (!text || C.busy) return;
+    C.busy = true; D('#cSend').disabled = true; sugg([]);
+    C.log.push({ role: 'user', content: text }); saveChat();
+    D('#cLog').append(bubble({ role: 'user', content: text })); typing(true); toEnd();
+    const planLike = /رحل|جدول|برنامج|خط[ةه]|يوم|trip|itinerar/i.test(text);
+    const body = { action: 'guide_chat', messages: C.log.slice(-12).map(m => ({ role: m.role, content: m.content })), loc: C.me || M.me || undefined, plan: plan.data || undefined };
+    const r = await api(body, planLike ? 170000 : 60000);
+    typing(false);
+    C.busy = false; D('#cSend').disabled = false;
+    if (!r.ok) { const m = { role: 'assistant', content: r.error || 'صار خلل، جرّب كمان مرة.' }; D('#cLog').append(bubble(m)); return; }
+    const m = { role: 'assistant', content: r.reply || '' };
+    let next = [];
+    for (const a of r.actions || []) {
+      if (a.type === 'show') { m.ids = a.ids; await chatShow(a.ids); }
+      if (a.type === 'locate') { m.locate = true; if (a.then && a.then.type === 'route') m.pending = a.then.id; }
+      if (a.type === 'route') { const rr = await chatRoute(a.id); if (rr) m.route = { id: a.id, km: rr.km, min: rr.min, road: rr.road }; }
+      if (a.type === 'suggest') next = a.items;
+      if (a.type === 'plan' && r.plan) {
+        plan.data = r.plan; plan.data.cover = null; store.set('guide.plan', plan.data);
+        renderPlan(); cover();
+        m.plan = r.plan.title || 'رحلتك';
+        const ids = r.plan.days.flatMap(d => d.stops.map(s => s.id));
+        if (!m.ids) { m.ids = ids; await chatShow(ids); }
+      }
+    }
+    C.log.push(m); saveChat();
+    D('#cLog').append(bubble(m)); toEnd();
+    sugg(next);
+  }
+  D('#cForm').addEventListener('submit', e => { e.preventDefault(); const v = D('#cIn').value; D('#cIn').value = ''; ask(v); });
+  D('#cSugg').addEventListener('click', e => { const b = e.target.closest('.gchip'); if (b) ask(b.textContent); });
+  D('#cLoc').addEventListener('click', async () => { await chatMap(); if (await chatLocate()) { C.map.flyTo([C.me.lat, C.me.lon], 10, { duration: .8 }); ask('هاد موقعي، شو في حوالي؟'); } });
+  D('#cLog').addEventListener('click', async e => {
+    const s = e.target.closest('[data-cs]'); if (s) { const site = BY[s.dataset.cs]; if (C.map) C.map.flyTo([site.lat, site.lon], 12, { duration: .8 }); return; }
+    if (e.target.closest('[data-cp]')) { closeDock(); if (location.hash !== '#guide') location.hash = '#guide'; show('plan'); setTimeout(() => $('#pOut').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); return; }
+    const l = e.target.closest('[data-cl]');
+    if (l) {
+      await chatMap(); l.disabled = true;
+      if (await chatLocate()) {
+        const last = [...C.log].reverse().find(m => m.pending);
+        if (last) { const rr = await chatRoute(last.pending); if (rr) { const m = { role: 'assistant', content: `رسمتلك الطريق إلى ${BY[last.pending].n}.`, route: { id: last.pending, km: rr.km, min: rr.min, road: rr.road } }; delete last.pending; C.log.push(m); saveChat(); D('#cLog').append(bubble(m)); } }
+        else ask('هاد موقعي، شو في حوالي؟');
+      } else l.disabled = false;
+    }
+  });
+  // other sections (the atlas) can hand a question to the guide
+  window.addEventListener('guide:ask', e => { openDock(); const t = e.detail && e.detail.text; if (t) setTimeout(() => ask(t), 350); });
+
+
+  /* ---------- مدخل للأقسام الثانية (صفحة السياحة): خطط، اسأل، أقرب مكان، صوّر ---------- */
+  function goTools(p) {
+    if (location.hash !== '#guide') location.hash = '#guide';
+    show(p);
+    setTimeout(() => root.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+  window.HikayaGuide = {
+    plan(o) {
+      o = o || {};
+      if (o.days) { P.days = Math.min(7, Math.max(1, +o.days)); $('#pDays').value = P.days; $('#pDaysOut').textContent = P.days; }
+      if (o.group) P.group = o.group;
+      if (o.pace) P.pace = o.pace;
+      if (Array.isArray(o.interests) && o.interests.length) P.interests = o.interests.slice();
+      repaint.forEach(f => f());
+      $('#pRequest').value = o.request || '';
+      if (o.start) $('#pStart').value = o.start;
+      goTools('plan');
+      setTimeout(() => makePlan(null), 450);
+    },
+    ask(text) { window.dispatchEvent(new CustomEvent('guide:ask', { detail: { text } })); },
+    async near() {
+      goTools('map');
+      await initMap();
+      try { setMe(await locate(), true); } catch (e) { note(e.message); }
+    },
+    tool(p) { goTools(p); if (p === 'id') setTimeout(() => fileIn.click(), 500); },
+  };
+
   /* ---------- بداية ---------- */
   renderChips(); renderStyles();
   if (plan.data) renderPlan();
+  renderChat();
+  window.addEventListener('wing:change', () => setTimeout(() => { if (M.map) M.map.invalidateSize(); if (plan.map) plan.map.invalidateSize(); }, 60));
   const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); initMap(); } }, { rootMargin: '300px' });
   io.observe(root);
 })();
