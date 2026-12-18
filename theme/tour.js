@@ -66,4 +66,34 @@
     a.append(pic, h, p, stops, b);
     list.append(a);
   });
+
+  /* 4) السياحة العلاجية */
+  const SPRINGS = [
+    { id: 'deadsea', k: '−430 م', c: 'أخفض نقطة على اليابسة', w: 'تطفو على مي شديدة الملوحة، والطين الأسود والأملاح معروفة بالعناية بالبشرة.' },
+    { id: 'main', k: 'شلالات', c: 'مي معدنية حارة', w: 'شلالات حارة بتنزل بوادٍ صخري بين مادبا والبحر الميت، من أقدم منتجعات الاستشفاء بالأردن.' },
+    { id: 'afra', k: 'ينابيع', c: 'كبريتية بين الصخور', w: 'برك مي حارة بوادٍ ضيّق شمال الطفيلة، بيقصدها الناس للراحة وتخفيف وجع المفاصل.' },
+    { id: 'himma', k: 'اليرموك', c: 'عرفها الرومان', w: 'ينابيع معدنية حارة على ضفة نهر اليرموك بأقصى الشمال، قريبة من أم قيس.' },
+  ];
+  const springs = document.getElementById('twSprings');
+  if (springs) SPRINGS.forEach((x, i) => {
+    const s = BY[x.id]; if (!s) return;
+    const a = document.createElement('article'); a.className = 'tw-spring';
+    const n = document.createElement('span'); n.className = 'tw-n'; n.textContent = String(i + 1).padStart(2, '0');
+    const k = document.createElement('p'); k.className = 'tw-k'; k.textContent = x.k;
+    const c = document.createElement('p'); c.className = 'tw-c'; c.textContent = x.c;
+    const h = document.createElement('h3'); h.textContent = s.n;
+    const p = document.createElement('p'); p.textContent = x.w;
+    const row = document.createElement('div'); row.className = 'tw-row';
+    const go = document.createElement('a'); go.className = 'btn small'; go.target = '_blank'; go.rel = 'noopener';
+    go.href = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}&travelmode=driving`; go.textContent = 'خذني لهناك';
+    const q = document.createElement('button'); q.type = 'button'; q.className = 'btn ghost small'; q.textContent = 'اسأل المرشد';
+    q.addEventListener('click', () => G() && G().ask(`احكيلي عن ${s.n} كمكان للاستشفاء: شو بميزه، وأحسن وقت للزيارة، وشو لازم أنتبه له؟`));
+    row.append(go, q);
+    a.append(n, k, c, h, p, row);
+    springs.append(a);
+  });
+  const need = document.getElementById('twNeed');
+  if (need) need.addEventListener('click', e => { const b = e.target.closest('button[data-q]'); if (b && G()) G().ask(b.dataset.q); });
+  const wellGo = document.getElementById('twWellGo');
+  if (wellGo) wellGo.addEventListener('click', () => G() && G().plan({ days: 2, group: pick.group, pace: 'relaxed', interests: ['wellness', 'nature'], request: 'رحلة استشفاء هادئة: البحر الميت، حمامات ماعين، حمامات عفرا، مع وقت راحة طويل' }));
 })();

@@ -13,7 +13,7 @@
   const note = t => (window.toast ? window.toast(t) : alert(t));
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const imgUrl = id => IMGS[id] ? `img/${IMGS[id]}.webp` : null;
-  const TAGS = { all: 'الكل', history: 'تاريخ وآثار', nature: 'طبيعة', religious: 'ديني', adventure: 'مغامرة', family: 'للعائلة', sea: 'بحر', unesco: 'تراث عالمي' };
+  const TAGS = { all: 'الكل', history: 'تاريخ وآثار', nature: 'طبيعة', religious: 'ديني', adventure: 'مغامرة', family: 'للعائلة', sea: 'بحر', wellness: 'استشفاء', unesco: 'تراث عالمي' };
 
   async function api(body, ms) {
     const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 60000);

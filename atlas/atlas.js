@@ -32,7 +32,8 @@
     { key: 'adventure', label: 'مغامرة' },
     { key: 'religious', label: 'روحانية' },
     { key: 'family', label: 'عائلية' },
-    { key: 'sea', label: 'بحر' }
+    { key: 'sea', label: 'بحر' },
+    { key: 'wellness', label: 'استشفاء' }
   ];
 
   function pad2(n) {
