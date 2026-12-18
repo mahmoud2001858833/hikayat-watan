@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=El+Messiri:wght@400;500;700&family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="guide/guide.css">
 <style>
 /* التخطيط: صفحة واحدة يربط أقسامها خيط أحمر واحد يُطرَّز مع النزول، على قماش بلون الرمل الفاتح */
 :root{
@@ -852,7 +853,7 @@ window.GATE=new Promise(function(done){
   <a class="brand" href="#top">حكاية وطن</a>
   <a class="passchip" id="navPass" href="#passport">جوازي 0/12</a>
   <nav aria-label="أقسام المنصة">
-    <a href="#cinema">السينما</a><a href="#minute">في دقيقة</a><a href="#mapch">الخريطة</a><a href="#quran">في القرآن</a><a href="#piece">قطعة تحكي</a><a href="#museum">المتحف</a><a href="#stitch">زيتونة الحكاية</a><a href="#grandma">اسأل الجدة</a><a href="#quizch">التحدي</a><a href="#order">رتّب الحكاية</a><a href="#guess">مين هاد المعلم؟</a><a href="#fazaa">سجل الفزعة</a><a href="#classesCh">تحدي الصفوف</a><a href="https://www.afaqalilm.com">آفاق العلم</a>
+    <a href="#cinema">السينما</a><a href="#minute">في دقيقة</a><a href="#mapch">الخريطة</a><a href="#guide">الدليل الذكي</a><a href="#quran">في القرآن</a><a href="#piece">قطعة تحكي</a><a href="#museum">المتحف</a><a href="#stitch">زيتونة الحكاية</a><a href="#grandma">اسأل الجدة</a><a href="#quizch">التحدي</a><a href="#order">رتّب الحكاية</a><a href="#guess">مين هاد المعلم؟</a><a href="#fazaa">سجل الفزعة</a><a href="#classesCh">تحدي الصفوف</a><a href="https://www.afaqalilm.com">آفاق العلم</a>
   </nav>
 </div></div>
 
@@ -926,6 +927,57 @@ window.GATE=new Promise(function(done){
       <div class="stops" id="stops"></div>
       <div class="row" style="margin-top:10px"><button class="btn ghost small" id="playMap" type="button">شغّل الرحلة</button></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="ch wrap" id="guide">
+  <div class="ch-head"><h2>دليل الحكاية</h2><p>دليلك الذكي في الأردن: يعرف مكانك ويرسم طريقك إلى المواقع التراثية، ويصمّم لك رحلة يوماً بيوم، ويرسم لها لوحات بالذكاء الاصطناعي، ويتعرّف على أي معلم تصوّره.</p></div>
+  <div class="gtabs" role="tablist" aria-label="أدوات الدليل">
+    <button class="gtab" role="tab" type="button" data-p="map" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>الخريطة والطريق</button>
+    <button class="gtab" role="tab" type="button" data-p="plan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg>صمّم رحلتي</button>
+    <button class="gtab" role="tab" type="button" data-p="id" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>صوّر المعلم</button>
+  </div>
+
+  <div class="gpane" data-p="map">
+    <div class="gmapgrid">
+      <div class="gmap" id="gMap" tabindex="0" aria-label="خريطة المواقع التراثية في الأردن"></div>
+      <div class="gside">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" type="button" id="gLocate">حدّد موقعي</button><span class="note" id="gMeInfo" role="status">يستخدم الدليل موقعك على جهازك فقط ليرتّب لك الأقرب.</span></div>
+        <div class="gchips" id="gChips" role="group" aria-label="نوع المكان"></div>
+        <span class="note" id="gCount"></span>
+        <div class="glist" id="gList"></div>
+        <div class="gcard panel" id="gCard" hidden></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:10px">أسلوب اللوحات المولّدة:</p>
+    <div class="gstyles" role="group" aria-label="أسلوب اللوحة"></div>
+  </div>
+
+  <div class="gpane" data-p="plan" hidden>
+    <div class="gform panel" id="pForm">
+      <label class="f full">كم يوم رحلتك؟<span class="gdays"><input type="range" id="pDays" min="1" max="7" value="2"><output id="pDaysOut">2</output></span></label>
+      <label class="f">من وين بتبدأ؟<select id="pStart"><option value="me">من موقعي الحالي</option><option value="amman" selected>عمّان</option><option value="airport">مطار الملكة علياء</option><option value="irbid">إربد</option><option value="madaba">مادبا</option><option value="karak">الكرك</option><option value="aqaba">العقبة</option></select></label>
+      <label class="f">شهر السفر<select id="pMonth"></select></label>
+      <div class="f full" style="display:grid;gap:6px;font-family:var(--display)">شو بتحب؟<div class="gchips" id="pInterests"><button class="gchip" type="button" data-v="history">تاريخ وآثار</button><button class="gchip" type="button" data-v="nature">طبيعة</button><button class="gchip" type="button" data-v="religious">مواقع دينية</button><button class="gchip" type="button" data-v="adventure">مغامرة</button><button class="gchip" type="button" data-v="sea">بحر</button><button class="gchip" type="button" data-v="food">أكل شعبي</button><button class="gchip" type="button" data-v="photo">تصوير</button></div></div>
+      <div class="f" style="display:grid;gap:6px;font-family:var(--display)">الوتيرة<div class="gseg" id="pPace"><button type="button" data-v="relaxed">هادئة</button><button type="button" data-v="normal">متوسطة</button><button type="button" data-v="packed">مكثّفة</button></div></div>
+      <div class="f" style="display:grid;gap:6px;font-family:var(--display)">مين مسافر؟<div class="gseg" id="pGroup"><button type="button" data-v="family">عائلة</button><button type="button" data-v="school">رحلة مدرسية</button><button type="button" data-v="friends">أصدقاء</button><button type="button" data-v="solo">لوحدي</button></div></div>
+      <label class="f full">بدك إشي خاص؟ (اختياري)<textarea id="pRequest" maxlength="300" placeholder="مثلاً: بدنا نبات ليلة بوادي رم، وما بدنا مشي كثير"></textarea></label>
+      <div class="f full" style="display:grid;gap:6px;font-family:var(--display)">أسلوب غلاف الرحلة<div class="gstyles" role="group" aria-label="أسلوب الغلاف"></div></div>
+      <div class="full"><button class="btn gbig" type="button" id="pGo">صمّم رحلتي بالذكاء الاصطناعي</button></div>
+    </div>
+    <div id="pOut" aria-live="polite"></div>
+  </div>
+
+  <div class="gpane" data-p="id" hidden>
+    <div class="gid">
+      <div class="gdrop" id="idDrop" role="button" tabindex="0" aria-label="اختر صورة أو صوّر معلماً">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--thread)" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <b style="font-family:var(--display);font-size:19px">صوّر معلماً أو قطعة تراثية</b>
+        <span class="note">قلعة، عمود روماني، دلة، ثوب مطرّز... والدليل يحكيلك قصتها.</span>
+      </div>
+      <input type="file" id="idFile" accept="image/*" capture="environment" hidden>
+      <div id="idOut" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -2277,4 +2329,5 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ buildTh
  addEventListener('scroll',()=>{ if(!tk){ tk=true; requestAnimationFrame(onScroll); } },{passive:true}); onScroll();
 })();
 </script>
-
+<script src="guide/sites.js" defer></script>
+<script src="guide/guide.js" defer></script>
