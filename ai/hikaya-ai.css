@@ -527,6 +527,104 @@
   background: rgba(154, 107, 34, 0.08);
   font-size: 14.2px;
 }
+
+/* تحدي التراث مع الجدة + عبارة السائح */
+.hai-tourist-tip {
+  padding: 10px 13px;
+  background: rgba(59, 90, 68, 0.08);
+  border: 1px solid rgba(59, 90, 68, 0.35);
+  border-radius: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.hai-quiz-card {
+  background: #FBF6EA;
+  border: 1px solid var(--thread, #A8462F);
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  border-radius: 3px;
+}
+.hai-quiz-opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+.hai-quiz-opt {
+  text-align: start;
+  padding: 9px 12px;
+  border: 1px solid var(--sand-4, #BFAF8E);
+  background: var(--sand-2, #F7F3EA);
+  font-family: var(--display, sans-serif);
+  font-size: 14px;
+  color: var(--ink, #1F2A26);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.hai-quiz-opt:hover {
+  border-color: var(--thread, #A8462F);
+  background: rgba(168, 70, 47, 0.08);
+}
+
+/* النقاط الساخنة المعمارية + عدسة التكبير ×2.5 */
+.hai-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.hai-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #FBF3E4;
+  background: rgba(168, 70, 47, 0.92);
+  color: #FBF3E4;
+  font-family: var(--display, sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s, background 0.15s;
+}
+.hai-pin:hover,
+.hai-pin.active {
+  transform: translate(-50%, -50%) scale(1.16);
+  background: var(--olive, #3B5A44);
+}
+.hai-pin-tip {
+  background: #FBF6EA;
+  border: 1px solid var(--thread, #A8462F);
+  padding: 10px 12px;
+  border-radius: 3px;
+  font-size: 14px;
+  display: grid;
+  gap: 3px;
+}
+.hai-loupe {
+  position: absolute;
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  border: 3px solid #FBF3E4;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  background-repeat: no-repeat;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  display: none;
+}
+
 @media (max-width: 640px) {
   .hai-box { padding: 14px; }
   .hai-wave { width: 100%; height: 34px; }

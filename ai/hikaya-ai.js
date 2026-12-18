@@ -1,6 +1,6 @@
-/* حكاية وطن — وحدة الذكاء الاصطناعي المتقدمة:
-   1) جدة الأردن الذكية (صوت حي ثنائي الاتجاه Gemini 4 Live + موجة صوتية + RAG التراثي مع الإحصائيات والبديل الآلي)
-   2) استوديو الترميم وإحياء التاريخ (عيّنات فورية + سحب مباشر قبل/بعد + جنباً لجنب + بطاقة معمارية + تكامل المتحف والجدة) */
+/* حكاية وطن — وحدة الذكاء الاصطناعي المتكاملة:
+   1) جدة الأردن الذكية (صوت حي Gemini 4 Live + موجة صوتية + RAG التراثي + تحدي التراث + عبارة السائح + نسخ البحث)
+   2) استوديو الترميم وإحياء التاريخ (عيّنات فورية + مستوى المعالجة + سحب مباشر + نقاط شرح معمارية + عدسة مكبرة + بوستر مقارنة + قراءة صوتية) */
 (function () {
   'use strict';
   const API = 'https://esifpjjehdnpkhyilctv.supabase.co/functions/v1/volunteer-initiatives/hikaya';
@@ -75,9 +75,10 @@
   }
 
   let askGrandmaFromOutside = null;
+  let speakTextThroughGrandma = null;
 
   /* =========================================================================
-     1) «جدة الأردن الذكية» — Live Voice AI (WebSocket) + Waveform + RAG
+     1) «جدة الأردن الذكية» — Live Voice + Waveform + RAG + Quiz + Report
      ========================================================================= */
   const grandmaMount = document.getElementById('aiGrandmaMount');
   if (grandmaMount) {
@@ -99,7 +100,8 @@
             <select id="haiGov" aria-label="تصفية حسب المحافظة">
               ${GOVS.map(([id, ar]) => `<option value="${id}">${esc(ar)}</option>`).join('')}
             </select>
-            <button type="button" class="btn ghost small" id="haiMuteBtn" aria-pressed="false" title="تفعيل أو كتم نطق الجدة">الصوت: يعمل</button>
+            <button type="button" class="btn ghost small" id="haiQuizToggle">تحدي التراث مع الجدة</button>
+            <button type="button" class="btn ghost small" id="haiMuteBtn" aria-pressed="false">الصوت: يعمل</button>
             <button type="button" class="btn ghost small" id="haiJudgeBtn">رمز التحكيم</button>
           </div>
         </div>
@@ -114,6 +116,8 @@
           <span class="hai-step" data-s="reply">3. سرد الجدة بالصوت الحي</span>
         </div>
 
+        <div class="hai-quiz-card" id="haiQuizCard" hidden></div>
+
         <div class="hai-orb-row">
           <button type="button" class="hai-mic" id="haiMicBtn" aria-label="بدء المحادثة الصوتية مع الجدة">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -127,6 +131,7 @@
             <span class="note" id="haiVoiceHint">يدعم البث الصوتي الثنائي (Gemini 4 Live) مع إمكانية مقاطعة الجدة في أي لحظة، أو اكتب/سجّل برسالة تفاعلية.</span>
           </div>
           <canvas class="hai-wave" id="haiWave" width="170" height="44" aria-hidden="true"></canvas>
+          <button type="button" class="btn ghost small" id="haiCopyReport" hidden>نسخ التقرير الموثّق</button>
           <button type="button" class="btn ghost small" id="haiVoiceClear" hidden>مسح الحوار</button>
         </div>
 
@@ -137,6 +142,7 @@
           <button type="button" class="btn" id="haiAskBtn">اسأل الجدة</button>
         </div>
 
+        <div class="hai-tourist-tip" id="haiTouristTip" hidden></div>
         <div class="hai-transcript" id="haiTranscript" hidden aria-live="polite"></div>
         <div id="haiSourcesWrap" hidden>
           <div class="row" style="justify-content:space-between;margin-bottom:6px">
@@ -152,6 +158,7 @@
     const hintEl = document.getElementById('haiVoiceHint');
     const transEl = document.getElementById('haiTranscript');
     const clearBtn = document.getElementById('haiVoiceClear');
+    const copyBtn = document.getElementById('haiCopyReport');
     const askIn = document.getElementById('haiAskIn');
     const askBtn = document.getElementById('haiAskBtn');
     const srcWrap = document.getElementById('haiSourcesWrap');
@@ -166,10 +173,14 @@
     const pipeEl = document.getElementById('haiVoicePipe');
     const waveCanvas = document.getElementById('haiWave');
     const waveCtx = waveCanvas ? waveCanvas.getContext('2d') : null;
+    const tipEl = document.getElementById('haiTouristTip');
+    const quizToggle = document.getElementById('haiQuizToggle');
+    const quizCard = document.getElementById('haiQuizCard');
 
     let mutedAudio = false;
     let waveEnergy = 0.06;
-    let waveRaf = null;
+    let recAudioEl = null;
+    let latestSources = [];
 
     function setPipe(stage) {
       const order = ['input', 'rag', 'reply'];
@@ -199,7 +210,7 @@
         waveCtx.fillRect(i * gap + 2, (h - bh) / 2, Math.max(3, gap - 4), bh);
       }
       waveEnergy = Math.max(0.08, waveEnergy * 0.92);
-      waveRaf = requestAnimationFrame(drawWave);
+      requestAnimationFrame(drawWave);
     }
     if (waveCtx) drawWave();
 
@@ -246,10 +257,12 @@
         });
       });
     }
-    langSel.addEventListener('change', renderChips);
+    langSel.addEventListener('change', () => {
+      renderChips();
+      if (langSel.value === 'ar') tipEl.hidden = true;
+    });
     renderChips();
 
-    // Load RAG knowledge stats badge cleanly on startup
     postApi({ action: 'rag_stats' }, 10000).then((st) => {
       if (!st || !st.ok) return;
       ragStatsEl.hidden = false;
@@ -257,7 +270,6 @@
     });
 
     const turns = [];
-    let recAudioEl = null;
 
     function addTurn(role, text, audioData) {
       if (!text || !text.trim()) return;
@@ -291,6 +303,7 @@
       }
       transEl.hidden = false;
       clearBtn.hidden = false;
+      copyBtn.hidden = false;
       transEl.scrollTop = transEl.scrollHeight;
     }
 
@@ -319,6 +332,7 @@
 
     function renderSources(matches, mode) {
       if (!Array.isArray(matches) || !matches.length) return;
+      latestSources = matches;
       srcWrap.hidden = false;
       if (ragBadge) {
         ragBadge.textContent = mode === 'hybrid_vector' ? 'بحث دلالي بالمتجهات pgvector' : 'بحث موثّق مباشر';
@@ -340,14 +354,106 @@
       }).join('');
     }
 
+    copyBtn.addEventListener('click', async () => {
+      const lines = ['=== تقرير بحث تراثي موثّق — جدة الأردن الذكية (حكاية وطن) ===', ''];
+      turns.forEach((t) => lines.push((t.role === 'user' ? 'السؤال: ' : 'إجابة الجدة: ') + t.text, ''));
+      if (latestSources.length) {
+        lines.push('--- المصادر المعتمدة (RAG) ---');
+        latestSources.forEach((m, idx) => {
+          lines.push(`${idx + 1}. ${m.title} (${m.gov_ar || 'الأردن'}) — ${m.attribution || ''}`);
+        });
+      }
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        toastMsg('تم نسخ التقرير التراثي الموثّق بالمصادر!');
+      } catch {
+        toastMsg('تعذّر النسخ التلقائي على هذا المتصفح.');
+      }
+    });
+
     clearBtn.addEventListener('click', () => {
       turns.length = 0;
+      latestSources = [];
       transEl.innerHTML = '';
       transEl.hidden = true;
       clearBtn.hidden = true;
+      copyBtn.hidden = true;
+      tipEl.hidden = true;
       srcList.innerHTML = '';
       srcWrap.hidden = true;
       setPipe('');
+    });
+
+    /* --- «تحدي التراث مع الجدة» --- */
+    const quiz = { open: false, score: 0, total: 0, seen: [], cur: null };
+    async function loadNextQuiz() {
+      quizCard.innerHTML = `<p class="note">الجدة تختار لك لغزاً تراثياً جديداً...</p>`;
+      const q = await postApi({
+        action: 'grandma_quiz',
+        phase: 'ask',
+        lang: langSel.value,
+        gov: govSel.value || '',
+        seenIds: quiz.seen.slice(-12),
+      }, 25000);
+      if (!q.ok) {
+        quizCard.innerHTML = `<p class="note">${esc(q.error || 'تعذّر تحميل التحدي الآن.')}</p>`;
+        return;
+      }
+      quiz.cur = q;
+      if (q.questionId) quiz.seen.push(q.questionId);
+      quizCard.innerHTML = `
+        <div class="row" style="justify-content:space-between">
+          <strong style="font-family:var(--display);color:var(--thread)">تحدي الجدة التراثي (${esc(q.govAr)})</strong>
+          <span class="hai-badge">نقاطك: ${quiz.score} / ${quiz.total}</span>
+        </div>
+        <p style="font-family:var(--voice);font-size:19px;margin:0" dir="auto">${esc(q.question)}</p>
+        <div class="hai-quiz-opts">
+          ${(q.options || []).map((opt) => `<button type="button" class="hai-quiz-opt" data-opt="${esc(opt)}">${esc(opt)}</button>`).join('')}
+        </div>
+        <div class="row" style="justify-content:space-between">
+          <button type="button" class="btn ghost small" id="haiQuizHint">تلميح من الجدة</button>
+          <span class="note" id="haiQuizFeedback"></span>
+        </div>`;
+
+      document.getElementById('haiQuizHint').addEventListener('click', () => {
+        document.getElementById('haiQuizFeedback').textContent = 'تلميح: ' + (q.hint || q.govAr);
+      });
+
+      quizCard.querySelectorAll('.hai-quiz-opt').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          quizCard.querySelectorAll('.hai-quiz-opt').forEach((b) => { b.disabled = true; });
+          const fbEl = document.getElementById('haiQuizFeedback');
+          fbEl.textContent = 'الجدة تتحقق من إجابتك...';
+          const res = await postApi({
+            action: 'grandma_quiz',
+            phase: 'grade',
+            lang: langSel.value,
+            questionId: q.questionId,
+            userAnswer: btn.dataset.opt,
+            wantAudio: !mutedAudio,
+          }, 25000);
+          quiz.total++;
+          if (res.ok && res.correct) quiz.score++;
+          if (res.audioBase64) playTtsClip(res.audioBase64, res.audioMime);
+          quizCard.innerHTML = `
+            <div class="row" style="justify-content:space-between">
+              <span class="hai-badge ${res.correct ? '' : 'warn'}">${res.correct ? 'إجابة صحيحة!' : 'حاول في اللغز التالي'}</span>
+              <span class="hai-badge">نقاطك: ${quiz.score} / ${quiz.total}</span>
+            </div>
+            <p style="font-family:var(--voice);font-size:18.5px;margin:0" dir="auto">${esc(res.feedback || res.fact || '')}</p>
+            <div class="row">
+              <button type="button" class="btn small" id="haiQuizNext">لغز جديد من الجدة</button>
+            </div>`;
+          document.getElementById('haiQuizNext').addEventListener('click', loadNextQuiz);
+        });
+      });
+    }
+
+    quizToggle.addEventListener('click', () => {
+      quiz.open = !quiz.open;
+      quizCard.hidden = !quiz.open;
+      quizToggle.classList.toggle('hai-judge-on', quiz.open);
+      if (quiz.open && !quiz.cur) loadNextQuiz();
     });
 
     // PCM helpers for Gemini 4 Live WebSocket
@@ -587,7 +693,6 @@
       }
     }
 
-    // Fallback MediaRecorder push-to-talk
     let mediaRec = null;
     let recChunks = [];
 
@@ -647,10 +752,26 @@
       finalizeStream('user');
       if (r.reply) addTurn('model', r.reply, { audioBase64: r.audioBase64, audioMime: r.audioMime });
       finalizeStream('model');
+      if (r.culturalTip && langSel.value !== 'ar') {
+        tipEl.hidden = false;
+        tipEl.innerHTML = `
+          <span><strong>Jordanian Hospitality Phrase:</strong> ${esc(r.culturalTip.phraseAr)} (<em>${esc(r.culturalTip.translit)}</em>)</span>
+          <span class="note">${esc(r.culturalTip.meaning)}</span>`;
+      } else {
+        tipEl.hidden = true;
+      }
       if (r.sources) renderSources(r.sources, r.ragMode);
       stateEl.textContent = 'اضغط الميكروفون للتحدث أو اكتب سؤالاً آخر';
       if (r.audioBase64) playTtsClip(r.audioBase64, r.audioMime);
     }
+
+    speakTextThroughGrandma = async (text) => {
+      const clean = String(text || '').trim().slice(0, 480);
+      if (!clean) return;
+      const r = await postApi({ action: 'voice_turn', speakOnly: true, text: clean, lang: 'ar' }, 30000);
+      if (r.ok && r.audioBase64) playTtsClip(r.audioBase64, r.audioMime);
+      else toastMsg(r.error || 'تعذّر قراءة الشرح صوتياً.');
+    };
 
     askGrandmaFromOutside = (questionText, govCode) => {
       if (govCode && govSel) govSel.value = govCode;
@@ -680,7 +801,7 @@
   }
 
   /* =========================================================================
-     2) «استوديو ترميم وإحياء التاريخ» (عيّنات فورية + مقارنة تفاعلية متقدمة)
+     2) «استوديو ترميم وإحياء التاريخ» (عيّنات + مستوى + نقاط شرح + عدسة + بوستر)
      ========================================================================= */
   const restoreMount = document.getElementById('aiRestoreMount');
   if (restoreMount) {
@@ -689,7 +810,7 @@
         <div class="hai-head">
           <h3>
             <span>استوديو الترميم وإحياء التاريخ بالذكاء الاصطناعي</span>
-            <span class="hai-badge">مقارنة تفاعلية قبل / بعد</span>
+            <span class="hai-badge">مقارنة تفاعلية + نقاط شرح أثري</span>
           </h3>
         </div>
         <p class="note">ارفع صورة تراثية قديمة لترميمها وتلوينها تاريخياً، أو صورة معلم أثري متهدم لتوليد تصوّر بصري كيف كان في عزه قديماً مع الحفاظ على زاوية التصوير الأصلية.</p>
@@ -722,6 +843,10 @@
           <select id="haiResGov" aria-label="المحافظة">
             ${GOVS.map(([id, ar]) => `<option value="${id}">${esc(ar)}</option>`).join('')}
           </select>
+          <select id="haiResIntensity" aria-label="مستوى المعالجة">
+            <option value="conservative">وضع دقيق ومحافظ (هيكلي نقي)</option>
+            <option value="vivid">وضع غني وحيّ (إحياء تفاصيل وعصر ذهبي)</option>
+          </select>
           <input type="text" id="haiResHint" maxlength="100" style="flex:1;min-width:200px" placeholder="اسم المعلم أو وصف سريع (اختياري، مثلاً: مدرج جرش / ثوب سلطي)">
         </div>
 
@@ -749,6 +874,7 @@
     const msgEl = document.getElementById('haiResMsg');
     const outEl = document.getElementById('haiResOut');
     const govEl = document.getElementById('haiResGov');
+    const intensityEl = document.getElementById('haiResIntensity');
     const hintEl = document.getElementById('haiResHint');
     const resPipe = document.getElementById('haiResPipe');
 
@@ -845,15 +971,91 @@
     });
     fileIn.addEventListener('change', () => { if (fileIn.files[0]) pickFile(fileIn.files[0]); fileIn.value = ''; });
 
+    async function exportBeforeAfterPoster(origSrc, restoredUrl, card, disclaimer) {
+      const loadImg = (src) => new Promise((resolve, reject) => {
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = src;
+      });
+      const [imA, imB] = await Promise.all([loadImg(origSrc), loadImg(restoredUrl)]);
+      const W = 1280;
+      const H = 820;
+      const c = document.createElement('canvas');
+      c.width = W;
+      c.height = H;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#F7F3EA';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#BFAF8E';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(18, 18, W - 36, H - 36);
+
+      ctx.fillStyle = '#1F2A26';
+      ctx.font = 'bold 34px "El Messiri", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(card.detectedElement || 'توثيق تراثي — حكاية وطن', W - 46, 74);
+
+      ctx.fillStyle = '#3B5A44';
+      ctx.font = '22px "El Messiri", sans-serif';
+      ctx.fillText(`${card.historicalEra || 'التراث الأردني'} · ${card.architecturalMaterials || ''}`, W - 46, 110);
+
+      const boxW = 584;
+      const boxH = 470;
+      const topY = 138;
+      const drawFit = (im, x, y, w, h, label, bgBadge) => {
+        ctx.fillStyle = '#241A16';
+        ctx.fillRect(x, y, w, h);
+        const s = Math.min(w / im.naturalWidth, h / im.naturalHeight);
+        const dw = im.naturalWidth * s;
+        const dh = im.naturalHeight * s;
+        ctx.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+        ctx.fillStyle = bgBadge;
+        ctx.fillRect(x + 12, y + 12, 110, 32);
+        ctx.fillStyle = '#FBF3E4';
+        ctx.font = 'bold 17px "El Messiri", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, x + 67, y + 34);
+      };
+
+      drawFit(imA, 42, topY, boxW, boxH, 'قبل', 'rgba(11,8,7,0.82)');
+      drawFit(imB, W - 42 - boxW, topY, boxW, boxH, 'بعد (AI)', 'rgba(59,90,68,0.92)');
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#1F2A26';
+      ctx.font = '21px "Amiri", serif';
+      ctx.fillText(String(card.changesSummaryAr || '').slice(0, 115), W - 46, 658);
+      if (card.didYouKnowAr) {
+        ctx.fillStyle = '#9A6B22';
+        ctx.font = '19px "El Messiri", sans-serif';
+        ctx.fillText('هل تعلم؟ ' + String(card.didYouKnowAr).slice(0, 110), W - 46, 700);
+      }
+
+      ctx.fillStyle = '#55605A';
+      ctx.font = '15px sans-serif';
+      ctx.fillText(`حكاية وطن — ${disclaimer || 'تصوّر بصري تعليمي بالذكاء الاصطناعي'}`, W - 46, 772);
+
+      const url = c.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hikaya-poster-compare.png';
+      a.click();
+    }
+
     function renderComparison(result) {
       const card = result.card || {};
       const details = Array.isArray(card.restoredDetails) ? card.restoredDetails : [];
+      const spots = Array.isArray(card.hotspots) ? card.hotspots : [];
       outEl.hidden = false;
       outEl.innerHTML = `
-        <div class="hai-view-tabs" role="group" aria-label="طريقة العرض">
-          <button type="button" class="hai-mode" data-v="wipe" aria-pressed="true">مقارنة بالمسح التفاعلي</button>
+        <div class="hai-view-tabs" role="group" aria-label="أدوات العرض والمقارنة">
+          <button type="button" class="hai-mode" data-v="wipe" aria-pressed="true">مسح تفاعلي</button>
           <button type="button" class="hai-mode" data-v="side" aria-pressed="false">جنباً إلى جنب</button>
           <button type="button" class="btn ghost small" id="haiHoldOrig">اضغط مطولاً لمعاينة الأصل</button>
+          ${spots.length ? `<button type="button" class="btn ghost small hai-judge-on" id="haiSpotsToggle">نقاط الشرح (${spots.length})</button>` : ''}
+          <button type="button" class="btn ghost small" id="haiLoupeToggle">عدسة مكبّرة ×2.5</button>
         </div>
 
         <div id="haiWipeStage">
@@ -862,6 +1064,12 @@
             <div class="hai-after-layer" id="haiAfterLayer" style="clip-path: inset(0 0 0 50%)">
               <img src="${esc(result.restoredUrl)}" alt="النتيجة بعد المعالجة بالذكاء الاصطناعي">
             </div>
+            ${spots.length ? `
+              <div class="hai-hotspots" id="haiHotspots">
+                ${spots.map((sp, i) => `
+                  <button type="button" class="hai-pin" data-idx="${i}" style="left:${sp.x}%;top:${sp.y}%" aria-label="${esc(sp.labelAr)}">${i + 1}</button>`).join('')}
+              </div>` : ''}
+            <div class="hai-loupe" id="haiLoupe" aria-hidden="true"></div>
             <div class="hai-divider" id="haiDivider" style="left:50%"></div>
             <div class="hai-handle" id="haiHandle" style="left:50%">⇄</div>
             <span class="hai-lbl before">قبل</span>
@@ -869,6 +1077,8 @@
           </div>
           <input type="range" class="hai-range" id="haiSlider" min="0" max="100" value="50" aria-label="اسحب للمقارنة بين قبل وبعد">
         </div>
+
+        <div class="hai-pin-tip" id="haiPinTip" hidden></div>
 
         <div class="hai-side-grid" id="haiSideStage" hidden>
           <div class="hai-side-box"><span>الأصل قبل</span><img src="${esc(origDataUrl)}" alt="الأصل"></div>
@@ -889,8 +1099,9 @@
           ${card.changesSummaryEn ? `<p class="note" dir="ltr">${esc(card.changesSummaryEn)}</p>` : ''}
           <p class="note">${esc(result.disclaimer || 'تصوّر بصري بالذكاء الاصطناعي للأغراض التعليمية.')}</p>
           <div class="row" style="margin-top:6px">
-            <a class="btn ghost small" href="${esc(result.restoredUrl)}" target="_blank" rel="noopener" download="hikaya-restored.png">فتح / حفظ النتيجة</a>
-            <button type="button" class="btn small" id="haiAttachMuseum">أرفقها مع قطعة في المتحف المصغّر</button>
+            <button type="button" class="btn small" id="haiExportPoster">تحميل بوستر المقارنة (قبل + بعد)</button>
+            <button type="button" class="btn ghost small" id="haiAttachMuseum">أرفقها مع قطعة في المتحف المصغّر</button>
+            ${speakTextThroughGrandma ? `<button type="button" class="btn ghost small" id="haiSpeakCard">استمع للشرح بصوت الجدة</button>` : ''}
             ${askGrandmaFromOutside ? `<button type="button" class="btn ghost small" id="haiAskGrandmaSite">اسأل الجدة الذكية عن هذا المعلم</button>` : ''}
           </div>
         </div>`;
@@ -902,6 +1113,12 @@
       const handle = document.getElementById('haiHandle');
       const wipeStage = document.getElementById('haiWipeStage');
       const sideStage = document.getElementById('haiSideStage');
+      const pinTip = document.getElementById('haiPinTip');
+      const spotsLayer = document.getElementById('haiHotspots');
+      const spotsToggle = document.getElementById('haiSpotsToggle');
+      const loupeBtn = document.getElementById('haiLoupeToggle');
+      const loupe = document.getElementById('haiLoupe');
+      let loupeOn = false;
 
       const applyPct = (pct) => {
         const clamped = Math.max(0, Math.min(100, Number(pct)));
@@ -912,22 +1129,70 @@
       };
       slider.addEventListener('input', () => applyPct(slider.value));
 
-      // Direct pointer/touch scrubbing right over the comparison image
+      if (spotsLayer) {
+        const showSpot = (idx) => {
+          const sp = spots[idx];
+          if (!sp) return;
+          spotsLayer.querySelectorAll('.hai-pin').forEach((p, i) => p.classList.toggle('active', i === idx));
+          pinTip.hidden = false;
+          pinTip.innerHTML = `<strong>${idx + 1}. ${esc(sp.labelAr)}</strong><span>${esc(sp.detailAr)}</span>`;
+        };
+        spotsLayer.querySelectorAll('.hai-pin').forEach((pin) => {
+          pin.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showSpot(Number(pin.dataset.idx));
+          });
+        });
+        showSpot(0);
+        spotsToggle.addEventListener('click', () => {
+          const hiddenNow = !spotsLayer.hidden;
+          spotsLayer.hidden = hiddenNow;
+          pinTip.hidden = hiddenNow;
+          spotsToggle.classList.toggle('hai-judge-on', !hiddenNow);
+        });
+      }
+
+      loupeBtn.addEventListener('click', () => {
+        loupeOn = !loupeOn;
+        loupeBtn.classList.toggle('hai-judge-on', loupeOn);
+        loupe.style.display = 'none';
+        comp.style.cursor = loupeOn ? 'zoom-in' : 'ew-resize';
+      });
+
       let dragging = false;
-      const movePointer = (clientX) => {
+      const movePointer = (clientX, clientY) => {
         const rect = comp.getBoundingClientRect();
-        if (!rect.width) return;
+        if (!rect.width || !rect.height) return;
+        if (loupeOn) {
+          const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+          const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+          const pctX = (x / rect.width) * 100;
+          const pctY = (y / rect.height) * 100;
+          const showOrig = pctX < Number(slider.value);
+          const bgW = rect.width * 2.5;
+          const bgH = rect.height * 2.5;
+          loupe.style.display = 'block';
+          loupe.style.left = x + 'px';
+          loupe.style.top = y + 'px';
+          loupe.style.backgroundImage = `url("${showOrig ? origDataUrl : result.restoredUrl}")`;
+          loupe.style.backgroundSize = `${bgW}px ${bgH}px`;
+          loupe.style.backgroundPosition = `${-(x * 2.5 - 72)}px ${-(y * 2.5 - 72)}px`;
+          return;
+        }
         const pct = ((clientX - rect.left) / rect.width) * 100;
         applyPct(pct);
       };
       comp.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.hai-pin')) return;
         dragging = true;
         comp.setPointerCapture(e.pointerId);
-        movePointer(e.clientX);
+        movePointer(e.clientX, e.clientY);
       });
-      comp.addEventListener('pointermove', (e) => { if (dragging) movePointer(e.clientX); });
+      comp.addEventListener('pointermove', (e) => {
+        if (loupeOn || dragging) movePointer(e.clientX, e.clientY);
+      });
       comp.addEventListener('pointerup', () => { dragging = false; });
-      comp.addEventListener('pointercancel', () => { dragging = false; });
+      comp.addEventListener('pointerleave', () => { dragging = false; if (loupeOn) loupe.style.display = 'none'; });
 
       outEl.querySelectorAll('.hai-view-tabs .hai-mode').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -946,6 +1211,15 @@
       holdBtn.addEventListener('pointerup', restoreAfter);
       holdBtn.addEventListener('pointerleave', restoreAfter);
 
+      document.getElementById('haiExportPoster').addEventListener('click', async () => {
+        try {
+          await exportBeforeAfterPoster(origDataUrl, result.restoredUrl, card, result.disclaimer);
+          toastMsg('تم حفظ بوستر المقارنة بنجاح!');
+        } catch {
+          toastMsg('تعذّر تصدير البوستر على هذا المتصفح.');
+        }
+      });
+
       document.getElementById('haiAttachMuseum').addEventListener('click', () => {
         window.__hikayaRestoredAttachment = {
           restoredPhoto: result.restoredPath,
@@ -962,6 +1236,16 @@
         const form = document.getElementById('museumForm');
         if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
+
+      const speakBtn = document.getElementById('haiSpeakCard');
+      if (speakBtn && speakTextThroughGrandma) {
+        speakBtn.addEventListener('click', async () => {
+          speakBtn.disabled = true;
+          const narration = `${card.detectedElement}. ${card.changesSummaryAr || ''} ${card.didYouKnowAr ? 'هل تعلم؟ ' + card.didYouKnowAr : ''}`;
+          await speakTextThroughGrandma(narration);
+          speakBtn.disabled = false;
+        });
+      }
 
       const askG = document.getElementById('haiAskGrandmaSite');
       if (askG && askGrandmaFromOutside) {
@@ -986,6 +1270,7 @@
       const r = await postApi({
         action: 'heritage_vision_edit',
         mode: curMode,
+        intensity: intensityEl ? intensityEl.value : 'conservative',
         image: origDataUrl,
         gov: govEl.value || '',
         siteHint: hintEl.value.trim(),
@@ -999,7 +1284,7 @@
         return;
       }
       setResPipe('compare');
-      msgEl.textContent = r.cached ? 'تم استرجاع المعالجة المخزنة فوراً!' : 'تمت المعالجة بنجاح — اسحب فوق الصورة مباشرة للمقارنة.';
+      msgEl.textContent = r.cached ? 'تم استرجاع المعالجة المخزنة فوراً!' : 'تمت المعالجة بنجاح — اسحب فوق الصورة أو استخدم العدسة المكبّرة ونقاط الشرح.';
       renderComparison(r);
     });
   }
