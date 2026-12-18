@@ -1,11 +1,16 @@
-/* حكاية وطن — إضافات الذكاء الاصطناعي (جدة الأردن الصوتية + RAG + استوديو الترميم والإعمار) */
+/* حكاية وطن — وحدة الذكاء الاصطناعي التراثية:
+   1) جدة الأردن الذكية (صوت حي Gemini 4 Live + موجة صوتية + RAG التراثي مع بطاقات التوثيق)
+   2) استوديو الترميم وإحياء التاريخ (عيّنات فورية + سحب مباشر قبل/بعد + مقارنة جنباً لجنب + بطاقة معمارية) */
 .hai-box {
-  background: var(--sand-2, #F7F3EA);
+  background: linear-gradient(180deg, #FAF6EC 0%, var(--sand-2, #F7F3EA) 100%);
   border: 1px solid var(--sand-3, #D8CDB4);
-  padding: 20px;
+  box-shadow: 0 10px 28px rgba(36, 26, 22, 0.06);
+  padding: 22px;
   display: grid;
-  gap: 14px;
-  margin-bottom: 22px;
+  gap: 15px;
+  margin-bottom: 24px;
+  border-radius: 4px;
+  position: relative;
 }
 .hai-head {
   display: flex;
@@ -19,8 +24,10 @@
   font-size: clamp(21px, 2.6vw, 28px);
   color: var(--ink, #1F2A26);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  margin: 0;
 }
 .hai-badge {
   font-family: var(--display, "El Messiri", sans-serif);
@@ -30,36 +37,86 @@
   background: rgba(59, 90, 68, 0.12);
   color: var(--olive, #3B5A44);
   border: 1px solid rgba(59, 90, 68, 0.35);
+  white-space: nowrap;
 }
 .hai-badge.warn {
   background: rgba(154, 107, 34, 0.12);
   color: var(--ochre, #9A6B22);
   border-color: rgba(154, 107, 34, 0.35);
 }
+.hai-badge.thread {
+  background: rgba(168, 70, 47, 0.12);
+  color: var(--thread, #A8462F);
+  border-color: rgba(168, 70, 47, 0.35);
+}
 .hai-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
 }
 .hai-controls select {
   width: auto;
   min-width: 150px;
   font-family: var(--display, sans-serif);
-  font-size: 14.5px;
+  font-size: 14px;
 }
+.btn.hai-judge-on {
+  background: rgba(59, 90, 68, 0.15);
+  color: var(--olive, #3B5A44);
+  border-color: var(--olive, #3B5A44);
+}
+
+/* شريط مراحل عمل الذكاء الاصطناعي الحية */
+.hai-pipe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-family: var(--display, sans-serif);
+  font-size: 12.5px;
+  color: var(--ink-2, #55605A);
+}
+.hai-step {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--sand-3, #D8CDB4);
+  background: #FBF6EA;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.hai-step.active {
+  background: rgba(168, 70, 47, 0.12);
+  border-color: var(--thread, #A8462F);
+  color: var(--thread, #A8462F);
+  font-weight: 700;
+}
+.hai-step.done {
+  background: rgba(59, 90, 68, 0.12);
+  border-color: var(--olive, #3B5A44);
+  color: var(--olive, #3B5A44);
+}
+.hai-pipe-arrow {
+  opacity: 0.45;
+  font-size: 11px;
+}
+
+/* منطقة الميكروفون والموجة الصوتية */
 .hai-orb-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-  padding: 14px;
+  padding: 14px 16px;
   background: #FBF6EA;
   border: 1px solid var(--sand-3, #D8CDB4);
+  border-radius: 3px;
 }
 .hai-mic {
-  width: 64px;
-  height: 64px;
+  width: 66px;
+  height: 66px;
   border-radius: 50%;
   border: 2px solid var(--thread, #A8462F);
   background: var(--thread, #A8462F);
@@ -71,7 +128,7 @@
   transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
 }
 .hai-mic:hover {
-  transform: scale(1.04);
+  transform: scale(1.05);
   background: #8C1722;
 }
 .hai-mic.live {
@@ -81,45 +138,81 @@
   animation: haiPulse 1.6s ease-in-out infinite;
 }
 .hai-mic.speaking {
-  box-shadow: 0 0 0 12px rgba(168, 70, 47, 0.24);
+  background: #8C1722;
+  border-color: #8C1722;
+  box-shadow: 0 0 0 12px rgba(168, 70, 47, 0.26);
 }
 @keyframes haiPulse {
   0%, 100% { box-shadow: 0 0 0 4px rgba(59, 90, 68, 0.25); }
-  50% { box-shadow: 0 0 0 12px rgba(59, 90, 68, 0.08); }
+  50% { box-shadow: 0 0 0 13px rgba(59, 90, 68, 0.08); }
 }
 .hai-status {
   flex: 1;
-  min-width: 210px;
+  min-width: 200px;
   display: grid;
-  gap: 4px;
+  gap: 5px;
 }
 .hai-status b {
   font-family: var(--display, sans-serif);
-  font-size: 16px;
+  font-size: 16.5px;
 }
+.hai-wave {
+  width: 170px;
+  height: 44px;
+  border-radius: 3px;
+  background: rgba(31, 42, 38, 0.04);
+  border: 1px solid rgba(216, 205, 180, 0.7);
+  flex-shrink: 0;
+}
+
+/* رقاقات الأسئلة السريعة */
+.hai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.hai-chip {
+  font-family: var(--display, sans-serif);
+  font-size: 13px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--sand-4, #BFAF8E);
+  background: #FBF6EA;
+  color: var(--ink, #1F2A26);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.hai-chip:hover {
+  background: rgba(168, 70, 47, 0.1);
+  border-color: var(--thread, #A8462F);
+  transform: translateY(-1px);
+}
+
 .hai-text-ask {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  align-items: center;
 }
 .hai-text-ask input {
   flex: 1;
-  min-width: 200px;
+  min-width: 210px;
 }
 .hai-transcript {
   display: grid;
-  gap: 8px;
-  max-height: 240px;
+  gap: 9px;
+  max-height: 290px;
   overflow: auto;
-  padding: 10px 12px;
+  padding: 12px;
   background: #FBF6EA;
   border: 1px solid var(--sand-3, #D8CDB4);
 }
 .hai-turn {
-  padding: 8px 11px;
+  padding: 9px 12px;
   border-radius: 3px;
   font-size: 15.5px;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 .hai-turn.user {
   background: rgba(168, 70, 47, 0.08);
@@ -129,20 +222,52 @@
   background: rgba(59, 90, 68, 0.08);
   border-inline-start: 3px solid var(--olive, #3B5A44);
   font-family: var(--voice, "Amiri", serif);
-  font-size: 18px;
+  font-size: 18.5px;
 }
+.hai-turn-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--display, sans-serif);
+  font-size: 12.5px;
+  color: var(--ink-2, #55605A);
+  margin-bottom: 3px;
+}
+.hai-play-btn {
+  font-family: var(--display, sans-serif);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--olive, #3B5A44);
+  background: rgba(59, 90, 68, 0.1);
+  color: var(--olive, #3B5A44);
+  cursor: pointer;
+}
+.hai-play-btn:hover {
+  background: var(--olive, #3B5A44);
+  color: #FBF3E4;
+}
+
 .hai-sources {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 10px;
 }
 .hai-src-card {
   background: #FBF6EA;
   border: 1px solid var(--sand-3, #D8CDB4);
-  padding: 10px 12px;
+  padding: 11px 13px;
   display: grid;
-  gap: 4px;
-  font-size: 14px;
+  gap: 5px;
+  font-size: 13.8px;
+  border-radius: 3px;
+}
+.hai-src-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
 }
 .hai-src-card strong {
   font-family: var(--display, sans-serif);
@@ -153,8 +278,21 @@
   color: var(--olive, #3B5A44);
   font-family: var(--display, sans-serif);
 }
+.hai-score-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(216, 205, 180, 0.7);
+  overflow: hidden;
+}
+.hai-score-bar > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--olive, #3B5A44), var(--thread, #A8462F));
+}
 
-/* استوديو الترميم والإعمار البصري */
+/* =========================================================
+   استوديو الترميم والإعمار البصري
+   ========================================================= */
 .hai-modes {
   display: flex;
   flex-wrap: wrap;
@@ -162,30 +300,73 @@
 }
 .hai-mode {
   font-family: var(--display, sans-serif);
-  font-size: 15px;
-  padding: 8px 16px;
+  font-size: 14.5px;
+  padding: 8px 15px;
   border: 1px solid var(--sand-4, #BFAF8E);
   background: #FBF6EA;
   color: var(--ink, #1F2A26);
   cursor: pointer;
+  border-radius: 3px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .hai-mode[aria-pressed="true"] {
   background: var(--ink, #1F2A26);
   color: var(--sand-2, #F7F3EA);
   border-color: var(--ink, #1F2A26);
 }
+.hai-presets-wrap {
+  display: grid;
+  gap: 7px;
+}
+.hai-presets {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.hai-preset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 6px;
+  border: 1px solid var(--sand-3, #D8CDB4);
+  background: #FBF6EA;
+  border-radius: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: var(--display, sans-serif);
+  font-size: 13px;
+  color: var(--ink, #1F2A26);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.hai-preset:hover,
+.hai-preset.selected {
+  border-color: var(--thread, #A8462F);
+  background: rgba(168, 70, 47, 0.08);
+  transform: translateY(-1px);
+}
+.hai-preset img {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid var(--sand-3, #D8CDB4);
+}
 .hai-drop {
   border: 2px dashed var(--sand-4, #BFAF8E);
   background: #FBF6EA;
-  padding: 20px;
+  padding: 18px;
   text-align: center;
   cursor: pointer;
   display: grid;
   gap: 6px;
   justify-items: center;
+  transition: border-color 0.15s, background 0.15s;
 }
-.hai-drop:hover {
+.hai-drop:hover,
+.hai-drop.drag {
   border-color: var(--thread, #A8462F);
+  background: rgba(168, 70, 47, 0.04);
 }
 .hai-drop img {
   max-height: 220px;
@@ -197,30 +378,40 @@
   display: grid;
   gap: 12px;
 }
+.hai-view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
 .hai-compare {
   position: relative;
   width: 100%;
-  max-width: 720px;
+  max-width: 760px;
   margin-inline: auto;
   overflow: hidden;
   border: 2px solid var(--sand-3, #D8CDB4);
   background: var(--cloth, #241A16);
   user-select: none;
-  touch-action: pan-y;
+  touch-action: none;
+  cursor: ew-resize;
 }
 .hai-compare img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 460px;
+  max-height: 480px;
   object-fit: contain;
+  pointer-events: none;
 }
 .hai-compare .hai-after-layer {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  pointer-events: none;
 }
 .hai-compare .hai-after-layer img {
+  width: 100%;
   height: 100%;
   object-fit: contain;
 }
@@ -230,15 +421,15 @@
   bottom: 0;
   width: 3px;
   background: #FBF3E4;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.65);
   pointer-events: none;
 }
 .hai-compare .hai-handle {
   position: absolute;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: var(--thread, #A8462F);
   color: #FBF3E4;
@@ -246,8 +437,8 @@
   display: grid;
   place-items: center;
   font-family: var(--display, sans-serif);
-  font-size: 13px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
   pointer-events: none;
 }
 .hai-compare .hai-lbl {
@@ -258,28 +449,85 @@
   padding: 3px 10px;
   background: rgba(11, 8, 7, 0.78);
   color: #FBF3E4;
+  pointer-events: none;
 }
 .hai-compare .hai-lbl.before { left: 10px; }
-.hai-compare .hai-lbl.after { right: 10px; background: rgba(59, 90, 68, 0.88); }
+.hai-compare .hai-lbl.after { right: 10px; background: rgba(59, 90, 68, 0.9); }
+
+.hai-side-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  max-width: 900px;
+  margin-inline: auto;
+  width: 100%;
+}
+.hai-side-box {
+  background: var(--cloth, #241A16);
+  border: 1px solid var(--sand-3, #D8CDB4);
+  position: relative;
+}
+.hai-side-box img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  display: block;
+}
+.hai-side-box span {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  font-family: var(--display, sans-serif);
+  font-size: 12px;
+  background: rgba(11, 8, 7, 0.78);
+  color: #FBF3E4;
+}
 .hai-range {
   width: 100%;
-  max-width: 720px;
+  max-width: 760px;
   margin-inline: auto;
   accent-color: var(--thread, #A8462F);
 }
 .hai-card-info {
   background: #FBF6EA;
   border: 1px solid var(--sand-3, #D8CDB4);
-  padding: 14px;
+  padding: 16px;
   display: grid;
-  gap: 6px;
+  gap: 10px;
 }
-.hai-judge-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  justify-content: flex-end;
-  font-size: 13.5px;
-  color: var(--ink-2, #55605A);
+.hai-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.hai-fact {
+  background: var(--sand-2, #F7F3EA);
+  border: 1px solid var(--sand-3, #D8CDB4);
+  padding: 10px 12px;
+  font-size: 13.8px;
+}
+.hai-fact b {
+  display: block;
+  font-family: var(--display, sans-serif);
+  font-size: 12.5px;
+  color: var(--thread, #A8462F);
+  margin-bottom: 3px;
+}
+.hai-details-list {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 4px;
+  font-size: 14.5px;
+}
+.hai-spotlight {
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--ochre, #9A6B22);
+  background: rgba(154, 107, 34, 0.08);
+  font-size: 14.2px;
+}
+@media (max-width: 640px) {
+  .hai-box { padding: 14px; }
+  .hai-wave { width: 100%; height: 34px; }
 }
