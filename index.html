@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=El+Messiri:wght@400;500;700&family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="guide/guide.css">
+<link rel="stylesheet" href="ai/hikaya-ai.css">
 <style>
 /* التخطيط: صفحة واحدة يربط أقسامها خيط أحمر واحد يُطرَّز مع النزول، على قماش بلون الرمل الفاتح */
 :root{
@@ -1004,6 +1005,7 @@ window.GATE=new Promise(function(done){
 <section class="ch wrap" id="museum">
   <div class="ch-head"><h2>المتحف المصغّر</h2><p>قطع من تراث الأردن بصور تصوّرية، وتنضم إليها قطع حقيقية من بيوت الطلاب. أضف قطعة فيُصنع لها باركود فوراً، يُطبع ويُلصق بجانبها فيفتح حكايتها.</p></div>
   <div class="row" style="margin-bottom:14px"><span class="status" id="museumStatus"></span></div>
+  <div id="aiRestoreMount"></div>
   <div class="shelf" id="shelf"></div>
   <form class="addform panel" id="museumForm">
     <label class="f">اسم القطعة<input type="text" id="mTitleIn" maxlength="60" required placeholder="مثال: مهباش جدّي"></label>
@@ -1052,6 +1054,7 @@ window.GATE=new Promise(function(done){
 
 <section class="ch wrap" id="grandma">
   <div class="ch-head"><h2>اسأل الجدة</h2><p>في كل أسبوع سؤال جديد. اسأل جدتك أو جدك، ثم ضع الجواب على خريطة ذاكرة المدرسة في مكان حدوثه.</p></div>
+  <div id="aiGrandmaMount"></div>
   <div class="memgrid">
     <div><div class="qweek" id="qWeek"></div>
       <form class="addside panel" id="memForm" style="margin-top:0">
@@ -2027,7 +2030,7 @@ const MEX=[
 ];
 function allPieces(){ const s=Data.museum.filter(p=>typeof p.title==='string'); const l=Data.local.museum.filter(x=>!s.some(y=>y.id===x.id)).map(x=>({...x,mine:true})); return [...s,...l]; }
 function pieceThumb(id){ const c=h('canvas',{width:400,height:300,class:'pic','aria-hidden':'true'}); const g=c.getContext('2d'); g.fillStyle='#241A16'; g.fillRect(0,0,400,300); const k=Object.keys(TPL); let n=0; for(const ch of String(id)) n=(n*31+ch.charCodeAt(0))%997; const cells=TPL[k[n%k.length]], t=66; for(let y=0;y<5;y++)for(let x=0;x<7;x++) drawTile(g,cells,x*t-31,y*t-15,t/N); return c; }
-const photoOk=f=>typeof f==='string'&&/^[0-9a-f-]{36}\.(jpg|webp)$/.test(f);
+const photoOk=f=>typeof f==='string'&&/^(ai-restored\/)?[0-9a-f-]{36}\.(jpg|webp|png)$/.test(f);
 const pieceImg=p=>p.photoSc?imgFor(p.photoSc):(photoOk(p.photo)?PHOTO_URL+p.photo:null);
 const pieceUrl=p=>SHARE_URL+'#piece-'+p.id;
 function qrInto(cv,url){
@@ -2057,9 +2060,20 @@ function labelCanvas(p,qr){
 }
 function openPiece(p){
   noteSeen('pieces',p.id,3,'museum');
-  const dlg=$('pieceDlg'), kids=[], src=pieceImg(p);
-  if(src) kids.push(h('img',{class:'ph',src,alt:clean(p.title,60)}));
+  const dlg=$('pieceDlg'), kids=[], src=pieceImg(p), restoredSrc=photoOk(p.restoredPhoto)?PHOTO_URL+p.restoredPhoto:null;
+  if(src&&restoredSrc){
+    const toggleWrap=h('div',{style:'display:grid;gap:8px'});
+    const imEl=h('img',{class:'ph',src:restoredSrc,alt:clean(p.title,60)});
+    const sw=h('div',{class:'row'});
+    const bAfter=h('button',{class:'btn small',type:'button',text:'بعد الترميم بالذكاء الاصطناعي',onclick(){imEl.src=restoredSrc;}});
+    const bBefore=h('button',{class:'btn ghost small',type:'button',text:'الصورة الأصلية',onclick(){imEl.src=src;}});
+    sw.append(bAfter,bBefore);
+    toggleWrap.append(imEl,sw);
+    kids.push(toggleWrap);
+  } else if(src) kids.push(h('img',{class:'ph',src,alt:clean(p.title,60)}));
+  else if(restoredSrc) kids.push(h('img',{class:'ph',src:restoredSrc,alt:clean(p.title,60)}));
   kids.push(h('h3',{id:'dTitle',text:clean(p.title,60)}),h('p',{class:'note',text:clean(p.by,40)}),h('p',{style:'font-family:var(--voice);font-size:21px;line-height:1.7',text:clean(p.story,500)}));
+  if(p.restoreSummary) kids.push(h('p',{class:'note',text:(p.restoreMode==='reconstruct'?'إعادة إعمار بصري بالذكاء الاصطناعي: ':'ترميم بالذكاء الاصطناعي: ')+clean(p.restoreSummary,240)}));
   if(p.real) kids.push(h('p',{class:'src'},'المصدر: ',srcLink(p.src),' · الصورة تصوّر فني مولّد بالحاسوب.'));
   if(SHARE_URL){
     const cv=h('canvas',{'aria-label':'باركود هذه القطعة'});
@@ -2077,12 +2091,14 @@ function openPiece(p){
 $('pieceDlg').addEventListener('click',e=>{ if(e.target===$('pieceDlg')) $('pieceDlg').close(); });
 $('museumForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const doc={id:newId('p'),title:clean($('mTitleIn').value.trim(),60),by:clean($('mByIn').value.trim(),40),story:clean($('mStoryIn').value.trim(),500),createdAt:Date.now()};
-  const btn=$('museumForm').querySelector('button'), file=$('mPhotoIn').files[0]; btn.disabled=true; $('mMsg').textContent='جارٍ الإرسال...';
+  const att=window.__hikayaRestoredAttachment||null;
+  const doc={id:newId('p'),title:clean($('mTitleIn').value.trim(),60),by:clean($('mByIn').value.trim(),40),story:clean($('mStoryIn').value.trim(),500),createdAt:Date.now(),...(att&&att.restoredPhoto?{restoredPhoto:att.restoredPhoto,restoreMode:att.restoreMode,restoreSummary:att.restoreSummary}:{})};
+  const btn=$('museumForm').querySelector('button'), file=$('mPhotoIn').files[0]||(att&&att.origFile)||null; btn.disabled=true; $('mMsg').textContent='جارٍ الإرسال...';
   let photo, note=''; if(file){ try{ photo=await shrinkPhoto(file); }catch(err){ note=' لم نستطع قراءة الصورة، فأُرسلت القطعة دونها.'; } }
   const res=await share('museum',doc,photo); btn.disabled=false;
   if(res.state==='refused'){ $('mMsg').textContent=res.error; return; }
   if(photo&&!res.photo) note=' لم تصل الصورة.';
+  window.__hikayaRestoredAttachment=null;
   $('mMsg').textContent=(res.state==='sent'?'وصلت القطعة، وتظهر للجميع بعد موافقة الإدارة. وهذا باركودها.':'حُفظت القطعة على جهازك، وتُرسل وحدها حين يعود الاتصال. وهذا باركودها.')+note;
   $('museumForm').reset(); stamp('museum'); renderShelf(); openPiece({...doc,mine:true});
 });
@@ -2331,3 +2347,4 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ buildTh
 </script>
 <script src="guide/sites.js" defer></script>
 <script src="guide/guide.js" defer></script>
+<script src="ai/hikaya-ai.js" defer></script>
