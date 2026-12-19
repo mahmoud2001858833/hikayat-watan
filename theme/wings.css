@@ -208,3 +208,44 @@ html.dock-open .gdock{opacity:1;visibility:visible;transform:none;transition:opa
 .tw-care b{color:var(--sand)}
 @media (max-width:980px){.tw-springs{grid-template-columns:repeat(2,minmax(0,1fr))}.tw-spring:nth-child(3){border-inline-start:0}.tw-spring:nth-child(n+3){border-top:1px solid rgba(248,245,239,.16)}.tw-well-foot{grid-template-columns:minmax(0,1fr)}.tw-ripple{inset-inline-end:-60px;top:-60px;opacity:.35}}
 @media (max-width:600px){.tw-springs{grid-template-columns:minmax(0,1fr)}.tw-spring{padding:22px 4px}.tw-spring+.tw-spring{border-inline-start:0;border-top:1px solid rgba(248,245,239,.16)}.tw-wtrip,.tw-med{padding:20px}.tw-opt-well i{display:none}.tw-opt-well{grid-template-columns:auto minmax(0,1fr)}}
+
+/* ---------- رحلة القطرة ---------- */
+.tw-drop{display:grid;gap:14px;padding:clamp(18px,2.4vw,28px);border:1px solid rgba(248,245,239,.14);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(248,245,239,.04),rgba(248,245,239,.01))}
+.td-head{display:grid;gap:4px}
+.td-head b{font:700 clamp(24px,2.6vw,32px) var(--display);color:var(--sand)}
+.td-head span{color:rgba(248,245,239,.7);font-size:15px}
+.td-stage{border-radius:var(--r);overflow:hidden;background:#1b2230;touch-action:pan-y}
+#tdSvg{display:block;width:100%;height:auto}
+#tdSvg .td-stars circle{fill:#fff;opacity:.55}
+#tdSvg .td-cloud ellipse{fill:#c9ced8;opacity:.85}
+#tdSvg .td-rain path{stroke:#9fd3ff;stroke-width:1.6;stroke-linecap:round;opacity:0;animation:tdRain 1.1s linear infinite}
+@keyframes tdRain{0%{opacity:0;transform:translateY(-6px)}30%{opacity:.9}100%{opacity:0;transform:translateY(26px)}}
+#tdSvg .td-strata path{fill:none;stroke:#2a1712;stroke-opacity:.35;stroke-width:1.2}
+#tdSvg .td-heat{opacity:calc(.25 + var(--heat,0) * .75);transition:opacity .4s}
+#tdSvg .td-fault{fill:none;stroke:#ff8a40;stroke-width:2.4;stroke-dasharray:6 6;opacity:calc(.25 + var(--heat,0) * .75);animation:tdFault 1.4s linear infinite}
+@keyframes tdFault{to{stroke-dashoffset:-24}}
+#tdSvg .td-path{fill:none;stroke:rgba(248,245,239,.28);stroke-width:1.4;stroke-dasharray:2 7}
+#tdSvg .td-salt rect{fill:#f4efe6;opacity:0;transition:opacity .8s}
+.td-sun #tdSvg .td-salt rect{opacity:.95}
+#tdSvg .td-steam path{fill:none;stroke:#f4efe6;stroke-width:2;stroke-linecap:round;opacity:0}
+.td-spring #tdSvg .td-steam path{animation:tdSteam 2s ease-out infinite}
+@keyframes tdSteam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-22px)}}
+#tdSvg .td-fall{fill:none;stroke:#ffc98a;stroke-width:4;stroke-linecap:round;stroke-dasharray:4 6;opacity:0;transition:opacity .5s}
+.td-spring #tdSvg .td-fall{opacity:.9;animation:tdFault .8s linear infinite}
+#tdSvg .td-labels text{font:500 15px var(--ui);fill:rgba(248,245,239,.78);text-anchor:middle}
+#tdDrop{cursor:grab;filter:drop-shadow(0 0 8px var(--dc,#9fd3ff))}
+#tdDrop:active{cursor:grabbing}
+#tdDrop .td-glow{fill:var(--dc,#9fd3ff);opacity:.18}
+.td-ctl{display:flex;align-items:center;gap:14px}
+.td-play{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--gold);display:grid;place-items:center;cursor:pointer;transition:transform .3s}
+.td-play svg{width:20px;height:20px;fill:var(--ink)}
+.td-play:hover{transform:scale(1.06)}
+#tdR{flex:1;accent-color:var(--gold);direction:ltr;transform:scaleX(-1)}
+.td-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.td-steps button{width:100%;font:500 13.5px var(--ui);padding:9px 6px;border-radius:999px;border:1px solid rgba(248,245,239,.22);background:transparent;color:rgba(248,245,239,.75);cursor:pointer;transition:all .3s}
+.td-steps button.done{color:var(--gold-2);border-color:rgba(217,195,154,.4)}
+.td-steps button[aria-pressed="true"]{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+.td-cap{margin:0;min-height:3.6em;color:rgba(248,245,239,.82);font-size:16px;line-height:1.8}
+.td-cap b{color:var(--gold-2);font:700 18px var(--display)}
+@media (max-width:600px){.td-steps{grid-template-columns:repeat(3,minmax(0,1fr))}#tdSvg .td-labels text{font-size:22px}}
+@media (prefers-reduced-motion:reduce){#tdSvg *{animation:none!important}}

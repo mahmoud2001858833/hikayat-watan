@@ -667,6 +667,7 @@ html.menu-open,html.menu-open body{overflow:hidden}
 <link rel="stylesheet" href="theme/wings.css">
 <link rel="stylesheet" href="atlas/atlas.css">
 <link rel="stylesheet" href="theme/halls.css">
+<link rel="stylesheet" href="theme/hammam.css">
 <script src="theme/wings.js"></script>
 
 <div id="intro" aria-label="افتتاحية: الدخول من خزنة البترا">
@@ -903,6 +904,16 @@ window.GATE=new Promise(function(done){
         <button type="button" data-q="بدي أتعالج بمستشفى بالأردن، كيف بلاقي معلومات موثوقة؟">علاج بالمستشفيات</button>
       </div>
     </div>
+    <div class="tw-drop" id="twDrop">
+      <div class="td-head"><b>ليش المي بتطلع سخنة؟</b><span>حرّك القطرة، أو شغّل رحلتها من غيمة فوق مادبا لحد ملح البحر الميت.</span></div>
+      <div class="td-stage"><svg id="tdSvg" viewBox="0 0 1000 440" role="img" aria-label="رسم مقطعي لرحلة قطرة المطر من الجبال إلى الينابيع الحارة والبحر الميت"></svg></div>
+      <div class="td-ctl">
+        <button type="button" class="td-play" id="tdPlay" aria-label="شغّل الرحلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <input type="range" id="tdR" min="0" max="1000" value="0" aria-label="موقع القطرة في رحلتها">
+      </div>
+      <ol class="td-steps" id="tdSteps"></ol>
+      <p class="td-cap" id="tdCap" aria-live="polite"></p>
+    </div>
     <div class="tw-springs" id="twSprings"></div>
     <div class="tw-well-foot">
       <article class="tw-wtrip">
@@ -1137,6 +1148,27 @@ window.GATE=new Promise(function(done){
     <div class="mapbox"><svg class="jmap" id="memMap" role="group" aria-label="خريطة ذاكرة المدرسة"></svg><div id="memList" style="max-height:340px;overflow:auto"></div></div>
   </div>
   <details class="how"><summary>كيف تعمل المهمة؟</summary><ol><li>يتغير السؤال تلقائياً كل أسبوع.</li><li>يسأل الطالب أحد كبار عائلته بإذنه، ويكتب الجواب دون أرقام هواتف أو عناوين.</li><li>يضغط على الخريطة في مكان القصة ثم يرسل.</li><li>تراجع الإدارة الجواب، ولا يظهر للجميع قبل موافقتها.</li><li>كل جواب موافق عليه يصبح نقطة حمراء تفتح حكايته.</li></ol></details>
+</section>
+
+<section class="ch wrap" id="hammam">
+  <div class="ch-head"><h2>حمّام في قلب الصحراء</h2><p>ادخل حمّام قصير عمرة الأموي غرفةً غرفة: من البئر والساقية، إلى قاعة الرسوم، حتى الغرفة الساخنة وقبّتها المرسومة بالنجوم.</p></div>
+  <div class="hm" id="hm">
+    <div class="hm-stage" id="hmStage">
+      <svg id="hmSvg" viewBox="0 0 1000 600" role="img" aria-label="مشهد تفاعلي لغرف حمّام قصير عمرة"></svg>
+      <div class="hm-tip" id="hmTip" role="status"></div>
+      <div class="hm-temp" aria-hidden="true"><span>الحرارة</span><i><b id="hmBar"></b></i><em id="hmTempT"></em></div>
+      <p class="hm-hint" id="hmHint"></p>
+    </div>
+    <div class="hm-side">
+      <p class="hm-k" id="hmK"></p>
+      <h3 id="hmT"></h3>
+      <p class="hm-d" id="hmD"></p>
+      <p class="hm-f" id="hmF"></p>
+      <div class="hm-nav"><button type="button" class="btn ghost small" id="hmPrev">الغرفة السابقة</button><button type="button" class="btn" id="hmNext">ادخل الغرفة التالية</button></div>
+      <ol class="hm-plan" id="hmPlan" aria-label="مخطط الحمّام"></ol>
+      <p class="src">المصادر: منظمة اليونسكو، قائمة التراث العالمي (قصير عمرة، 1985)، ودائرة الآثار العامة الأردنية. الرسم تصوّر فني مبسّط.</p>
+    </div>
+  </div>
 </section>
 
 <section class="ch wrap" id="quizch">
@@ -2371,7 +2403,7 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ buildTh
 (function(){
  const R=document.documentElement, RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const sbw=()=>R.style.setProperty('--sbw',Math.max(0,innerWidth-R.clientWidth)+'px'); sbw(); addEventListener('resize',sbw);
- const IMG={passport:'ph_citadel',cinema:'ph_theatre',minute:'ph_madaba',mapch:'ph_dana',quran:'ph_rum',piece:'dallah_place',museum:'ph_amra',stitch:'ph_ajloun',grandma:'ph_salt',quizch:'ph_karak',order:'ph_jerash',guess:'ph_qais',fazaa:'ph_jimal',classesCh:'mon_salt'};
+ const IMG={passport:'ph_citadel',cinema:'ph_theatre',minute:'ph_madaba',mapch:'ph_dana',quran:'ph_rum',piece:'dallah_place',museum:'ph_amra',stitch:'ph_ajloun',grandma:'ph_salt',hammam:'ph_amra',quizch:'ph_karak',order:'ph_jerash',guess:'ph_qais',fazaa:'ph_jimal',classesCh:'mon_salt'};
  const pad=n=>String(n).padStart(2,'0');
  const CH=[...document.querySelectorAll('#story section.ch.wrap')].filter(s=>s.querySelector(':scope>.ch-head h2'));
  const info=CH.map((s,i)=>{ const hd=s.querySelector(':scope>.ch-head'), p=hd.querySelector('p'); return {s,hd,id:s.id,n:i+1,t:hd.querySelector('h2').textContent.trim(),lead:p?p.textContent.trim():'',img:'img/'+(IMG[s.id]||'ph_petra')+'.webp'}; });
@@ -2417,9 +2449,11 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ buildTh
 })();
 </script>
 <script src="theme/halls.js" defer></script>
+<script src="theme/hammam.js" defer></script>
 <script src="guide/sites.js" defer></script>
 <script src="atlas/geo.js" defer></script>
 <script src="atlas/atlas.js" defer></script>
 <script src="theme/tour.js" defer></script>
+<script src="theme/drop.js" defer></script>
 <script src="guide/guide.js" defer></script>
 <script src="ai/hikaya-ai.js" defer></script>

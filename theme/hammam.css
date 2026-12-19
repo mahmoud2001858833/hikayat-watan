@@ -1,0 +1,68 @@
+/* «حمّام في قلب الصحراء» */
+.hm{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+.hm-stage{position:relative;user-select:none;-webkit-user-select:none;border-radius:var(--r-lg);overflow:hidden;background:#2a1712;box-shadow:0 30px 60px -30px rgba(40,20,10,.5);touch-action:pan-y;--steam:0}
+#hmSvg{display:block;width:100%;height:auto}
+.hm-scene{transition:opacity .85s var(--ease),transform .85s var(--ease);transform-origin:500px 420px}
+.hm-scene.in{opacity:0;transform:scale(.72)}
+.hm-scene.in.back{transform:scale(1.5)}
+.hm-scene.out{opacity:0;transform:scale(2.4);pointer-events:none}
+.hm-scene.out.back{transform:scale(.6)}
+.hm-door{filter:drop-shadow(0 0 14px rgba(255,200,140,.5))}
+.hm-hot{cursor:pointer;outline:none}
+.hm-hot circle{fill:var(--gold-2,#e5c98f)}
+.hm-hot .hm-ring{fill:none;stroke:var(--gold-2,#e5c98f);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:hmPulse 2s ease-out infinite}
+.hm-hot:hover circle:not(.hm-ring),.hm-hot:focus-visible circle:not(.hm-ring){fill:#fff}
+@keyframes hmPulse{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(1.6)}}
+.hm-wheel{cursor:pointer;outline:none}
+.hm-spin{transform-box:view-box;transform-origin:230px 330px}
+.spin .hm-spin{animation:hmSpin 2.4s linear 2}
+@keyframes hmSpin{to{transform:rotate(360deg)}}
+.hm-water{fill:none;stroke:#7fc3e0;stroke-width:6;stroke-linecap:round;stroke-dasharray:14 12;opacity:.25}
+.spin .hm-water{opacity:1;animation:hmFlow .7s linear infinite}
+.spin .hm-water.up{animation-delay:.5s}
+@keyframes hmFlow{to{stroke-dashoffset:-26}}
+.hm-bear{transform-box:fill-box;transform-origin:center;transition:transform .5s var(--ease)}
+.hm-hot[data-k="bear"]:hover~.hm-bear,.hm-bear:hover{transform:scale(1.1)}
+.hm-under{opacity:0;transition:opacity .6s}
+.cut .hm-under{opacity:1}
+.cut .hm-scene:not(.out) .hm-floor,.cut .hm-scene:not(.out) .hm-tiles{opacity:.18;transition:opacity .6s}
+.hm-floor,.hm-tiles{transition:opacity .6s}
+.hm-air{fill:none;stroke:#ff9a52;stroke-width:4;stroke-linecap:round;stroke-dasharray:18 14;animation:hmFlow 1.2s linear infinite}
+.hm-flue{fill:#ff9a52;opacity:.25}
+.cut .hm-flue{opacity:.75;animation:hmGlow 1.6s ease-in-out infinite alternate}
+@keyframes hmGlow{from{opacity:.45}to{opacity:.9}}
+.hm-reveal{cursor:pointer;outline:none}
+.hm-reveal rect{fill:rgba(30,15,10,.78);stroke:var(--gold-2,#e5c98f);stroke-width:1.5}
+.hm-reveal text{fill:#f8f5ef;font:600 18px var(--ui);text-anchor:middle}
+.hm-reveal:hover rect,.hm-reveal:focus-visible rect{fill:rgba(30,15,10,.95)}
+.hm-dome{cursor:grab;outline:none}
+.dragging .hm-dome{cursor:grabbing}
+.hm-sky text{fill:#e6c98f;font:600 13px var(--ui);text-anchor:middle;dominant-baseline:middle}
+.hm-fire{animation:hmGlow 2.4s ease-in-out infinite alternate}
+.hm-steam{position:absolute;inset:0;pointer-events:none;opacity:var(--steam);transition:opacity 1.2s}
+.hm-steam i{position:absolute;bottom:-60px;width:var(--w);height:var(--w);border-radius:50%;background:radial-gradient(circle,rgba(255,250,240,.55),rgba(255,250,240,0) 70%);filter:blur(6px);animation:hmRise 8s linear infinite}
+@keyframes hmRise{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-560px) scale(1.6);opacity:0}}
+.hm-tip{position:absolute;inset-inline:16px;bottom:16px;padding:14px 16px;border-radius:var(--r);background:rgba(20,12,8,.88);backdrop-filter:blur(8px);color:#f8f5ef;font-size:15px;line-height:1.75;opacity:0;transform:translateY(10px);transition:all .4s var(--ease);pointer-events:none}
+.hm-tip.on{opacity:1;transform:none}
+.hm-tip b{display:block;color:var(--gold-2,#e5c98f);font:700 18px var(--display);margin-bottom:2px}
+.hm-temp{position:absolute;top:14px;inset-inline-start:14px;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(20,12,8,.7);color:#f8f5ef;font:500 12.5px var(--ui)}
+.hm-temp i{display:block;width:84px;height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+.hm-temp b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7fc3e0,#ffc47a,#ff6a3a);background-size:84px 100%;transition:width 1s var(--ease)}
+.hm-temp em{font-style:normal;color:var(--gold-2,#e5c98f);min-width:3em}
+.hm-hint{position:absolute;top:14px;inset-inline-end:14px;margin:0;max-width:52%;padding:7px 12px;border-radius:999px;background:rgba(248,245,239,.9);color:var(--ink);font:500 12.5px var(--ui);line-height:1.5}
+.hm-side{display:grid;gap:10px;align-content:start}
+.hm-k{margin:0;color:var(--ochre);font:600 13px var(--ui);letter-spacing:.04em}
+.hm-side h3{margin:0;font:700 clamp(28px,3vw,40px)/1.15 var(--display);color:var(--ink)}
+.hm-d{margin:0;color:var(--ink-2);font-size:16.5px;line-height:1.9;min-height:6.5em}
+.hm-f{display:none}
+.hm-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.hm-nav .btn[disabled]{opacity:.4;pointer-events:none}
+.hm-plan{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;position:relative}
+.hm-plan button{width:100%;display:grid;gap:3px;justify-items:center;padding:10px 2px;border:1px solid var(--sand-3);border-radius:10px;background:transparent;color:var(--ink-2);font:500 12.5px var(--ui);cursor:pointer;transition:all .3s}
+.hm-plan button span{font:600 11px var(--ui);color:var(--ochre)}
+.hm-plan button.done{background:var(--sand-2)}
+.hm-plan button[aria-current="step"]{background:var(--ink);color:var(--sand);border-color:var(--ink)}
+.hm-plan button[aria-current="step"] span{color:var(--gold-2,#e5c98f)}
+@media (max-width:980px){.hm{grid-template-columns:1fr}.hm-d{min-height:0}}
+@media (max-width:600px){.hm-hint{display:none}.hm-f{display:block;margin:0;color:var(--ochre);font-size:14px}.hm-plan button{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.hm-scene{transition:opacity .2s}.hm-scene.in,.hm-scene.out{transform:none}.hm-stage *{animation:none!important}}
