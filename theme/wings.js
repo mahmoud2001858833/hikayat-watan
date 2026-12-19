@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var R = document.documentElement;
-  var TOUR = { tour: 1, atlas: 1, guide: 1, tourStart: 1, twPlan: 1, twReady: 1, twWell: 1 };
+  var TOUR = { tour: 1, atlas: 1, guide: 1, tourStart: 1, twPlan: 1, twReady: 1, twWell: 1, 'tour-plan': 1, 'tour-sites': 1, 'tour-well': 1, 'tour-tools': 1 };
   function wingOf(hash) {
     var id = decodeURIComponent((hash || '').replace(/^#/, ''));
     if (!id || id === 'home') return 'home';

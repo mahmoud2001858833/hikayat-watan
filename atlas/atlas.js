@@ -117,7 +117,7 @@
   head.appendChild(el('p', 'at-kicker', 'أطلس الأردن'));
   head.appendChild(el('h2', 'at-title', 'من أم قيس إلى العقبة'));
   head.appendChild(
-    el('p', 'at-lead', 'واحد وثلاثون موقعاً، مرتبة كما تمشيها على الأرض: من الشمال إلى الجنوب.')
+    el('p', 'at-lead', 'ثلاثة وثلاثون موقعاً، مرتبة كما تمشيها على الأرض: من الشمال إلى الجنوب.')
   );
 
   const controls = el('div', 'at-controls');

@@ -78,8 +78,12 @@
 
   /* ---------- 1) الخريطة وموقعي ---------- */
   const M = { map: null, L: null, me: null, meMark: null, markers: {}, filter: 'all', sel: null, route: null };
-  async function initMap() {
-    if (M.map) { setTimeout(() => M.map.invalidateSize(), 50); return; }
+  let mapP = null; // نداءين بنفس اللحظة (قريب مني + ظهور القسم) لازم يستنوا نفس الخريطة
+  function initMap() {
+    if (M.map) { setTimeout(() => M.map.invalidateSize(), 50); return Promise.resolve(); }
+    return mapP || (mapP = buildMap().finally(() => { mapP = null; }));
+  }
+  async function buildMap() {
     try { M.L = await leaflet(); } catch (e) { $('#gMap').innerHTML = '<p class="note" style="padding:20px">تعذّر تحميل الخريطة. تحقق من الاتصال.</p>'; return; }
     M.map = baseMap($('#gMap'), M.L);
     SITES.forEach((s, i) => {

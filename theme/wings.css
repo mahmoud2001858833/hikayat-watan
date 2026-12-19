@@ -249,3 +249,29 @@ html.dock-open .gdock{opacity:1;visibility:visible;transform:none;transition:opa
 .td-cap b{color:var(--gold-2);font:700 18px var(--display)}
 @media (max-width:600px){.td-steps{grid-template-columns:repeat(3,minmax(0,1fr))}#tdSvg .td-labels text{font-size:22px}}
 @media (prefers-reduced-motion:reduce){#tdSvg *{animation:none!important}}
+
+/* ---------- أقسام جناح السياحة ---------- */
+#tourWing .tsec{display:none}
+#tourWing .tsec.on{display:block;animation:tsIn .5s var(--ease)}
+@keyframes tsIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#tourWing[data-sec]:not([data-sec=""]) .tournav{display:block}
+#tourWing[data-sec]:not([data-sec=""]) > #tour,#tourWing[data-sec]:not([data-sec=""]) > #tourStart{display:none}
+#tourWing .tsec,#tourWing .tsec [id]{scroll-margin-top:calc(var(--barH,64px) + 64px)}
+.ts-top{padding-block:clamp(36px,5vw,64px) 0}
+.ts-top h2{margin:6px 0 8px;font:700 clamp(40px,5vw,64px)/1.08 var(--display)}
+.ts-d{margin:0;color:var(--ink-2);font-size:17px;max-width:52ch}
+.tsec .tw-sec{padding-block:clamp(32px,4vw,56px) 0}
+.tsec > #twPlan{padding-top:clamp(20px,3vw,32px)}
+.tsec > .ch.tour{margin-top:clamp(20px,3vw,36px)}
+.tsec > .ch.tour > .ch-head{display:none}
+.tsec > .tw-well{margin-top:clamp(24px,3vw,40px)}
+.ts-next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-block:clamp(40px,6vw,80px);padding:22px 26px;border:1px solid var(--sand-3);border-radius:var(--r-lg);background:var(--sand-2);color:var(--ink);text-decoration:none;transition:transform .35s var(--ease),border-color .35s}
+.ts-next:hover{transform:translateY(-3px);border-color:var(--sand-4)}
+.ts-next span{display:grid;gap:2px}
+.ts-next small{color:var(--ochre);font:600 13px var(--ui)}
+.ts-next b{font:700 clamp(24px,2.6vw,32px) var(--display)}
+.ts-next i{font-style:normal;font-size:26px;color:var(--thread)}
+@media (prefers-reduced-motion:reduce){#tourWing .tsec.on{animation:none}}
+.tsec > #twPlan > .tw-h{display:none}
+.tsec > .ch.tour#atlas{margin-top:0}
+.tsec > .tw-well{margin-top:0}
