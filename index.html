@@ -663,23 +663,121 @@ html.menu-open,html.menu-open body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.hbg div,.cue i{animation:none}.opener .op-k,.opener h2,.opener p{opacity:1;transform:none}}
 </style>
 <link rel="stylesheet" href="theme/museum.css">
+<link rel="stylesheet" href="theme/intro.css">
 <link rel="stylesheet" href="theme/wings.css">
 <link rel="stylesheet" href="atlas/atlas.css">
 <script src="theme/wings.js"></script>
 
-<div id="intro" role="presentation" aria-hidden="true"><div class="in">
-<svg viewBox="0 0 74 86" aria-hidden="true"><path d="M8 84V34C8 16 21 4 37 4s29 12 29 30v50M20 84V38c0-10 7-17 17-17s17 7 17 17v46M2 84h70"/></svg>
-<b>حكاية وطن</b><i></i><small>السردية الأردنية</small></div></div>
+<div id="intro" aria-label="افتتاحية: الدخول من خزنة البترا">
+ <div class="ik-scene" id="ikScene"><svg class="ik-svg" id="ikSvg" viewBox="0 0 1000 1000" aria-hidden="true"></svg><div class="ik-dust" id="ikDust" aria-hidden="true"></div></div>
+ <div class="ik-title" aria-hidden="true"><p>من السيق إلى الخزنة</p><b>حكاية وطن</b><i></i></div>
+ <div class="ik-cta"><button type="button" class="ik-go" id="ikGo">ادخل من باب الخزنة</button></div>
+ <button type="button" class="ik-skip" id="ikSkip">تخطّي</button>
+ <div class="ik-veil"></div>
+</div>
 <script>
 window.GATE=new Promise(function(done){
- var I=document.getElementById('intro');
+ var I=document.getElementById('intro'), H=document.documentElement;
  var seen=false; try{ seen=sessionStorage.getItem('hw_intro')==='1'; }catch(e){}
- if(seen||location.hash.length>1||/[?&]nogate/.test(location.search)){ I.remove(); done(); return; }
+ if(seen||location.hash.length>1||/[?&]nogate/.test(location.search)){ I.remove(); if(location.hash.length<2) H.classList.add('ld-in'); done(); return; }
  try{ sessionStorage.setItem('hw_intro','1'); }catch(e){}
- var RED=matchMedia('(prefers-reduced-motion: reduce)').matches, fin=false;
- function finish(){ if(fin) return; fin=true; done(); I.classList.add('out'); setTimeout(function(){ I.remove(); },800); }
- I.addEventListener('click',finish); addEventListener('keydown',finish,{once:true});
- setTimeout(finish,RED?300:1900);
+ H.classList.add('ld-in','ld-hold');
+ /* واجهة الخزنة: تُرسم بالحاسوب، كل خط فيها منحوت بنفس نسب الواجهة الحقيقية تقريباً */
+ var o=[];
+ function rp(x,y,w,h){ return 'M'+x+' '+y+'h'+w+'v'+h+'h'+(-w)+'Z'; }
+ function S(d,c){ o.push('<path d="'+d+'" class="'+c+'" pathLength="1"/>'); }
+ function R(x,y,w,h,c){ S(rp(x,y,w,h),c); }
+ function col(x,y1,y2,w){
+  R(x-w/2,y1,w,y2-y1,'cy s');
+  o.push('<path class="fl" d="M'+(x-w/4)+' '+(y1+6)+'V'+(y2-6)+'M'+x+' '+(y1+6)+'V'+(y2-6)+'M'+(x+w/4)+' '+(y1+6)+'V'+(y2-6)+'"/>');
+  R(x-w/2-3,y2-10,w+6,10,'f s');
+  S('M'+(x-w/2)+' '+y1+'L'+(x-w/2-6)+' '+(y1-w*.7)+'H'+(x+w/2+6)+'L'+(x+w/2)+' '+y1+'Z','f s');
+  o.push('<path class="ac" d="M'+(x-w/2)+' '+(y1-3)+'q'+(w/4)+' -'+(w*.35)+' '+(w/2)+' 0q'+(w/4)+' -'+(w*.35)+' '+(w/2)+' 0"/>');
+  o.push('<circle class="vo" cx="'+(x-w/2-5)+'" cy="'+(y1-w*.62)+'" r="'+(w*.13)+'"/><circle class="vo" cx="'+(x+w/2+5)+'" cy="'+(y1-w*.62)+'" r="'+(w*.13)+'"/>');
+  R(x-w/2-9,y1-w*.7-5,w+18,5,'f s');
+ }
+ function fig(x,y,h,arm){
+  var k=h/100, d='M'+(x-9*k)+' '+(y+17*k)+'Q'+x+' '+(y+12*k)+' '+(x+9*k)+' '+(y+17*k)+'L'+(x+13*k)+' '+(y+62*k)+'L'+(x+7*k)+' '+(y+100*k)+'H'+(x+2*k)+'L'+x+' '+(y+66*k)+'L'+(x-2*k)+' '+(y+100*k)+'H'+(x-7*k)+'L'+(x-13*k)+' '+(y+62*k)+'Z';
+  o.push('<g class="rf"><circle cx="'+x+'" cy="'+(y+8*k)+'" r="'+(7*k)+'"/><path d="'+d+'"/>'+(arm?'<path d="M'+(x+8*k)+' '+(y+22*k)+'L'+(x+22*k)+' '+(y+4*k)+'" stroke-width="'+(3*k)+'"/>':'')+'</g>');
+ }
+ function frieze(x1,x2,y,step){ for(var x=x1+step/2;x<x2;x+=step){ o.push('<circle class="ro" cx="'+x+'" cy="'+y+'" r="3.4"/>'); if(x+step/2<x2) o.push('<path class="vs" d="M'+(x+step/2-3)+' '+(y+4)+'q3 -10 6 0z"/>'); } }
+ o.push('<defs>'+
+  '<linearGradient id="ikRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b120d"/><stop offset=".35" stop-color="#7a3a2b"/><stop offset=".7" stop-color="#b0644a"/><stop offset="1" stop-color="#6a3122"/></linearGradient>'+
+  '<linearGradient id="ikFaceG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b08e"/><stop offset=".55" stop-color="#d4906e"/><stop offset="1" stop-color="#b56f50"/></linearGradient>'+
+  '<linearGradient id="ikCol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a65e43"/><stop offset=".32" stop-color="#f2c09d"/><stop offset=".7" stop-color="#c98161"/><stop offset="1" stop-color="#86432f"/></linearGradient>'+
+  '<linearGradient id="ikSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e0b07" stop-opacity=".75"/><stop offset=".13" stop-color="#1e0b07" stop-opacity="0"/><stop offset=".87" stop-color="#1e0b07" stop-opacity="0"/><stop offset="1" stop-color="#1e0b07" stop-opacity=".75"/></linearGradient>'+
+  '<linearGradient id="ikDrum" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c5440"/><stop offset=".5" stop-color="#e6ad8b"/><stop offset="1" stop-color="#9c5440"/></linearGradient>'+
+  '<linearGradient id="ikNiche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e2a1f"/><stop offset="1" stop-color="#8e4734"/></linearGradient>'+
+  '<linearGradient id="ikWallL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a0a07"/><stop offset=".8" stop-color="#4a1e15"/><stop offset="1" stop-color="#8a4330"/></linearGradient>'+
+  '<linearGradient id="ikWallR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#1a0a07"/><stop offset=".8" stop-color="#4a1e15"/><stop offset="1" stop-color="#8a4330"/></linearGradient>'+
+  '<linearGradient id="ikGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c48761"/><stop offset="1" stop-color="#7d452f"/></linearGradient>'+
+  '<linearGradient id="ikSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd59e" stop-opacity=".55"/><stop offset=".6" stop-color="#ffd59e" stop-opacity="0"/></linearGradient>'+
+  '<radialGradient id="ikGlow" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#ffe2b0"/><stop offset=".45" stop-color="#f2a865" stop-opacity=".55"/><stop offset="1" stop-color="#f2a865" stop-opacity="0"/></radialGradient>'+
+  '<filter id="ikGrain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .25 0 0 0 0 .12 0 0 0 0 .07 0 0 0 .5 0"/></filter>'+
+ '</defs>');
+ o.push('<g id="ikFace">');
+ /* الصخر والطبقات الرملية الملوّنة */
+ o.push('<rect x="-1200" y="-600" width="3400" height="2200" fill="url(#ikRock)"/>');
+ ['#c9775a','#8f4a3a','#d99a72','#6e3a3a','#b8664c','#e0a37c'].forEach(function(c,i){ var y=40+i*150; o.push('<path class="st" stroke="'+c+'" stroke-width="'+(10+i%3*8)+'" d="M-1200 '+y+' C-500 '+(y-60)+' 0 '+(y+50)+' 500 '+(y-20)+' S1500 '+(y+40)+' 2200 '+(y-30)+'"/>'); });
+ o.push('<rect x="-1200" y="-600" width="3400" height="2200" filter="url(#ikGrain)" opacity=".55"/>');
+ o.push('<path d="M222 128C252 100 318 110 372 96C432 80 566 82 626 96C684 108 746 100 778 128L786 890H214Z" fill="url(#ikNiche)"/><path d="M222 128C252 100 318 110 372 96C432 80 566 82 626 96C684 108 746 100 778 128L786 890H214Z" fill="url(#ikSide)"/>');
+ /* الأرض والدرج */
+ o.push('<path d="M-1200 884H2200V1600H-1200Z" fill="url(#ikGround)"/>');
+ R(250,878,500,8,'f s'); R(262,870,476,8,'f s');
+ /* الطابق الأرضي */
+ R(266,592,468,278,'sh');
+ [[311,359],[641,689]].forEach(function(b){ R(b[0],610,b[1]-b[0],240,'bay'); fig((b[0]+b[1])/2,660,150,false); });
+ R(468,698,64,172,'f s'); S('M462 698L500 676L538 698Z','f s'); R(478,714,44,156,'door');
+ o.push('<rect id="ikDoor" x="478" y="714" width="44" height="156" fill="url(#ikGlow)" class="glow"/>');
+ [298,372,446,554,628,702].forEach(function(x){ col(x,604,870,26); });
+ R(258,562,484,20,'f s'); R(258,541,484,21,'f2 s'); frieze(262,738,551,26);
+ R(250,533,500,8,'f s'); for(var x=254;x<746;x+=8) o.push('<rect class="dn" x="'+x+'" y="541" width="4" height="4"/>');
+ o.push('<rect class="sd" x="258" y="582" width="484" height="9"/><rect class="sd" x="250" y="541" width="500" height="3"/>');
+ S('M350 533L500 468L650 533Z','f s'); S('M374 527L500 478L626 527Z','tp');
+ o.push('<path class="ac" d="M430 518q20 -16 40 0t40 0t40 0"/>');
+ /* الطابق العلوي */
+ R(258,452,484,16,'f s'); R(258,444,484,8,'f2 s');
+ R(266,262,140,182,'sh'); R(594,262,140,182,'sh'); R(406,262,26,182,'dp'); R(568,262,26,182,'dp');
+ fig(337,300,120,true); fig(663,300,120,true);
+ R(440,262,120,182,'drum s');
+ fig(500,292,130,false);
+ [286,389,611,714].forEach(function(x){ col(x,276,444,22); });
+ [452,480,520,548].forEach(function(x){ col(x,276,444,15); });
+ R(258,238,152,22,'f s'); R(590,238,152,22,'f s'); frieze(262,406,249,24); frieze(594,738,249,24);
+ S('M252 238L412 238L412 196Z','f s'); S('M588 238L748 238L588 196Z','f s');
+ o.push('<rect class="sd" x="258" y="260" width="152" height="8"/><rect class="sd" x="590" y="260" width="152" height="8"/><rect class="sd" x="258" y="468" width="484" height="10"/><rect class="sd" x="432" y="260" width="136" height="7"/>');
+ R(432,242,136,18,'f s'); frieze(436,564,251,22);
+ S('M434 242L500 178L566 242Z','drum s'); R(490,166,20,12,'f s');
+ S('M486 166C480 156 484 146 490 142C484 137 487 129 494 127V118H506V127C513 129 516 137 510 142C516 146 520 156 514 166Z','f s');
+ o.push('<path d="M222 128C252 100 318 110 372 96C432 80 566 82 626 96C684 108 746 100 778 128L786 890H214Z" fill="url(#ikSun)" class="sun"/>');
+ /* زوّار صغار عند الدرج لإحساس الحجم */
+ [[392,846],[408,850],[612,848]].forEach(function(p){ o.push('<g class="pp"><circle cx="'+p[0]+'" cy="'+(p[1]-3)+'" r="3"/><path d="M'+(p[0]-3.5)+' '+p[1]+'h7l1 18h-9z"/></g>'); });
+ o.push('<rect class="ik-dim" x="-1200" y="-600" width="3400" height="2200"/>');
+ o.push('</g>');
+ /* جدران السيق */
+ o.push('<g id="ikWL"><path fill="url(#ikWallL)" d="M-1400 -600H470C432 120 496 228 452 340C418 432 474 524 440 620C412 722 464 820 428 1600H-1400Z"/><path class="ed" d="M470 -600C432 120 496 228 452 340C418 432 474 524 440 620C412 722 464 820 428 1600"/></g>');
+ o.push('<g id="ikWR"><path fill="url(#ikWallR)" d="M2400 -600H532C568 110 512 238 552 350C584 450 528 540 562 640C588 740 544 840 578 1600H2400Z"/><path class="ed" d="M532 -600C568 110 512 238 552 350C584 450 528 540 562 640C588 740 544 840 578 1600"/></g>');
+ var svg=document.getElementById('ikSvg'); svg.innerHTML=o.join('');
+ function fit(){ svg.setAttribute('preserveAspectRatio', innerWidth/innerHeight<1 ? 'xMidYMid slice' : 'xMidYMid meet'); }
+ fit(); addEventListener('resize',fit);
+ var dust=document.getElementById('ikDust');
+ for(var i=0;i<22;i++){ var p=document.createElement('i'); p.style.left=(20+Math.random()*60)+'%'; p.style.top=(30+Math.random()*60)+'%'; p.style.animationDelay=(-Math.random()*9)+'s'; p.style.animationDuration=(7+Math.random()*6)+'s'; p.style.setProperty('--s',(1+Math.random()*2.2).toFixed(1)+'px'); dust.appendChild(p); }
+ var RED=matchMedia('(prefers-reduced-motion: reduce)').matches, fin=false, went=false, sc=document.getElementById('ikScene');
+ if(RED) I.classList.add('still');
+ function finish(){ if(fin) return; fin=true; scrollTo(0,0); done(); H.classList.remove('ld-hold'); I.classList.add('out'); setTimeout(function(){ I.remove(); },800); }
+ function go(){
+  if(went) return; went=true;
+  if(RED){ finish(); return; }
+  var d=document.getElementById('ikDoor').getBoundingClientRect();
+  sc.style.transformOrigin=(d.left+d.width/2)+'px '+(d.top+d.height*.58)+'px';
+  I.classList.add('go');
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ sc.style.transform='scale(26)'; }); });
+  setTimeout(finish,1700);
+ }
+ document.getElementById('ikSkip').addEventListener('click',function(e){ e.stopPropagation(); finish(); });
+ I.addEventListener('click',go);
+ addEventListener('keydown',function k(e){ if(fin){ removeEventListener('keydown',k); return; } if(e.key==='Escape') finish(); else go(); });
+ setTimeout(go,RED?1200:5000);
 });
 </script>
 
@@ -701,15 +799,15 @@ window.GATE=new Promise(function(done){
     <div class="ld-doors">
       <a class="ld-door" href="#tour">
         <span class="ld-arch" style="background-image:url(img/ph_rum.webp)"></span>
-        <span class="ld-dk">الجناح الأول</span>
-        <b>اكتشف الأردن</b>
+        <span class="ld-dk">الجناح الأول · السياحة</span>
+        <b>بوابة الأردن</b>
         <span class="ld-dd">أطلس المواقع السياحية من الشمال إلى الجنوب، ومرشد ذكي يعرف مكانك ويصمم رحلتك.</span>
         <span class="ld-go">ادخل جناح السياحة</span>
       </a>
       <a class="ld-door" href="#history">
         <span class="ld-arch" style="background-image:url(img/ph_jerash.webp)"></span>
-        <span class="ld-dk">الجناح الثاني</span>
-        <b>تاريخ الأردن</b>
+        <span class="ld-dk">الجناح الثاني · التاريخ</span>
+        <b>أثر الأردن</b>
         <span class="ld-dd">أربعة عشر فصلاً من عين غزال إلى اليوم: سينما، خريطة، متحف، وجواز تجمع فيه أختامك.</span>
         <span class="ld-go">ادخل جناح التاريخ</span>
       </a>

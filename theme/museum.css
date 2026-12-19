@@ -159,16 +159,4 @@ section.ch{padding-bottom:clamp(80px,10vw,140px)}
 /* ---------- الختام ---------- */
 .final{background:var(--ink)!important}
 
-/* ---------- الافتتاحية الجديدة (ثانيتان) ---------- */
-#intro{position:fixed;inset:0;z-index:300;background:var(--sand);display:grid;place-items:center;transition:opacity .7s var(--ease),visibility 0s .7s;cursor:pointer}
-#intro.out{opacity:0;visibility:hidden}
-#intro .in{display:grid;justify-items:center;gap:14px;text-align:center}
-#intro svg{width:74px;height:86px}
-#intro svg path{fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:iDraw 1.3s .1s var(--ease) forwards}
-#intro b{font:700 clamp(38px,6vw,58px)/1.1 var(--display);color:var(--ink);opacity:0;animation:iUp .9s .45s var(--ease) forwards}
-#intro small{font:500 13.5px var(--ui);color:var(--ink-2);letter-spacing:.5px;opacity:0;animation:iUp .9s .7s var(--ease) forwards}
-#intro i{display:block;width:0;height:1px;background:var(--gold);animation:iLine 1s .8s var(--ease) forwards}
-@keyframes iDraw{to{stroke-dashoffset:0}}
-@keyframes iUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes iLine{to{width:64px}}
-@media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+
