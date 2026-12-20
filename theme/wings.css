@@ -415,3 +415,39 @@ html[data-wing="home"] footer.final{display:none!important}
 .tc-list button[aria-pressed="true"] i::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .tc-list button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (max-width:600px){.tc-list{grid-template-columns:minmax(0,1fr)}.tw-tl li{grid-template-columns:58px minmax(0,1fr)}}
+
+/* ================= زيتونة افتتاح جناح التاريخ ================= */
+.oh{position:relative;z-index:1;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-block:clamp(24px,4vh,48px) 0}
+.oh-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.oh-txt{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.oh.in .oh-txt{opacity:1;transform:none}
+.oh-k{display:inline-flex;align-items:center;gap:12px;font:500 13.5px var(--ui);color:var(--ochre);margin:0 0 10px}
+.oh-k::before{content:"";width:32px;height:1px;background:var(--gold-2)}
+.oh h2{font-family:var(--display);font-size:clamp(38px,5.6vw,72px);line-height:1.25;margin:0 0 16px;color:var(--ink)}
+.oh-lead{max-width:46ch;color:var(--ink-2);font-size:clamp(16px,1.4vw,18.5px);margin:0 0 24px}
+.oh-acts{display:flex;flex-wrap:wrap;gap:10px}
+.oh-grid{flex:1;align-items:stretch}
+.oh-txt{align-self:center}
+.oh-art{position:relative;display:flex;justify-content:center}
+.oh-box{width:100%;max-width:640px;display:flex;flex-direction:column}
+.oh-tail{flex:1;min-height:40px;width:2.4px;align-self:flex-end;margin-left:calc(49.5% - 1.2px);margin-right:auto;margin-top:-1px;background:linear-gradient(#7A6650,rgba(122,102,80,.15));border-radius:2px;transform-origin:top;transform:scaleY(max(0,calc((var(--oh-p,0) - .5) * 2.2)))}
+@media (prefers-reduced-motion:reduce){.oh-tail{transform:none}}
+#ohSvg{display:block;width:100%;height:auto;max-height:calc(100svh - 120px);overflow:visible}
+.oh-tree{opacity:0;transform:translateY(18px);transform-box:fill-box;transition:opacity 1.2s var(--ease) .15s,transform 1.2s var(--ease) .15s}
+.oh.in .oh-tree{opacity:1;transform:none}
+.oh-canopy{transform-origin:390px 440px;animation:ohSway 7s ease-in-out infinite alternate}
+@keyframes ohSway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+.oh-root{stroke-dasharray:1 1;stroke-dashoffset:.7;transition:stroke-dashoffset .25s linear}
+.oh-cue{position:absolute;inset-inline-start:50%;bottom:14px;width:1px;height:46px;background:linear-gradient(var(--gold-2),transparent);opacity:calc(1 - var(--oh-p,0)*3)}
+.oh-cue i{position:absolute;top:0;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--gold);animation:ohCue 2.2s ease-in-out infinite}
+@keyframes ohCue{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+@media (max-width:760px){
+  .oh{min-height:0;padding-top:20px}
+  .oh-grid{grid-template-columns:minmax(0,1fr)}
+  .oh-art{order:-1;margin-inline:-12px}
+  .oh-tail{display:none}
+  #ohSvg{max-height:58svh}
+  .oh h2{font-size:clamp(34px,9vw,46px)}
+  .oh-cue{display:none}
+}
+@media (prefers-reduced-motion:reduce){.oh-canopy,.oh-cue i{animation:none}.oh-txt,.oh-tree{transition:none;opacity:1;transform:none}}

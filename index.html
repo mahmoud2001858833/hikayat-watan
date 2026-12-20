@@ -1045,6 +1045,18 @@ window.GATE=new Promise(function(done){
 
 <div id="story" class="wing">
 <span id="history" class="wing-anchor"></span>
+<section class="oh" id="oliveHero" aria-labelledby="ohH">
+  <div class="wrap oh-grid">
+    <div class="oh-txt">
+      <p class="oh-k">تاريخ الأردن</p>
+      <h2 id="ohH">زيتونةٌ جذورها<br>أقدم من الحكاية</h2>
+      <p class="oh-lead">من تماثيل عين غزال إلى يوم الاستقلال، زاد كل جيلٍ على هذه الأرض غصناً. انزل مع الجذور، وامشِ في تاريخها قاعةً قاعة.</p>
+      <div class="oh-acts"><button class="btn" id="ohDown" type="button">انزل مع الجذور <span aria-hidden="true">↓</span></button><a class="btn ghost" href="#stitch">علّق حبتك على الزيتونة</a></div>
+    </div>
+    <div class="oh-art"><div class="oh-box"><svg id="ohSvg" viewBox="0 0 800 1000" role="img" aria-label="شجرة زيتون جذورها تمتد إلى الأسفل"></svg><i class="oh-tail" aria-hidden="true"></i></div></div>
+  </div>
+  <div class="oh-cue" aria-hidden="true"><i></i></div>
+</section>
 <svg id="threadSvg" aria-hidden="true"><path id="threadBase" fill="none" stroke="#C4AE88" stroke-width="1.5" stroke-dasharray="6 7"/><path id="threadLive" fill="none" stroke="#A8462F" stroke-width="2.6" stroke-linecap="round"/></svg>
 
 <header class="hero wrap" id="top">
@@ -2512,5 +2524,6 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ buildTh
 <script src="theme/tour.js" defer></script>
 <script src="theme/tourtabs.js" defer></script>
 <script src="theme/drop.js" defer></script>
+<script src="theme/olive-hero.js" defer></script>
 <script src="guide/guide.js" defer></script>
 <script src="ai/hikaya-ai.js" defer></script>
