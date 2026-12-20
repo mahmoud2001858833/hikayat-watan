@@ -10,20 +10,9 @@
   const ROOT = scriptEl ? scriptEl.src.replace(/atlas\/atlas\.js.*$/, '') : '';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  const GOV_AR = {
-    amman: 'العاصمة',
-    irbid: 'إربد',
-    ajloun: 'عجلون',
-    jerash: 'جرش',
-    balqa: 'البلقاء',
-    zarqa: 'الزرقاء',
-    mafraq: 'المفرق',
-    madaba: 'مادبا',
-    karak: 'الكرك',
-    tafilah: 'الطفيلة',
-    maan: 'معان',
-    aqaba: 'العقبة'
-  };
+  const C = window.COUNTRY || {};
+  const CA = C.atlas || {};
+  const GOV_AR = C.regions || {};
 
   const LENSES = [
     { key: 'all', label: 'الكل' },
@@ -108,16 +97,16 @@
 
   // إعداد القسم وإمكانية الوصول
   if (!root.getAttribute('aria-label')) {
-    root.setAttribute('aria-label', 'أطلس الأردن');
+    root.setAttribute('aria-label', CA.kicker || 'الأطلس');
   }
   root.textContent = '';
 
   // ---------- 1. الترويسة والفلاتر ----------
   const head = el('header', 'at-head');
-  head.appendChild(el('p', 'at-kicker', 'أطلس الأردن'));
-  head.appendChild(el('h2', 'at-title', 'من أم قيس إلى العقبة'));
+  head.appendChild(el('p', 'at-kicker', CA.kicker || 'الأطلس'));
+  head.appendChild(el('h2', 'at-title', CA.title || ''));
   head.appendChild(
-    el('p', 'at-lead', 'ثلاثة وثلاثون موقعاً، مرتبة كما تمشيها على الأرض: من الشمال إلى الجنوب.')
+    el('p', 'at-lead', CA.lead || '')
   );
 
   const controls = el('div', 'at-controls');
@@ -156,7 +145,7 @@
 
   // الخريطة اللاصقة
   const mapCol = el('aside', 'at-map-col');
-  mapCol.setAttribute('aria-label', 'خريطة المسار في الأردن');
+  mapCol.setAttribute('aria-label', 'خريطة المسار في ' + (C.name || 'البلد'));
 
   const mapBox = el('div', 'at-map-box');
   const mapStage = el('div', 'at-map-stage');
@@ -165,7 +154,7 @@
     class: 'at-svg',
     viewBox: '0 0 ' + G.w + ' ' + G.h,
     role: 'group',
-    'aria-label': 'خريطة الأردن ومواقع الأطلس'
+    'aria-label': 'خريطة ' + (C.name || 'البلد') + ' ومواقع الأطلس'
   });
 
   // طبقة المحافظات

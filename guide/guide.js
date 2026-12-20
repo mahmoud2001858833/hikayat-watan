@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   const API = 'https://esifpjjehdnpkhyilctv.supabase.co/functions/v1/volunteer-initiatives/hikaya';
+  const CTRY = window.COUNTRY || {}, CN = CTRY.name || 'البلد', CIN = CTRY.inName || ('في ' + CN);
   const SITES = window.GUIDE_SITES || [], IMGS = window.GUIDE_IMG || {};
   const BY = Object.fromEntries(SITES.map(s => [s.id, s]));
   const root = document.getElementById('guide');
@@ -43,7 +44,7 @@
     return leafletP;
   }
   function baseMap(el, L) {
-    const m = L.map(el, { zoomControl: true, attributionControl: true, scrollWheelZoom: false }).setView([31.2, 36.0], 7);
+    const m = L.map(el, { zoomControl: true, attributionControl: true, scrollWheelZoom: false }).setView(CTRY.mapCenter || [31.2, 36.0], CTRY.mapZoom || 7);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(m);
@@ -164,8 +165,8 @@
       else M.meMark = M.L.marker([p.lat, p.lon], { icon: M.L.divIcon({ className: '', html: '<div class="gme"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: 'أنت هنا' }).addTo(M.map).bindPopup('أنت هنا');
       if (fly) M.map.flyTo([p.lat, p.lon], 9, { duration: .8 });
     }
-    const inJo = p.lat > 29 && p.lat < 33.4 && p.lon > 34.9 && p.lon < 39.3;
-    $('#gMeInfo').textContent = inJo ? 'حدّدت موقعك. القائمة صارت مرتّبة من الأقرب.' : 'موقعك خارج الأردن، فبحسب المسافات من موقعك الحالي.';
+    const B = CTRY.bbox, inJo = !B || (p.lat > B.minLat && p.lat < B.maxLat && p.lon > B.minLon && p.lon < B.maxLon);
+    $('#gMeInfo').textContent = inJo ? 'حدّدت موقعك. القائمة صارت مرتّبة من الأقرب.' : 'موقعك خارج ' + CN + '، فبحسب المسافات من موقعك الحالي.';
     renderList();
     const near = SITES.map(s => ({ s, d: km(M.me, s) })).sort((a, b) => a.d - b.d)[0];
     if (near && fly) pick(near.s.id, false);
@@ -228,12 +229,13 @@
 
   async function startPoint() {
     const v = $('#pStart').value;
-    const cities = { amman: [31.954, 35.934, 'عمّان'], aqaba: [29.532, 35.006, 'العقبة'], irbid: [32.556, 35.85, 'إربد'], airport: [31.722, 35.993, 'مطار الملكة علياء'], karak: [31.185, 35.704, 'الكرك'], madaba: [31.716, 35.794, 'مادبا'] };
+    const cities = CTRY.cities || {};
     if (v === 'me') {
       if (!M.me) { try { setMe(await locate(), false); } catch (e) { note(e.message + ' سأبدأ من عمّان.'); return { start: null, startName: 'عمّان' }; } }
       return { start: M.me, startName: 'موقعك الحالي' };
     }
-    const c = cities[v] || cities.amman;
+    const c = cities[v] || cities.amman || Object.values(cities)[0];
+    if (!c) return { start: null, startName: '' };
     return { start: { lat: c[0], lon: c[1] }, startName: c[2] };
   }
 
@@ -243,7 +245,7 @@
     const sp = await startPoint();
     const body = { action: 'guide_plan', days: P.days, interests: P.interests, pace: P.pace, group: P.group, month: +$('#pMonth').value, request: $('#pRequest').value, ...sp };
     if (change && plan.data) Object.assign(body, { previous: plan.data, change, days: plan.data.meta.days });
-    $('#pOut').innerHTML = `<div class="gwait panel"><svg viewBox="0 0 220 60"><path d="M5 40 Q 40 5 75 35 T 145 30 T 215 25"/></svg><p>${change ? 'الدليل يعيد خياطة رحلتك...' : 'الدليل يخيط رحلتك من حكايات الأردن...'}</p><span class="note">يختار المواقع، يرتّبها على الطريق، ويتأكد إنه ما في يوم قيادته طويلة. قد ياخد دقيقة.</span></div>`;
+    $('#pOut').innerHTML = `<div class="gwait panel"><svg viewBox="0 0 220 60"><path d="M5 40 Q 40 5 75 35 T 145 30 T 215 25"/></svg><p>${change ? 'الدليل يعيد خياطة رحلتك...' : 'الدليل يخيط رحلتك من حكايات ' + CN + '...'}</p><span class="note">يختار المواقع، يرتّبها على الطريق، ويتأكد إنه ما في يوم قيادته طويلة. قد ياخد دقيقة.</span></div>`;
     $('#pGo').disabled = true;
     const r = await api(body, 150000);
     plan.busy = false; $('#pGo').disabled = false;
@@ -268,7 +270,7 @@
           <div class="gen noprint"><button class="btn small" type="button" id="pCoverBtn">${d.cover ? 'ارسم غلافاً جديداً' : 'يُرسم الغلاف...'}</button>${d.cover ? `<a class="btn ghost small" style="background:rgba(251,243,228,.9)" download="rihla.png" href="${d.cover}">احفظ الغلاف</a>` : ''}</div>
           <div class="in">
             <span class="note" style="color:#E9DCC4">رحلة صمّمها دليل الحكاية بالذكاء الاصطناعي</span>
-            <h3>${esc(d.title || 'رحلتك في الأردن')}</h3>
+            <h3>${esc(d.title || 'رحلتك في ' + CN)}</h3>
             <p>${esc(d.summary)}</p>
             <div class="meta"><span>${d.days.length} ${d.days.length > 2 ? 'أيام' : d.days.length === 2 ? 'يومان' : 'يوم'}</span><span>${allStops.length} محطة</span><span>قيادة نحو ${fmtMin(totalDrive)}</span><span>البداية: ${esc(d.start.name)}</span></div>
           </div>
@@ -451,7 +453,7 @@
   const C = { map: null, L: null, marks: [], route: null, me: null, log: [], busy: false };
   try { C.log = JSON.parse(sessionStorage.getItem('guide.chat') || '[]').slice(-30); } catch (e) { C.log = []; }
   const saveChat = () => { try { sessionStorage.setItem('guide.chat', JSON.stringify(C.log.slice(-30))); } catch (e) { } };
-  const WELCOME = 'أهلاً فيك! أنا دليل الحكاية. اسألني عن أي مكان بالأردن، أو قلّي شو بتحب وكم يوم عندك وبصمّملك رحلة، وبرسملك الطريق على الخريطة.';
+  const WELCOME = 'أهلاً فيك! أنا دليل الحكاية. اسألني عن أي مكان ' + CIN + '، أو قلّي شو بتحب وكم يوم عندك وبصمّملك رحلة، وبرسملك الطريق على الخريطة.';
   const FIRST = ['شو أقرب موقع أثري إلي؟', 'رحلة يومين للعيلة بالشمال', 'وين أروح بالشتا؟'];
   let chatMapP = null; // one shared setup: the map fold and the first answer may both ask for it at once
   function chatMap() {
