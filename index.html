@@ -915,22 +915,37 @@ window.GATE=new Promise(function(done){
     <div class="tw-need">
       <b>شو بتدوّر عليه؟</b>
       <div class="tw-chips" id="twNeed">
-        <button type="button" data-q="بدي مكان للاسترخاء وراحة البال بعيد عن الضغط، وين أروح بالأردن؟">استرخاء وراحة بال</button>
-        <button type="button" data-q="وين بالأردن بقدر أهتم ببشرتي بالطين والأملاح الطبيعية؟">عناية بالبشرة</button>
-        <button type="button" data-q="عندي آلام بالمفاصل والعضلات، شو أنسب ينابيع حارة بالأردن؟">مفاصل وعضلات</button>
-        <button type="button" data-q="بدنا عطلة استشفاء هادئة للعيلة مع أطفال، شو بتقترح؟">عطلة هادئة للعيلة</button>
-        <button type="button" data-q="بدي أتعالج بمستشفى بالأردن، كيف بلاقي معلومات موثوقة؟">علاج بالمستشفيات</button>
+        <button type="button" data-need="relax" aria-pressed="false" data-q="بدي مكان للاسترخاء وراحة البال بعيد عن الضغط، وين أروح بالأردن؟">استرخاء وراحة بال</button>
+        <button type="button" data-need="skin" aria-pressed="false" data-q="وين بالأردن بقدر أهتم ببشرتي بالطين والأملاح الطبيعية؟">عناية بالبشرة</button>
+        <button type="button" data-need="joints" aria-pressed="false" data-q="عندي آلام بالمفاصل والعضلات، شو أنسب ينابيع حارة بالأردن؟">مفاصل وعضلات</button>
+        <button type="button" data-need="family" aria-pressed="false" data-q="بدنا عطلة استشفاء هادئة للعيلة مع أطفال، شو بتقترح؟">عطلة هادئة للعيلة</button>
+        <button type="button" data-need="hospital" aria-pressed="false" data-q="بدي أتعالج بمستشفى بالأردن، كيف بلاقي معلومات موثوقة؟">علاج بالمستشفيات</button>
       </div>
+      <div class="tw-match" id="twMatch" aria-live="polite" hidden></div>
     </div>
     <div class="tw-drop" id="twDrop">
-      <div class="td-head"><b>ليش المي بتطلع سخنة؟</b><span>حرّك القطرة، أو شغّل رحلتها من غيمة فوق مادبا لحد ملح البحر الميت.</span></div>
-      <div class="td-stage"><svg id="tdSvg" viewBox="0 0 1000 440" role="img" aria-label="رسم مقطعي لرحلة قطرة المطر من الجبال إلى الينابيع الحارة والبحر الميت"></svg></div>
+      <div class="td-head">
+        <p class="td-k">معرض تفاعلي</p>
+        <b>ليش المي بتطلع سخنة؟</b>
+        <span>رحلة قطرة مطر من غيمة فوق مادبا، لجوّا الصخر، لشلالات ماعين الحارة، لحد ملح البحر الميت. شغّلها، أو اسحب القطرة بإيدك.</span>
+      </div>
+      <div class="td-stage">
+        <svg id="tdSvg" viewBox="0 0 1000 460" role="img" aria-label="رسم مقطعي لرحلة قطرة المطر من الجبال إلى الينابيع الحارة والبحر الميت"></svg>
+        <div class="td-hud" aria-hidden="true">
+          <div class="td-thermo"><i id="tdMerc"></i></div>
+          <div class="td-read"><b id="tdTemp">10°</b><small>حرارة القطرة تقريباً</small><span id="tdWhere">فوق جبال مادبا</span></div>
+        </div>
+      </div>
       <div class="td-ctl">
         <button type="button" class="td-play" id="tdPlay" aria-label="شغّل الرحلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-        <input type="range" id="tdR" min="0" max="1000" value="0" aria-label="موقع القطرة في رحلتها">
+        <div class="td-track" id="tdTrack">
+          <div class="td-rail"><i class="td-fillbar"></i></div>
+          <span class="td-knob" aria-hidden="true"></span>
+          <input type="range" id="tdR" dir="rtl" min="0" max="1000" value="0" aria-label="موقع القطرة في رحلتها">
+        </div>
       </div>
       <ol class="td-steps" id="tdSteps"></ol>
-      <p class="td-cap" id="tdCap" aria-live="polite"></p>
+      <article class="td-card" id="tdCard" aria-live="polite"></article>
     </div>
     <div class="tw-springs" id="twSprings"></div>
     <div class="tw-well-foot">
@@ -938,7 +953,14 @@ window.GATE=new Promise(function(done){
         <span class="tw-days">يومين</span>
         <h3>رحلة الاستشفاء</h3>
         <p class="tw-stops">البحر الميت ← حمامات ماعين ← حمامات عفرا</p>
-        <p>صباح عالشاطئ والطين، عصرية تحت الشلالات الحارة، ونهار هادئ بوادي عفرا. وتيرة مريحة بلا ركض.</p>
+        <ol class="tw-tl">
+          <li><span class="tl-d">اليوم الأول</span><span class="tl-t">الصبح</span><b>البحر الميت</b><em>طفو على المي المالحة، وطين على الشط، واستراحة بالفيّ.</em></li>
+          <li><span class="tl-t">العصر</span><b>حمامات ماعين</b><em>شلالات حارة بين الصخور، وقعدة هادية قبل المغرب.</em></li>
+          <li><span class="tl-t">المسا</span><b>غروب على البحر</b><em>عشا خفيف ونوم بكّير.</em></li>
+          <li><span class="tl-d">اليوم الثاني</span><span class="tl-t">الصبح</span><b>الطريق للطفيلة</b><em>طريق جبلي بإطلالات على وادي عربة.</em></li>
+          <li><span class="tl-t">الظهر</span><b>حمامات عفرا</b><em>برك مي حارة بوادٍ ضيّق، وفترات قصيرة بالمي مع استراحات.</em></li>
+          <li><span class="tl-t">العصر</span><b>الرجعة</b><em>بلا ركض، وبوقت تصل فيه قبل الليل.</em></li>
+        </ol>
         <button class="btn" type="button" id="twWellGo">صمّم لي رحلة استشفاء</button>
       </article>
       <article class="tw-med">
@@ -947,6 +969,21 @@ window.GATE=new Promise(function(done){
         <p>الأردن من أبرز وجهات العلاج بالمنطقة، وبيقصده مرضى من دول كثيرة. للمعلومات الموثوقة عن العلاج والإقامة، ارجع للمصادر الرسمية.</p>
         <a class="btn ghost small" href="https://www.visitjordan.com" target="_blank" rel="noopener">الموقع الرسمي للسياحة</a>
       </article>
+    </div>
+    <div class="tw-check" id="twCheck">
+      <div class="tc-h">
+        <svg class="tc-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="tc-p" id="tcRing" cx="22" cy="22" r="19" pathLength="100"/></svg>
+        <div><b>قبل ما تنزل عالمي</b><span id="tcSum">علّم على اللي جهّزته</span></div>
+      </div>
+      <ul class="tc-list" id="tcList">
+        <li><button type="button" data-k="water" aria-pressed="false"><i></i><span><b>مي للشرب كثير</b>الحرارة والملوحة بتعطّش أكثر ما بتتوقع.</span></button></li>
+        <li><button type="button" data-k="shoes" aria-pressed="false"><i></i><span><b>صندل للمي</b>الصخور والملح على الشط ممكن يجرحوا الرجلين.</span></button></li>
+        <li><button type="button" data-k="sun" aria-pressed="false"><i></i><span><b>قبعة وواقي شمس</b>الشمس قوية بالأغوار حتى بالشتا.</span></button></li>
+        <li><button type="button" data-k="shave" aria-pressed="false"><i></i><span><b>ما تحلق قبل البحر الميت بيوم</b>الملح بيحرق أي جرح صغير.</span></button></li>
+        <li><button type="button" data-k="eyes" aria-pressed="false"><i></i><span><b>ما تغطس راسك بالبحر الميت</b>المي المالحة بتأذي العيون، وإذا وصلت عينك اغسلها بمي حلوة.</span></button></li>
+        <li><button type="button" data-k="short" aria-pressed="false"><i></i><span><b>فترات قصيرة بالمي الحار</b>اطلع واستريح بين كل مرة والثانية.</span></button></li>
+        <li><button type="button" data-k="doctor" aria-pressed="false"><i></i><span><b>استشرت الطبيب إذا لزم</b>للضغط أو القلب أو الحمل، أو مع أطفال صغار.</span></button></li>
+      </ul>
     </div>
     <p class="tw-care"><b>للتعريف، مش نصيحة طبية.</b> إذا عندك ضغط أو مرض بالقلب أو حمل، أو معك أطفال صغار، استشر طبيبك قبل المياه الحارة، واشرب ماء كثير، وما تطوّل بالمي الحار.</p>
   </div>
