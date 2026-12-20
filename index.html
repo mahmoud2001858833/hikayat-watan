@@ -235,7 +235,8 @@ dialog::backdrop{background:rgba(20,12,8,.62)}
 .gcard{margin-top:12px;padding:14px 16px;min-height:72px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
 .gcard canvas{width:56px;height:56px}
 .gcard .who{font-family:var(--display);font-size:16px}
-.names{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;max-height:190px;overflow:auto}
+.names{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;max-height:190px;overflow:auto}
+.nsearch{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}.nsearch input{flex:1;min-width:180px;font:inherit;font-size:15px;padding:8px 12px;border:1px solid var(--sand-3);border-radius:8px;background:var(--sand-2);color:var(--ink)}.nsearch input:focus{outline:2px solid var(--gold);outline-offset:1px}.names .nmore{font-size:13px;color:var(--ink-2);padding:4px 6px}
 .names button{font-family:var(--display);font-size:13px;background:var(--sand-2);border:1px solid var(--sand-3);padding:3px 9px;cursor:pointer;border-radius:2px;color:var(--ink)}
 .names button:hover{border-color:var(--thread)}
 @media (max-width:900px){.gown-grid{grid-template-columns:minmax(0,1fr)}}
@@ -1166,7 +1167,7 @@ window.GATE=new Promise(function(done){
 </section>
 
 <section class="ch wrap" id="stitch">
-  <div class="ch-head"><h2>زيتونة الحكاية</h2><p>في الزيتونة مئة حبة، ولكل طالب حبة واحدة باسمه. اختر حبتك، واكتب ما تحكيه، وعلّقها على الغصن. وحين تكتمل الحبات المئة تكتمل الزيتونة.</p></div>
+  <div class="ch-head"><h2>زيتونة الحكاية</h2><p>في الزيتونة ألف حبة، ولكل طالب حبة واحدة باسمه. اختر حبتك، واكتب ما تحكيه، وعلّقها على الغصن. وحين تكتمل الحبات الألف تكتمل الزيتونة.</p></div>
   <div class="gown-grid">
     <div class="editor panel">
       <canvas id="olivePrev" width="560" height="380" aria-label="معاينة حبة الزيتون"></canvas>
@@ -1181,7 +1182,7 @@ window.GATE=new Promise(function(done){
     <div class="gownbox">
       <div class="gowninfo"><div class="top"><span class="gcount" id="gCount"></span><span class="status" id="gStatus"></span></div><div class="gbar"><i id="gBar" style="width:0"></i></div></div>
       <div id="treeWrap" class="treewrap">
-        <canvas id="tree" tabindex="0" aria-label="زيتونة الحكاية: مئة حبة لمئة طالب. للتكبير استخدم + و − والأسهم للتنقل."></canvas>
+        <canvas id="tree" tabindex="0" aria-label="زيتونة الحكاية: ألف حبة لألف طالب. للتكبير استخدم + و − والأسهم للتنقل."></canvas>
         <div class="zctl" role="group" aria-label="التكبير والتصغير">
           <button type="button" id="zIn" aria-label="تكبير" title="تكبير"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
           <span id="zLvl" aria-live="polite">١×</span>
@@ -1195,7 +1196,8 @@ window.GATE=new Promise(function(done){
       <div class="row" style="justify-content:center;margin-top:10px"><button class="btn small" id="myPiece" type="button" hidden>شوف حبتي</button><button class="btn ghost small" id="mySave" type="button" hidden>احفظ صورة «هاي حبتي»</button><span class="note" id="myMsg" role="status"></span></div>
       <div class="gcard panel" id="gCard"><canvas id="gThumb" width="88" height="88"></canvas><div><div class="who" id="gWho">اضغط أي حبة على الزيتونة</div><div id="gWhat" class="note">لتقرأ حكايتها.</div></div></div>
       <details class="how"><summary>كيف تُعلّق حبتك على الزيتونة؟</summary><ol><li>اختر لون حبتك، واكتب اسمك الأول واسم الأب والصف. لكل اسم حبة واحدة.</li><li>بعد التعليق تقترب الكاميرا من حبتك على الغصن.</li><li>كبّر وصغّر بالأزرار، أو بإصبعين على الهاتف، أو بنقرتين على أي غصن.</li><li>احفظ صورة «هاي حبتي» وشاركها.</li><li>عند الحبة رقم 100 تكتمل الزيتونة، وتظهر لحظة احتفال على شاشة المدرسة.</li></ol></details>
-      <div class="gdone" id="gDone" hidden>اكتملت الزيتونة: مئة حبة، ومئة اسم، وحكاية واحدة.</div>
+      <div class="gdone" id="gDone" hidden>اكتملت الزيتونة: ألف حبة، وألف اسم، وحكاية واحدة.</div>
+      <div class="nsearch"><input type="search" id="nameQ" placeholder="ابحث عن اسمك أو اسم صديقك" aria-label="ابحث عن اسم على الزيتونة"><span id="nameCount" class="note"></span></div>
       <div class="names" id="names" aria-label="أسماء أصحاب الحبات"></div>
     </div>
   </div>
@@ -1943,9 +1945,9 @@ function taper(c,p0,p1,p2,p3,w0,w1,fill){ const L=[],R=[],n=14; for(let i=0;i<=n
     const dx=3*u*u*(p1[0]-p0[0])+6*u*t*(p2[0]-p1[0])+3*t*t*(p3[0]-p2[0]), dy=3*u*u*(p1[1]-p0[1])+6*u*t*(p2[1]-p1[1])+3*t*t*(p3[1]-p2[1]), m=Math.hypot(dx,dy)||1, w=(w0+(w1-w0)*t)/2;
     L.push([x-dy/m*w,y+dx/m*w]); R.push([x+dy/m*w,y-dx/m*w]); }
   c.fillStyle=fill; c.beginPath(); c.moveTo(L[0][0],L[0][1]); L.forEach(p=>c.lineTo(p[0],p[1])); for(let i=R.length-1;i>=0;i--) c.lineTo(R[i][0],R[i][1]); c.closePath(); c.fill(); return {L,R}; }
-const GMAX=100, TW=1100, TH=1000;
+const GMAX=1000, TW=1100, TH=1000, OR=6;
 const LEAFC=['#44593A','#4E6540','#587047','#637A4F','#7F9070','#98A78A','#B2BDA4'];
-const LIMBS=[[505,705,-2.25,150,34,4],[552,690,-1.62,160,36,4],[603,705,-.92,150,34,4],[524,722,-2.85,128,26,4],[582,722,-.3,128,26,4]];
+const LIMBS=[[505,705,-2.25,120,34,5],[552,690,-1.62,128,36,5],[603,705,-.92,120,34,5],[524,722,-2.85,104,26,5],[582,722,-.3,104,26,5]];
 const TREE=(function(){
   const R=rng(9122026), br=[], lv=[], cand=[];
   function twig(x,y,a,len){ const n=Math.max(3,Math.round(len/7.5)), droop=4+R()*8; br.push({p0:[x,y],p1:[x+Math.cos(a)*len*.4,y+Math.sin(a)*len*.4],p2:[x+Math.cos(a)*len*.75,y+Math.sin(a)*len*.75+droop*.5],p3:[x+Math.cos(a)*len,y+Math.sin(a)*len+droop],w0:2,w1:.8,tw:1});
@@ -1963,9 +1965,11 @@ const TREE=(function(){
   }
   LIMBS.forEach(a=>grow(...a));
   br.sort((a,b)=>b.w0-a.w0);
-  /* مئة موضع متباعد */
+  /* ألف موضع متباعد: الأوائل منتشرون على كل الشجرة، والباقي يملأ الفراغات */
   const pick=[]; for(let i=cand.length-1;i>0;i--){ const j=Math.floor(R()*(i+1)); [cand[i],cand[j]]=[cand[j],cand[i]]; }
-  for(let dmin=34;pick.length<GMAX&&dmin>8;dmin-=3){ for(const c of cand){ if(pick.length>=GMAX)break; if(c.x<40||c.x>TW-40||c.y<40||pick.includes(c))continue; if(pick.every(p=>Math.hypot(p.x-c.x,p.y-c.y)>=dmin)) pick.push(c); } }
+  const GRID=new Map(), CS=10, gk=(x,y)=>x+','+y;
+  const far=(c,d)=>{ const r=Math.ceil(d/CS), gx=(c.x/CS)|0, gy=(c.y/CS)|0; for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){ const a=GRID.get(gk(gx+i,gy+j)); if(a) for(const p of a) if(Math.hypot(p.x-c.x,p.y-c.y)<d) return false; } return true; };
+  for(let dmin=34;pick.length<GMAX&&dmin>8;dmin-=2){ for(const c of cand){ if(pick.length>=GMAX)break; if(c.used||c.x<40||c.x>TW-40||c.y<40)continue; if(far(c,dmin)){ c.used=1; pick.push(c); const k=gk((c.x/CS)|0,(c.y/CS)|0); if(!GRID.has(k)) GRID.set(k,[]); GRID.get(k).push(c); } } }
   return {br,lv,spots:pick};
 })();
 function drawTree(c,rc){
@@ -1990,23 +1994,27 @@ function drawTree(c,rc){
   TREE.lv.forEach(l=>{ if(inR(l.x,l.y,40)) drawLeaf(c,l.x,l.y,l.a,l.L,l.W,l.c,rib); });
 }
 let treeItems=[], treeMine=null;
-function drawOlives(c,k,labels){
-  const now=performance.now();
-  TREE.spots.forEach((s,i)=>{ const it=treeItems[i];
-    if(!it){ c.fillStyle='rgba(247,241,222,.92)'; [[0,0],[-4,4],[4,3]].forEach(([dx,dy])=>{ const x=s.sx+dx, y=s.sy+6+dy; for(let p=0;p<4;p++){ const a=p*Math.PI/2+.4; c.beginPath(); c.ellipse(x+Math.cos(a)*1.9,y+Math.sin(a)*1.9,1.7,1.1,a,0,7); c.fill(); } }); c.fillStyle='rgba(200,170,80,.9)'; c.beginPath(); c.arc(s.sx,s.sy+6,1,0,7); c.fill(); return; }
-    c.strokeStyle='#5E6A3C'; c.lineWidth=1.3; c.beginPath(); c.moveTo(s.sx,s.sy); c.quadraticCurveTo(s.sx+(s.x-s.sx)*.2,s.y-12,s.x,s.y-8.5); c.stroke();
-    if(it.me){ c.save(); c.shadowColor='rgba(217,177,74,.9)'; c.shadowBlur=14; c.strokeStyle='#C9A24A'; c.lineWidth=2; c.beginPath(); c.arc(s.x,s.y,15,0,7); c.stroke(); c.restore(); }
-    if(it.me&&TV.pulse){ const t=(now-TV.pulse)/1600; if(t<1){ c.strokeStyle=`rgba(201,162,74,${1-t})`; c.lineWidth=2.5*(1-t)+.5; c.beginPath(); c.arc(s.x,s.y,15+t*40,0,7); c.stroke(); } }
-    drawOlive(c,s.x,s.y,9,oliveV(it),s.rot);
+const OSPR=new Map();
+function oliveSprite(v,px){ const b=Math.max(12,Math.min(320,Math.round(Math.pow(2,Math.ceil(Math.log2(Math.max(1,px))*2)/2)))), key=v+'|'+b; let s=OSPR.get(key);
+  if(!s){ s=document.createElement('canvas'); s.width=s.height=b; drawOlive(s.getContext('2d'),b/2,b/2,b/2.8,v,0); OSPR.set(key,s); } return s; }
+function drawOlives(c,k,labels,rc,dpr){
+  const now=performance.now(), K=k*(dpr||1), SZ=OR*2.8, see=(x,y)=>!rc||(x>rc.x0-20&&x<rc.x1+20&&y>rc.y0-20&&y<rc.y1+20), bloom=K>=2.2;
+  TREE.spots.forEach((s,i)=>{ const it=treeItems[i]; if(!see(s.x,s.y)) return;
+    if(!it){ if(bloom){ c.fillStyle='rgba(247,241,222,.92)'; [[0,0],[-3,3],[3,2]].forEach(([dx,dy])=>{ const x=s.sx+dx, y=s.sy+5+dy; for(let p=0;p<4;p++){ const a=p*Math.PI/2+.4; c.beginPath(); c.ellipse(x+Math.cos(a)*1.4,y+Math.sin(a)*1.4,1.25,.8,a,0,7); c.fill(); } }); c.fillStyle='rgba(200,170,80,.9)'; c.beginPath(); c.arc(s.sx,s.sy+5,.8,0,7); c.fill(); }
+      else { c.fillStyle='rgba(250,244,226,.85)'; c.beginPath(); c.arc(s.sx,s.sy+5,1.7,0,7); c.fill(); } return; }
+    c.strokeStyle='#5E6A3C'; c.lineWidth=1; c.beginPath(); c.moveTo(s.sx,s.sy); c.quadraticCurveTo(s.sx+(s.x-s.sx)*.2,s.y-OR*1.3,s.x,s.y-OR*.95); c.stroke();
+    if(it.me){ c.save(); c.shadowColor='rgba(217,177,74,.9)'; c.shadowBlur=12; c.strokeStyle='#C9A24A'; c.lineWidth=1.6; c.beginPath(); c.arc(s.x,s.y,OR*1.7,0,7); c.stroke(); c.restore(); }
+    if(it.me&&TV.pulse){ const t=(now-TV.pulse)/1600; if(t<1){ c.strokeStyle=`rgba(201,162,74,${1-t})`; c.lineWidth=2*(1-t)+.4; c.beginPath(); c.arc(s.x,s.y,OR*1.7+t*30,0,7); c.stroke(); } }
+    c.save(); c.translate(s.x,s.y); c.rotate(s.rot); c.drawImage(oliveSprite(oliveV(it),SZ*K),-SZ/2,-SZ/2,SZ,SZ); c.restore();
   });
-  if(labels&&k>=.95){ const f=11.5/k; c.font=`600 ${f}px "El Messiri",Tahoma,sans-serif`; c.textAlign='center'; c.textBaseline='middle'; c.direction='rtl'; const used=[];
-    const ord=TREE.spots.map((s,i)=>i).filter(i=>treeItems[i]).sort((a,b)=>(treeItems[b].me?1:0)-(treeItems[a].me?1:0));
-    ord.forEach(i=>{ const s=TREE.spots[i], it=treeItems[i], t=clean(it.first,20), w=c.measureText(t).width+10/k, hh=f*1.5, y=s.y+13+f*.8, r={x0:s.x-w/2,x1:s.x+w/2,y0:y-hh/2,y1:y+hh/2};
+  if(labels&&k>=1.9){ const f=11.5/k; c.font=`600 ${f}px "El Messiri",Tahoma,sans-serif`; c.textAlign='center'; c.textBaseline='middle'; c.direction='rtl'; const used=[];
+    const ord=TREE.spots.map((s,i)=>i).filter(i=>treeItems[i]&&see(TREE.spots[i].x,TREE.spots[i].y)).sort((a,b)=>(treeItems[b].me?1:0)-(treeItems[a].me?1:0));
+    ord.forEach(i=>{ const s=TREE.spots[i], it=treeItems[i], t=clean(it.first,20), w=c.measureText(t).width+10/k, hh=f*1.5, y=s.y+OR*1.4+f*.8, r={x0:s.x-w/2,x1:s.x+w/2,y0:y-hh/2,y1:y+hh/2};
       if(used.some(u=>!(r.x1<u.x0||r.x0>u.x1||r.y1<u.y0||r.y0>u.y1))) return; used.push(r);
       c.fillStyle=it.me?'rgba(190,150,60,.96)':'rgba(251,248,241,.9)'; c.beginPath(); c.roundRect?c.roundRect(r.x0,r.y0,w,hh,hh/2):c.rect(r.x0,r.y0,w,hh); c.fill(); c.fillStyle=it.me?'#fff':'#1F2A26'; c.fillText(t,s.x,y+f*.05); }); }
 }
 const TV={z:1,cx:TW/2,cy:TH/2,W:0,H:0,dpr:1,cache:null,cacheK:0,anim:0,raf:0,pulse:0};
-const ZMAX=8;
+const ZMAX=14;
 function tvClamp(){ TV.z=Math.min(ZMAX,Math.max(1,TV.z)); const hw=TW/2/TV.z, hh=TH/2/TV.z; TV.cx=Math.min(TW-hw,Math.max(hw,TV.cx)); TV.cy=Math.min(TH-hh,Math.max(hh,TV.cy)); }
 const tvK=()=>TV.W/TW*TV.z;
 const s2w=(x,y)=>({x:TV.cx+(x-TV.W/2)/tvK(),y:TV.cy+(y-TV.H/2)/tvK()});
@@ -2018,17 +2026,18 @@ function drawTreeView(){ TV.raf=0; tvSize(); if(!TV.W) return; const cv=$('tree'
   c.setTransform(K,0,0,K,TV.dpr*TV.W/2-TV.cx*K,TV.dpr*TV.H/2-TV.cy*K);
   if(!TV.cache) treeCache();
   if(K<=TV.cacheK*1.1) c.drawImage(TV.cache,0,0,TW,TH); else { const hw=TW/2/TV.z, hh=TH/2/TV.z; drawTree(c,{x0:TV.cx-hw,x1:TV.cx+hw,y0:TV.cy-hh,y1:TV.cy+hh}); }
-  drawOlives(c,k,true);
+  drawOlives(c,k,true,{x0:TV.cx-TW/2/TV.z,x1:TV.cx+TW/2/TV.z,y0:TV.cy-TH/2/TV.z,y1:TV.cy+TH/2/TV.z},TV.dpr);
   if(treeItems.length>=GMAX&&TV.z<1.2){ c.font='700 44px "El Messiri",Tahoma,sans-serif'; c.textAlign='center'; c.direction='rtl'; c.fillStyle='#A8862F'; c.fillText('اكتملت الزيتونة',550,995-20); }
   $('zLvl').textContent=(Math.round(TV.z*10)/10).toLocaleString('ar-EG')+'×'; $('zIn').disabled=TV.z>=ZMAX-.01; $('zOut').disabled=$('zFit').disabled=TV.z<=1.01;
   cv.style.touchAction=TV.z>1.01?'none':'pan-y'; $('treeWrap').classList.toggle('zoomed',TV.z>1.01);
 }
+$('nameQ')&&$('nameQ').addEventListener('input',()=>renderNames());
 const reqTree=()=>{ if(!TV.raf) TV.raf=requestAnimationFrame(drawTreeView); };
 function flyTo(z,cx,cy,ms,done){ cancelAnimationFrame(TV.anim); const s={z:TV.z,cx:TV.cx,cy:TV.cy}, tz=Math.min(ZMAX,Math.max(1,z)), hw=TW/2/tz, hh=TH/2/tz, e={z:tz,cx:Math.min(TW-hw,Math.max(hw,cx)),cy:Math.min(TH-hh,Math.max(hh,cy))};
   if(REDUCED||!ms){ Object.assign(TV,e); drawTreeView(); done&&done(); return; }
   const t0=performance.now(); (function step(now){ let t=Math.min(1,(now-t0)/ms); t=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; TV.z=Math.exp(Math.log(s.z)+(Math.log(e.z)-Math.log(s.z))*t); TV.cx=s.cx+(e.cx-s.cx)*t; TV.cy=s.cy+(e.cy-s.cy)*t; drawTreeView(); if(t<1) TV.anim=requestAnimationFrame(step); else done&&done(); })(t0); }
 function zoomAt(f,sx,sy,anim){ const w=s2w(sx,sy), nz=Math.min(ZMAX,Math.max(1,TV.z*f)), k=TV.W/TW*nz, cx=w.x-(sx-TV.W/2)/k, cy=w.y-(sy-TV.H/2)/k; if(anim) flyTo(nz,cx,cy,420); else { TV.z=nz; TV.cx=cx; TV.cy=cy; tvClamp(); reqTree(); } }
-function hitSpot(p){ const w=s2w(p.x,p.y), tol=Math.max(13,20/tvK()); let best=-1,bd=1e9; TREE.spots.forEach((s,i)=>{ const y=treeItems[i]?s.y:s.sy+6, d=Math.hypot(s.x-w.x,y-w.y); if(d<tol&&d<bd){ bd=d; best=i; } }); return best; }
+function hitSpot(p){ const w=s2w(p.x,p.y), tol=Math.max(7,16/tvK()); let best=-1,bd=1e9; TREE.spots.forEach((s,i)=>{ const y=treeItems[i]?s.y:s.sy+5, d=Math.hypot(s.x-w.x,y-w.y); if(d<tol&&d<bd){ bd=d; best=i; } }); return best; }
 function tapAt(p){ const i=hitSpot(p); if(i<0) return; const it=treeItems[i]; if(it) showStitch(it); else { $('gCard').classList.remove('has'); $('gWho').textContent='زهرة تنتظر حبتها'; $('gWhat').textContent=`هذا الموضع رقم ${i+1} من 100.`; const o=$('gCard').querySelector('.mini'); o&&o.remove(); } }
 (function(){
   const cv=$('tree'), P=new Map(), tip=$('oTip'); let start=null, pinch=null, lastTap=0, moved=false, hintT=null;
@@ -2139,11 +2148,22 @@ function allStitches(){ const shared=Data.stitches.filter(validStitch), keys=new
 function renderGown(){
   const items=allStitches(); treeItems=items; const done=items.length>=GMAX; check100(items.length);
   const loc=items.filter(i=>Data.local.stitches.some(l=>l.id===i.id)).length;
-  $('gCount').textContent=done?'100 من 100 حبة':`${items.length} من 100 حبة`+(loc?` (منها ${loc} بانتظار الموافقة)`:'');
-  $('gBar').style.width=items.length+'%'; $('gDone').hidden=!done;
+  $('gCount').textContent=done?`${GMAX} من ${GMAX} حبة`:`${items.length} من ${GMAX} حبة`+(loc?` (منها ${loc} بانتظار الموافقة)`:'');
+  $('gBar').style.width=(items.length/GMAX*100)+'%'; $('gDone').hidden=!done;
   $('addStitch').disabled=done; if(done) $('addStitch').textContent='اكتملت الزيتونة';
-  $('names').replaceChildren(...items.map((it,i)=>h('button',{type:'button',text:`${displayName(it)} · ${clean(it.grade,14)}`,onclick(){ showStitch(it); const s=TREE.spots[i]; flyTo(3.2,s.x,s.y,900); }})));
+  renderNames();
   reqTree();
+}
+function renderNames(){
+  const q=(($('nameQ')||{}).value||'').trim(), items=treeItems, NMAX=120;
+  const hits=items.map((it,i)=>[it,i]).filter(([it])=>!q||displayName(it).includes(q));
+  const shown=(q?hits:hits.slice().reverse()).slice(0,NMAX);
+  const btns=shown.map(([it,i])=>h('button',{type:'button',text:`${displayName(it)} · ${clean(it.grade,14)}`,onclick(){ showStitch(it); const s=TREE.spots[i]; $('treeWrap').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'}); flyTo(6,s.x,s.y,900); }}));
+  const rest=hits.length-shown.length;
+  if(q&&!hits.length) btns.push(h('span',{class:'nmore',text:'ما في حبة بهالاسم بعد.'}));
+  else if(rest>0) btns.push(h('span',{class:'nmore',text:`و${rest} غيرهم. ابحث عن الاسم لتجده.`}));
+  $('names').replaceChildren(...btns);
+  const nc=$('nameCount'); if(nc) nc.textContent=items.length?`${items.length} اسماً على الزيتونة`:'';
 }
 function showStitch(it){
   $('gCard').classList.add('has');
@@ -2157,7 +2177,7 @@ $('addStitch').onclick=async()=>{
   if(!word.test(father)){ msg.textContent='اكتب اسم الأب كلمة واحدة.'; $('sFather').focus(); return; }
   if(!grade){ msg.textContent='اختر صفك.'; $('sGrade').focus(); return; }
   const items=allStitches(), key=nameKey(first,father), dup=`الاسم ${first} ${father} له حبة على الزيتونة، ولكل اسم حبة واحدة.`;
-  if(items.length>=GMAX){ msg.textContent='اكتملت الزيتونة بمئة حبة.'; return; }
+  if(items.length>=GMAX){ msg.textContent='اكتملت الزيتونة بألف حبة.'; return; }
   if(items.some(i=>nameKey(i.first,i.father)===key)){ msg.textContent=dup; return; }
   const id=hashId(key), doc={id,v,first,father,grade,story:clean($('sStory').value.trim(),120),createdAt:Date.now()}, btn=$('addStitch'); btn.disabled=true; msg.textContent='جارٍ الإرسال...';
   const res=await share('stitches',doc); btn.disabled=false;
@@ -2324,7 +2344,7 @@ function renderWord(){ const d=Math.floor(Date.now()/864e5), i=d%WORDS.length, [
 /* ========= قطعتي ========= */
 function renderMyPiece(){ const m=mem.get('khayt.my',null), on=!!(m&&allStitches().some(i=>nameKey(i.first,i.father)===m.key)); $('myPiece').hidden=!on; $('mySave').hidden=!on; }
 function mySlot(){ const m=mem.get('khayt.my',null); if(!m) return -1; return allStitches().findIndex(i=>nameKey(i.first,i.father)===m.key); }
-function zoomMyPiece(){ const i=mySlot(); if(i<0)return; const s=TREE.spots[i]; $('treeWrap').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'}); setTimeout(()=>flyTo(3.4,s.x,s.y,1300,()=>{ if(REDUCED) return; TV.pulse=performance.now(); (function lp(){ drawTreeView(); if(performance.now()-TV.pulse<1600) requestAnimationFrame(lp); else { TV.pulse=0; reqTree(); } })(); }),REDUCED?0:350); }
+function zoomMyPiece(){ const i=mySlot(); if(i<0)return; const s=TREE.spots[i]; $('treeWrap').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'}); setTimeout(()=>flyTo(6.5,s.x,s.y,1300,()=>{ if(REDUCED) return; TV.pulse=performance.now(); (function lp(){ drawTreeView(); if(performance.now()-TV.pulse<1600) requestAnimationFrame(lp); else { TV.pulse=0; reqTree(); } })(); }),REDUCED?0:350); }
 $('myPiece').onclick=zoomMyPiece;
 $('mySave').onclick=async()=>{ const m=mem.get('khayt.my',null), i=mySlot(); if(!m||i<0)return; const S0=1080,c=h('canvas',{width:S0,height:S0}),g=c.getContext('2d');
   const bg=g.createLinearGradient(0,0,0,S0); bg.addColorStop(0,'#F8F3E8'); bg.addColorStop(1,'#E9DFCA'); g.fillStyle=bg; g.fillRect(0,0,S0,S0);
@@ -2382,8 +2402,8 @@ function showNext(){ const b=$('showBody'); if(!b)return; const sl=showSlides();
 function showOpen(){ if($('show'))return; vid.pause(); stopPiece(); const ov=h('div',{id:'show',role:'dialog','aria-label':'شاشة المدرسة'},h('div',{class:'top'},h('span',{text:'حكاية وطن'}),h('span',{text:'حكاية وطن... يرويها جيل'})),h('div',{id:'showBody'}),h('div',{class:'ctl'},h('button',{class:'btn onblack small',type:'button',text:'التالي',onclick:showNext}),h('button',{class:'btn onblack small',type:'button',text:'ملء الشاشة',onclick(){ const d=document.documentElement; (document.fullscreenElement?document.exitFullscreen():ov.requestFullscreen&&ov.requestFullscreen())?.catch?.(()=>{}); }}),h('button',{class:'btn onblack small',type:'button',text:'خروج',onclick:showClose})));
   document.body.append(ov); showI=0; showNext(); const f=ov.querySelector('.ctl button'); f&&f.focus(); }
 function showClose(){ clearTimeout(showT); const o=$('show'); if(o){ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); o.querySelectorAll('video').forEach(v=>v.pause()); o.remove(); $('showOpen').focus(); } }
-function check100(n){ if(!Data.sl) return; if(prev100===null){ prev100=n; return; } if(prev100<100&&n>=100) celebrate(); prev100=n; }
-function celebrate(){ if($('c100'))return; const cv=h('canvas',{}),ov=h('div',{id:'c100',role:'dialog','aria-label':'اكتملت الزيتونة'},cv,h('div',null,h('h2',{text:'اكتملت الزيتونة'}),h('p',{text:'مئة حبة، ومئة اسم، وحكاية واحدة.'}),h('button',{class:'btn onblack',type:'button',text:'أغلق',style:'margin-top:22px',onclick(){cancelAnimationFrame(rf);ov.remove();}}))); document.body.append(ov); cv.width=innerWidth; cv.height=innerHeight; const g=cv.getContext('2d'); const P=Array.from({length:170},(_,i)=>({x:Math.random()*cv.width,y:-Math.random()*cv.height,s:8+Math.random()*14,v:1+Math.random()*2.6,r:Math.random()*6,vr:(Math.random()-.5)*.06,o:i%3===0?-1:Math.floor(Math.random()*4)})); let rf=0; (function loop(){ g.fillStyle='rgba(14,18,12,.25)'; g.fillRect(0,0,cv.width,cv.height); P.forEach(p=>{ if(p.o<0) drawLeaf(g,p.x,p.y,p.r,p.s*2.6,p.s*.4,LEAFC[(p.s|0)%LEAFC.length]); else drawOlive(g,p.x,p.y,p.s*.7,p.o,p.r*.2); p.y+=p.v; p.r+=p.vr; p.x+=Math.sin(p.y/60)*.5; if(p.y>cv.height+30) p.y=-30; }); if(!REDUCED) rf=requestAnimationFrame(loop); })(); }
+function check100(n){ if(!Data.sl) return; if(prev100===null){ prev100=n; return; } if(prev100<GMAX&&n>=GMAX) celebrate(); prev100=n; }
+function celebrate(){ if($('c100'))return; const cv=h('canvas',{}),ov=h('div',{id:'c100',role:'dialog','aria-label':'اكتملت الزيتونة'},cv,h('div',null,h('h2',{text:'اكتملت الزيتونة'}),h('p',{text:'ألف حبة، وألف اسم، وحكاية واحدة.'}),h('button',{class:'btn onblack',type:'button',text:'أغلق',style:'margin-top:22px',onclick(){cancelAnimationFrame(rf);ov.remove();}}))); document.body.append(ov); cv.width=innerWidth; cv.height=innerHeight; const g=cv.getContext('2d'); const P=Array.from({length:170},(_,i)=>({x:Math.random()*cv.width,y:-Math.random()*cv.height,s:8+Math.random()*14,v:1+Math.random()*2.6,r:Math.random()*6,vr:(Math.random()-.5)*.06,o:i%3===0?-1:Math.floor(Math.random()*4)})); let rf=0; (function loop(){ g.fillStyle='rgba(14,18,12,.25)'; g.fillRect(0,0,cv.width,cv.height); P.forEach(p=>{ if(p.o<0) drawLeaf(g,p.x,p.y,p.r,p.s*2.6,p.s*.4,LEAFC[(p.s|0)%LEAFC.length]); else drawOlive(g,p.x,p.y,p.s*.7,p.o,p.r*.2); p.y+=p.v; p.r+=p.vr; p.x+=Math.sin(p.y/60)*.5; if(p.y>cv.height+30) p.y=-30; }); if(!REDUCED) rf=requestAnimationFrame(loop); })(); }
 
 /* ========= التشغيل ========= */
 pFilm=makeFilm($('pFilm')); mPart=0; mLoad(false);
