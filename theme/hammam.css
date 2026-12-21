@@ -66,3 +66,46 @@
 @media (max-width:980px){.hm{grid-template-columns:1fr}.hm-d{min-height:0}}
 @media (max-width:600px){.hm-hint{display:none}.hm-f{display:block;margin:0;color:var(--ochre);font-size:14px}.hm-plan button{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.hm-scene{transition:opacity .2s}.hm-scene.in,.hm-scene.out{transform:none}.hm-stage *{animation:none!important}}
+/* معلومات سريعة */
+.hm-facts{list-style:none;margin:0 0 clamp(14px,2vw,22px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hm-facts li{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--sand-3);border-radius:var(--r);background:var(--sand-2)}
+.hm-facts b{font:700 18px var(--display);color:var(--ink)}
+.hm-facts span{font:500 13px/1.6 var(--ui);color:var(--ink-2)}
+@media (max-width:760px){.hm-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* الأسرار */
+.hm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hm-sec{padding:4px 10px;border-radius:999px;background:var(--sand-2);border:1px solid var(--sand-3);color:var(--ink-2);font:600 12px var(--ui)}
+.hm-sec.pop{animation:hmPop .5s var(--ease)}
+@keyframes hmPop{50%{transform:scale(1.12);background:var(--gold-2,#e5c98f)}}
+.hm-plan{grid-template-columns:repeat(6,minmax(0,1fr))}
+/* الموقد */
+.hm-flame{transform-box:fill-box;transform-origin:50% 100%;opacity:.15;transform:scale(.3);transition:opacity .6s,transform .6s var(--ease)}
+[data-fire="1"] .hm-flame.f1,[data-fire="2"] .hm-flame.f1,[data-fire="2"] .hm-flame.f2,[data-fire="3"] .hm-flame{opacity:.95;transform:scale(1)}
+[data-fire="1"] .hm-flame.f1{transform:scale(.7)}
+[data-fire] .hm-flame{animation:hmFlick .5s ease-in-out infinite alternate}
+@keyframes hmFlick{to{filter:brightness(1.2)}}
+.hm-boil{transition:fill 1s}
+[data-fire="2"] .hm-boil{fill:#a9c9d6}[data-fire="3"] .hm-boil{fill:#d9eef7}
+.hm-bubbles circle{opacity:0}
+[data-fire="3"] .hm-bubbles circle{animation:hmBub 1.2s ease-in infinite}
+@keyframes hmBub{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
+.hm-air.hot{opacity:0;transition:opacity .6s}
+[data-fire="2"] .hm-air.hot,[data-fire="3"] .hm-air.hot{opacity:1}
+.hm-smoke circle{opacity:0}
+[data-fire="2"] .hm-smoke circle,[data-fire="3"] .hm-smoke circle{animation:hmRise2 3.3s linear infinite}
+@keyframes hmRise2{0%{opacity:0;transform:translateY(0)}30%{opacity:.8}100%{opacity:0;transform:translateY(-60px)}}
+/* الاختبار */
+.hm-quiz{margin-top:8px;padding:16px;border-radius:var(--r);border:1px solid var(--sand-3);background:var(--sand-2);display:grid;gap:10px}
+.hm-quiz h4{margin:0;font:700 22px var(--display);color:var(--ink)}
+.hm-qs{display:grid;gap:12px}
+.hm-quiz fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
+.hm-quiz legend{font:600 14.5px/1.6 var(--ui);color:var(--ink);margin-bottom:4px;padding:0}
+.hm-quiz fieldset button{text-align:start;padding:8px 12px;border-radius:10px;border:1px solid var(--sand-3);background:var(--sand);color:var(--ink-2);font:500 14px var(--ui);cursor:pointer;transition:all .25s}
+.hm-quiz fieldset button:hover:not(:disabled){border-color:var(--ochre)}
+.hm-quiz fieldset button.ok{background:#dcebd6;border-color:#6d9a5e;color:#2f4a26}
+.hm-quiz fieldset button.no{background:#f3d9d2;border-color:#b5664f;color:#6b2a1a}
+.hm-quiz fieldset button:disabled{cursor:default}
+.hm-qres{margin:0;font:700 15px var(--ui);color:var(--ochre)}
+.hm-qres:empty{display:none}
+.hm-qreset{justify-self:start}
+@media (max-width:600px){.hm-plan{grid-template-columns:repeat(3,minmax(0,1fr))}}

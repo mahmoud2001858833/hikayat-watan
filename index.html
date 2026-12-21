@@ -668,7 +668,7 @@ html.menu-open,html.menu-open body{overflow:hidden}
 <link rel="stylesheet" href="theme/wings.css">
 <link rel="stylesheet" href="atlas/atlas.css">
 <link rel="stylesheet" href="theme/halls.css">
-<link rel="stylesheet" href="theme/hammam.css">
+<link rel="stylesheet" href="theme/hammam.css?v=2">
 <script src="theme/wings.js"></script>
 
 <div id="intro" aria-label="افتتاحية: الدخول من خزنة البترا">
@@ -1220,7 +1220,13 @@ window.GATE=new Promise(function(done){
 </section>
 
 <section class="ch wrap" id="hammam">
-  <div class="ch-head"><h2>حمّام في قلب الصحراء</h2><p>ادخل حمّام قصير عمرة الأموي غرفةً غرفة: من البئر والساقية، إلى قاعة الرسوم، حتى الغرفة الساخنة وقبّتها المرسومة بالنجوم.</p></div>
+  <div class="ch-head"><h2>حمّام في قلب الصحراء</h2><p>ادخل حمّام قصير عمرة الأموي غرفةً غرفة: من البئر والساقية، إلى قاعة الرسوم، حتى الغرفة الساخنة وقبّتها المرسومة بالنجوم، وخلفها الموقد اللي بيسخّن كل شي.</p></div>
+  <ul class="hm-facts" aria-label="معلومات سريعة عن قصير عمرة">
+    <li><b>القرن الثامن</b><span>بناه أمير أموي، ويُرجَّح أنه الوليد بن يزيد</span></li>
+    <li><b>شرق عمّان</b><span>بالبادية الشرقية، على طريق الأزرق</span></li>
+    <li><b>1985</b><span>على قائمة التراث العالمي لليونسكو</span></li>
+    <li><b>رسوم نادرة</b><span>من أهم الرسوم الجدارية الباقية من العصر الأموي</span></li>
+  </ul>
   <div class="hm" id="hm">
     <div class="hm-stage" id="hmStage">
       <svg id="hmSvg" viewBox="0 0 1000 600" role="img" aria-label="مشهد تفاعلي لغرف حمّام قصير عمرة"></svg>
@@ -1229,12 +1235,13 @@ window.GATE=new Promise(function(done){
       <p class="hm-hint" id="hmHint"></p>
     </div>
     <div class="hm-side">
-      <p class="hm-k" id="hmK"></p>
+      <div class="hm-top"><p class="hm-k" id="hmK"></p><span class="hm-sec" id="hmSec" role="status">اكتشفت 0 من 9 أسرار</span></div>
       <h3 id="hmT"></h3>
       <p class="hm-d" id="hmD"></p>
       <p class="hm-f" id="hmF"></p>
       <div class="hm-nav"><button type="button" class="btn ghost small" id="hmPrev">الغرفة السابقة</button><button type="button" class="btn" id="hmNext">ادخل الغرفة التالية</button></div>
       <ol class="hm-plan" id="hmPlan" aria-label="مخطط الحمّام"></ol>
+      <div class="hm-quiz" id="hmQuiz" hidden><h4>اختبر حالك</h4><div class="hm-qs"></div><p class="hm-qres" role="status"></p><button type="button" class="btn ghost small hm-qreset">أعد الاختبار</button></div>
       <p class="src">المصادر: منظمة اليونسكو، قائمة التراث العالمي (قصير عمرة، 1985)، ودائرة الآثار العامة الأردنية. الرسم تصوّر فني مبسّط.</p>
     </div>
   </div>
@@ -2536,7 +2543,7 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ buildTh
 })();
 </script>
 <script src="theme/halls.js" defer></script>
-<script src="theme/hammam.js" defer></script>
+<script src="theme/hammam.js?v=2" defer></script>
 <script src="country/jo.js" defer></script>
 <script src="guide/sites.js" defer></script>
 <script src="atlas/geo.js" defer></script>
