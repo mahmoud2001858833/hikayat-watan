@@ -261,7 +261,7 @@
     if (imgKey) {
       const img = el('img');
       img.src = ROOT + 'img/' + imgKey + '.webp';
-      img.alt = s.n;
+      img.alt = (window.GUIDE_CREDIT || {})[s.id] ? window.GUIDE_CREDIT[s.id][0] : s.n;
       img.loading = 'lazy';
       img.decoding = 'async';
       media.appendChild(img);
@@ -319,6 +319,17 @@
 
     // الوصف والموسم
     card.appendChild(el('p', 'at-blurb', s.x));
+    const cr = (window.GUIDE_CREDIT || {})[s.id];
+    if (cr) {
+      const line = el('p', 'at-credit', 'الصورة: '), who = el('a', '', cr[1]);
+      who.href = cr[3]; who.target = '_blank'; who.rel = 'noopener'; who.dir = 'auto';
+      line.appendChild(who);
+      line.appendChild(document.createTextNode('، '));
+      const lic = el(cr[4] ? 'a' : 'span', '', cr[2]);
+      if (cr[4]) { lic.href = cr[4]; lic.target = '_blank'; lic.rel = 'license noopener'; }
+      line.appendChild(lic);
+      card.appendChild(line);
+    }
     if (s.season) {
       card.appendChild(el('p', 'at-season', s.season));
     }

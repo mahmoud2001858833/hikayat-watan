@@ -8,6 +8,10 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const w = {}; vm.runInNewContext(['country/jo.js', 'guide/sites.js', 'atlas/geo.js'].map(f => fs.readFileSync(ROOT + f, 'utf8')).join('\n'), { window: w });
 const G = w.ATLAS_GEO, GOV = w.COUNTRY.regions, IMG = w.GUIDE_IMG, ROAD = JSON.parse(fs.readFileSync(ROOT + 'tools/road.json', 'utf8'));
 export const SITES = [...w.GUIDE_SITES].sort((a, b) => b.lat - a.lat);
+// صور ويكيميديا كومنز: المصوّر والترخيص وصفحة الأصل (الصور الثلاث عشرة الأولى رفعها الفريق وليست هنا)
+const CREDIT = JSON.parse(fs.readFileSync(ROOT + 'tools/photo-credits.json', 'utf8'));
+const licence = c => c.lic === 'Public domain' ? 'ملكية عامة' : `<a href="${esc(c.licurl)}" target="_blank" rel="license noopener"><bdi lang="en">${esc(c.lic)}</bdi></a>`;
+const credit = c => `<bdi>${esc(c.by)}</bdi>، <a href="${esc(c.page)}" target="_blank" rel="noopener">ويكيميديا كومنز</a>، ${licence(c)}`;
 const TAG = { history: 'تاريخ وآثار', nature: 'طبيعة', religious: 'ديني', adventure: 'مغامرة', family: 'للعائلة', sea: 'بحر', wellness: 'استشفاء' };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const xy = s => [(s.lon - G.minx) * G.k * G.s + 10, (G.maxy - s.lat) * G.s + 10];
@@ -66,7 +70,7 @@ function page(s, i) {
     <div class="st-acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=${s.lat},${s.lon}&amp;travelmode=driving" target="_blank" rel="noopener">افتح الطريق</a><a class="btn ghost" href="/?ask=${s.id}#at-site-${s.id}" rel="nofollow">اسأل المرشد</a><button class="btn ghost" type="button" data-share>شارك الصفحة</button></div>
     <p class="st-msg" role="status" aria-live="polite"></p>
   </div>
-  ${IMG[s.id] ? `<figure class="st-pic"><img src="/img/${IMG[s.id]}.webp" alt="${esc(s.n)}" width="1120" height="630" fetchpriority="high"></figure>` : `<figure class="st-pic map">${map(s)}</figure>`}
+  ${IMG[s.id] ? `<div class="st-pw"><figure class="st-pic"><img src="/img/${IMG[s.id]}.webp" alt="${esc(CREDIT[s.id]?.alt ?? s.n)}" width="1120" height="630" fetchpriority="high"></figure>${CREDIT[s.id] ? `<p class="st-cr">${esc(CREDIT[s.id].alt)}. الصورة: ${credit(CREDIT[s.id])}، بعد القصّ.</p>` : ''}</div>` : `<figure class="st-pic map">${map(s)}</figure>`}
 </section>
 <div class="wrap st-body">
   <section class="st-story"><h2>الحكاية</h2>${c.story.map(p => `<p>${esc(p)}</p>`).join('')}${c.extra ? `<p><a class="btn" href="${c.extra[1]}">${esc(c.extra[0])}</a></p>` : ''}</section>
@@ -83,7 +87,8 @@ function page(s, i) {
 function index() {
   const desc = 'ثلاثة وثلاثون موقعاً أردنياً من أم قيس إلى العقبة: حكاية كل موقع، وما تراه فيه، والطريق إليه، ومصادر المعلومات.';
   const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'مواقع الأردن', itemListElement: SITES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.n, url: `${BASE}/sites/${s.id}` })) };
-  return head({ title: 'مواقع الأردن الأثرية والطبيعية | حكاية وطن', desc, path: '/sites', og: 'home', ld }) + `<main id="main"><section class="wrap st-ih"><h1>مواقع الأردن</h1><p class="st-lead">ثلاثة وثلاثون موقعاً مرتبة من الشمال إلى الجنوب. افتح أي موقع لتقرأ حكايته وتعرف الطريق إليه.</p></section><section class="wrap" aria-label="كل المواقع"><div class="st-grid all">${SITES.map(s => card(s, s.u ? '، تراث عالمي' : '')).join('')}</div></section></main>
+  return head({ title: 'مواقع الأردن الأثرية والطبيعية | حكاية وطن', desc, path: '/sites', og: 'home', ld }) + `<main id="main"><section class="wrap st-ih"><h1>مواقع الأردن</h1><p class="st-lead">ثلاثة وثلاثون موقعاً مرتبة من الشمال إلى الجنوب. افتح أي موقع لتقرأ حكايته وتعرف الطريق إليه.</p></section><section class="wrap" aria-label="كل المواقع"><div class="st-grid all">${SITES.map(s => card(s, s.u ? '، تراث عالمي' : '')).join('')}</div></section>
+<section class="wrap st-crs" id="photos"><h2>مصادر الصور</h2><p class="st-note">هذه الصور من ويكيميديا كومنز بتراخيص تسمح باستعمالها مع ذكر المصوّر. قصصناها وصغّرناها، والنسخ المعدّلة متاحة بالترخيص نفسه.</p><ul>${SITES.filter(s => CREDIT[s.id]).map(s => `<li><b>${esc(s.n)}</b>: ${credit(CREDIT[s.id])}</li>`).join('')}</ul></section></main>
 ` + foot;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -94,7 +99,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const f = ROOT + 'index.html', h = fs.readFileSync(f, 'utf8'), n = h.replace(/(<link rel="canonical" href=")[^"]*/, `$1${BASE}/`).replace(/(<meta property="og:url" content=")[^"]*/, `$1${BASE}/`).replace(/(<meta property="og:image" content=")[^"]*/, `$1${BASE}/img/og/home.jpg`);
   if (n !== h) fs.writeFileSync(f, n);
   // المسافات على الطرق للأطلس والمرشد: [كم، دقيقة] من عمّان
-  fs.writeFileSync(ROOT + 'guide/road.js', `/* يولّده tools/build.mjs من tools/road.json: [كم، دقيقة] على الطرق من وسط عمّان */\nwindow.GUIDE_ROAD = ${JSON.stringify(Object.fromEntries(SITES.map(s => [s.id, ROAD[s.id].amman])))};\n`);
+  fs.writeFileSync(ROOT + 'guide/road.js', `/* يولّده tools/build.mjs من tools/road.json: [كم، دقيقة] على الطرق من وسط عمّان */\nwindow.GUIDE_ROAD = ${JSON.stringify(Object.fromEntries(SITES.map(s => [s.id, ROAD[s.id].amman])))};\n/* من tools/photo-credits.json: [الوصف، المصوّر، الترخيص، صفحة الأصل، رابط الترخيص] */\nwindow.GUIDE_CREDIT = ${JSON.stringify(Object.fromEntries(Object.entries(CREDIT).map(([k, c]) => [k, [c.alt, c.by, c.lic === 'Public domain' ? 'ملكية عامة' : c.lic, c.page, c.licurl]])))};\n`);
   // قائمة الملفات المحفوظة للتشغيل بلا إنترنت، ورقم النسخة من محتواها
   const own = [...fs.readFileSync(ROOT + 'index.html', 'utf8').matchAll(/(?:src|href)="((?:theme|guide|atlas|country|ai|sites)\/[^"]+\.(?:js|css)(?:\?[^"]*)?)"/g)].map(m => '/' + m[1]);
   const shell = ['/', '/sites', ...SITES.map(s => '/sites/' + s.id), '/manifest.webmanifest', '/img/icon-192.png', ...new Set([...own, '/sites/site.css', '/sites/site.js', '/sites/sw-reg.js'])];

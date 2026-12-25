@@ -519,6 +519,14 @@
   color: var(--ink-2);
 }
 
+#atlas .at-credit {
+  font-family: var(--ui);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+#atlas .at-credit a { color: inherit; }
+
 #atlas .at-season {
   font-family: var(--ui);
   font-size: 14px;
