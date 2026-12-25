@@ -21,7 +21,7 @@
     try {
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: c.signal });
       return await r.json();
-    } catch (e) { return { ok: false, error: e.name === 'AbortError' ? 'طوّل الرد، جرّب كمان مرة.' : 'تعذّر الاتصال بالدليل.' }; }
+    } catch (e) { return { ok: false, error: e.name === 'AbortError' ? 'تأخر الرد، جرّب مرة أخرى.' : navigator.onLine === false ? 'المرشد يحتاج إلى إنترنت. يمكنك الآن تصفّح المواقع والمسافات، فهي محفوظة على جهازك.' : 'تعذّر الاتصال بالدليل.' }; }
     finally { clearTimeout(t); }
   }
   function km(a, b) {
@@ -132,7 +132,7 @@
         <p class="note">مدة الزيارة المقترحة: ${fmtMin(s.min)}${d != null ? ` · يبعد عنك نحو ${d} كم` : ''}</p>
         <div class="groute" id="gRouteInfo" aria-live="polite"></div>
         <div class="gacts">
-          <button class="btn small" type="button" data-a="go">خذني لهناك</button>
+          <button class="btn small" type="button" data-a="go">افتح الطريق</button>
           <button class="btn ghost small" type="button" data-a="art">ارسم لي المكان</button>
           <button class="btn ghost small" type="button" data-a="trip">رحلة تبدأ من هنا</button>
         </div>
@@ -153,7 +153,7 @@
     return new Promise((ok, no) => {
       if (!navigator.geolocation) return no(new Error('جهازك لا يدعم تحديد الموقع.'));
       navigator.geolocation.getCurrentPosition(p => ok({ lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy }),
-        err => no(new Error(err.code === 1 ? 'لازم تسمح للمتصفح يعرف موقعك.' : 'ما قدرت أحدد موقعك، جرّب بمكان مكشوف.')),
+        err => no(new Error(err.code === 1 ? 'اسمح للمتصفح بمعرفة موقعك أولاً.' : 'تعذّر تحديد موقعك، جرّب في مكان مكشوف.')),
         { enableHighAccuracy: true, timeout: 12000, maximumAge: 120000 });
     });
   }
@@ -166,7 +166,7 @@
       if (fly) M.map.flyTo([p.lat, p.lon], 9, { duration: .8 });
     }
     const B = CTRY.bbox, inJo = !B || (p.lat > B.minLat && p.lat < B.maxLat && p.lon > B.minLon && p.lon < B.maxLon);
-    $('#gMeInfo').textContent = inJo ? 'حدّدت موقعك. القائمة صارت مرتّبة من الأقرب.' : 'موقعك خارج ' + CN + '، فبحسب المسافات من موقعك الحالي.';
+    $('#gMeInfo').textContent = inJo ? 'حدّدت موقعك. رُتّبت القائمة من الأقرب.' : 'موقعك خارج ' + CN + '، وستُحسب المسافات من موقعك الحالي.';
     renderList();
     const near = SITES.map(s => ({ s, d: km(M.me, s) })).sort((a, b) => a.d - b.d)[0];
     if (near && fly) pick(near.s.id, false);
@@ -245,7 +245,7 @@
     const sp = await startPoint();
     const body = { action: 'guide_plan', days: P.days, interests: P.interests, pace: P.pace, group: P.group, month: +$('#pMonth').value, request: $('#pRequest').value, ...sp };
     if (change && plan.data) Object.assign(body, { previous: plan.data, change, days: plan.data.meta.days });
-    $('#pOut').innerHTML = `<div class="gwait panel"><svg viewBox="0 0 220 60"><path d="M5 40 Q 40 5 75 35 T 145 30 T 215 25"/></svg><p>${change ? 'الدليل يعيد خياطة رحلتك...' : 'الدليل يخيط رحلتك من حكايات ' + CN + '...'}</p><span class="note">يختار المواقع، يرتّبها على الطريق، ويتأكد إنه ما في يوم قيادته طويلة. قد ياخد دقيقة.</span></div>`;
+    $('#pOut').innerHTML = `<div class="gwait panel"><svg viewBox="0 0 220 60"><path d="M5 40 Q 40 5 75 35 T 145 30 T 215 25"/></svg><p>${change ? 'الدليل يعيد خياطة رحلتك...' : 'الدليل يخيط رحلتك من حكايات ' + CN + '...'}</p><span class="note">يختار المواقع، يرتّبها على الطريق، ويتأكد من ألا يطول وقت القيادة في أي يوم. قد ياخد دقيقة.</span></div>`;
     $('#pGo').disabled = true;
     const r = await api(body, 150000);
     plan.busy = false; $('#pGo').disabled = false;
@@ -307,8 +307,8 @@
         </div>` : ''}
         <div class="panel noprint" style="padding:16px 18px;display:grid;gap:10px">
           <b style="font-family:var(--display);font-size:18px">عدّل رحلتك بكلمة</b>
-          <div class="gquick">${['خليها أهدى وأقل قيادة', 'زيد طبيعة ومغامرة', 'ركّز على المواقع الدينية', 'مناسبة أكثر للأطفال', 'أضف البحر الميت'].map(q => `<button class="gchip" type="button" data-q="${q}">${q}</button>`).join('')}</div>
-          <div class="grefine"><input id="pChange" type="text" maxlength="300" placeholder="مثلاً: بدّل اليوم الثاني بشي في الشمال"><button class="btn" type="button" id="pRefine">عدّل</button></div>
+          <div class="gquick">${['اجعلها أهدأ وأقل قيادة', 'زِد الطبيعة والمغامرة', 'ركّز على المواقع الدينية', 'مناسبة أكثر للأطفال', 'أضف البحر الميت'].map(q => `<button class="gchip" type="button" data-q="${q}">${q}</button>`).join('')}</div>
+          <div class="grefine"><input id="pChange" type="text" maxlength="300" placeholder="مثلاً: اجعل اليوم الثاني في الشمال"><button class="btn" type="button" id="pRefine">عدّل</button></div>
           <div class="gacts"><button class="btn ghost small" type="button" id="pPrint">اطبع الرحلة / PDF</button><button class="btn ghost small" type="button" id="pShare">شارك الرحلة</button><button class="btn ghost small" type="button" id="pNew">رحلة جديدة</button></div>
         </div>
       </div>`;
@@ -366,7 +366,7 @@
     if (t.closest('#pShare')) {
       const d = plan.data;
       const text = `${d.title}\n${d.summary}\n\n` + d.days.map((x, i) => `اليوم ${i + 1}: ${x.title}\n` + x.stops.map(s => `• ${s.time || ''} ${s.name}`).join('\n')).join('\n\n') + `\n\nصمّمها دليل الحكاية — حكاية وطن\n${location.origin}/#guide`;
-      try { if (navigator.share) await navigator.share({ title: d.title, text }); else { await navigator.clipboard.writeText(text); note('نسخت الرحلة، الصقها وين ما بدك.'); } } catch (e) { }
+      try { if (navigator.share) await navigator.share({ title: d.title, text }); else { await navigator.clipboard.writeText(text); note('نُسخت الرحلة، الصقها حيث تريد.'); } } catch (e) { }
     }
   });
   $('#pOut').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pChange') { e.preventDefault(); $('#pRefine').click(); } });
@@ -382,7 +382,7 @@
     return new Promise((ok, no) => {
       const img = new Image(), url = URL.createObjectURL(file);
       img.onload = () => { const k = Math.min(1, 1280 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .84)); };
-      img.onerror = () => no(new Error('هاي مش صورة أقدر أقرأها.'));
+      img.onerror = () => no(new Error('تعذّرت قراءة هذه الصورة.'));
       img.src = url;
     });
   }
@@ -395,12 +395,12 @@
     const x = r.result, pct = Math.round(x.confidence * 100);
     $('#idOut').innerHTML = `<div class="panel" style="padding:18px;display:grid;gap:10px">
       <span class="note">${esc(x.kind || '')}</span>
-      <h3 style="font-size:28px">${esc(x.name || 'ما عرفته بثقة')}</h3>
+      <h3 style="font-size:28px">${esc(x.name || 'لم أتعرّف عليه بثقة')}</h3>
       <div><div class="gconf"><i style="width:${pct}%"></i></div><span class="ghint">ثقة الدليل: ${pct}%${pct < 55 ? ' — قد يكون مخطئاً، جرّب صورة أوضح.' : ''}</span></div>
       ${x.story ? `<p>${esc(x.story)}</p>` : ''}
       ${x.look_for.length ? `<div><b style="font-family:var(--display)">لاحظ في صورتك</b><ul class="glist2">${x.look_for.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
       ${x.fact ? `<p class="tp" style="color:var(--olive)">هل تعلم؟ ${esc(x.fact)}</p>` : ''}
-      <div class="gacts">${x.id ? `<button class="btn small" type="button" data-idgo="${x.id}">اعرضه على الخريطة</button><button class="btn ghost small" type="button" data-idart="${x.id}">ارسمه بأسلوب فني</button>` : ''}<button class="btn ghost small" type="button" id="idAgain">صورة ثانية</button></div>
+      <div class="gacts">${x.id ? `<button class="btn small" type="button" data-idgo="${x.id}">اعرضه على الخريطة</button><button class="btn ghost small" type="button" data-idart="${x.id}">ارسمه بأسلوب فني</button>` : ''}<button class="btn ghost small" type="button" id="idAgain">صورة أخرى</button></div>
       <div class="gart" id="idArt"></div>
       <p class="ghint">الصورة تُرسل للذكاء الاصطناعي للتعرّف عليها فقط، ولا تُحفظ.</p></div>`;
   }
@@ -430,7 +430,7 @@
       <div class="gcsugg" id="cSugg"></div>
       <form class="gcform" id="cForm" autocomplete="off">
         <button class="gcloc" type="button" id="cLoc" aria-label="شارك موقعي" title="شارك موقعي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></button>
-        <input type="text" id="cIn" maxlength="500" placeholder="بدي رحلة يومين للعيلة بالشمال…" aria-label="رسالتك للمرشد">
+        <input type="text" id="cIn" maxlength="500" placeholder="أريد رحلة يومين للعائلة في الشمال…" aria-label="رسالتك للمرشد">
         <button class="btn" type="submit" id="cSend">أرسل</button>
       </form>
       <p class="ghint">المواقع والمسافات من بيانات مدققة. تأكد من الأوقات والأسعار من المصادر الرسمية.</p>
@@ -453,8 +453,8 @@
   const C = { map: null, L: null, marks: [], route: null, me: null, log: [], busy: false };
   try { C.log = JSON.parse(sessionStorage.getItem('guide.chat') || '[]').slice(-30); } catch (e) { C.log = []; }
   const saveChat = () => { try { sessionStorage.setItem('guide.chat', JSON.stringify(C.log.slice(-30))); } catch (e) { } };
-  const WELCOME = 'أهلاً فيك! أنا دليل الحكاية. اسألني عن أي مكان ' + CIN + '، أو قلّي شو بتحب وكم يوم عندك وبصمّملك رحلة، وبرسملك الطريق على الخريطة.';
-  const FIRST = ['شو أقرب موقع أثري إلي؟', 'رحلة يومين للعيلة بالشمال', 'وين أروح بالشتا؟'];
+  const WELCOME = 'أهلاً بك! أنا دليل الحكاية. اسألني عن أي مكان ' + CIN + '، أو أخبرني بما تحب وكم يوماً لديك، فأصمّم لك رحلة وأرسم لك الطريق على الخريطة.';
+  const FIRST = ['ما أقرب موقع أثري إليّ؟', 'رحلة يومين للعائلة في الشمال', 'أين أذهب في الشتاء؟'];
   let chatMapP = null; // one shared setup: the map fold and the first answer may both ask for it at once
   function chatMap() {
     if (C.map) { setTimeout(() => C.map.invalidateSize(), 50); return Promise.resolve(true); }
@@ -506,13 +506,18 @@
   function siteChips(ids) {
     return `<div class="gcsites">${ids.map(id => BY[id]).filter(Boolean).map(s => { const im = imgUrl(s.id); return `<button type="button" class="gcsite" data-cs="${s.id}">${im ? `<img src="${im}" alt="" loading="lazy">` : '<span class="ph"></span>'}<span>${esc(s.n)}</span></button>`; }).join('')}</div>`;
   }
+  // بطاقة صغيرة تحت الجواب عن موقع أو موقعين: المسافة على الطريق من عمّان وصفحة الموقع
+  function siteFacts(ids) {
+    const road = window.GUIDE_ROAD || {};
+    return ids.map(id => BY[id]).filter(Boolean).map(s => { const r = road[s.id]; return `<p class="gcroute">${esc(s.n)}${r && r[0] >= 5 ? `: ${r[0]} كم من عمّان، نحو ${fmtMin(r[1])} بالسيارة` : ''} · <a href="/sites/${s.id}">صفحة الموقع</a></p>`; }).join('');
+  }
   function bubble(m) {
     const div = document.createElement('div');
     div.className = 'gcmsg ' + (m.role === 'user' ? 'me' : 'ai');
     if (m.role === 'user') div.textContent = m.content;
     else {
-      div.innerHTML = fmtReply(m.content) + (m.ids && m.ids.length ? siteChips(m.ids) : '') +
-        (m.route ? `<p class="gcroute">الطريق إلى ${esc(BY[m.route.id] ? BY[m.route.id].n : '')}: نحو ${m.route.km} كم، ${fmtMin(m.route.min)} بالسيارة${m.route.road ? '' : ' (تقدير)'} · <a href="${gmaps(C.me, BY[m.route.id])}" target="_blank" rel="noopener">افتحه بخرائط Google</a></p>` : '') +
+      div.innerHTML = fmtReply(m.content) + (m.ids && m.ids.length ? siteChips(m.ids) + (m.ids.length < 3 && !m.plan ? siteFacts(m.ids) : '') : '') +
+        (m.route ? `<p class="gcroute">الطريق إلى ${esc(BY[m.route.id] ? BY[m.route.id].n : '')}: نحو ${m.route.km} كم، ${fmtMin(m.route.min)} بالسيارة${m.route.road ? '' : ' (تقدير)'} · <a href="${gmaps(C.me, BY[m.route.id])}" target="_blank" rel="noopener">افتحه في خرائط Google</a></p>` : '') +
         (m.locate ? '<button type="button" class="btn small ghost" data-cl="1">شارك موقعي</button>' : '') +
         (m.plan ? `<div class="gcplan"><b>${esc(m.plan)}</b><button type="button" class="btn small" data-cp="1">افتح الرحلة كاملة</button></div>` : '');
     }
@@ -547,7 +552,7 @@
     const r = await api(body, planLike ? 170000 : 60000);
     typing(false);
     C.busy = false; D('#cSend').disabled = false;
-    if (!r.ok) { const m = { role: 'assistant', content: r.error || 'صار خلل، جرّب كمان مرة.' }; D('#cLog').append(bubble(m)); return; }
+    if (!r.ok) { const m = { role: 'assistant', content: r.error || 'حدث خلل، جرّب مرة أخرى.' }; D('#cLog').append(bubble(m)); return; }
     const m = { role: 'assistant', content: r.reply || '' };
     let next = [];
     for (const a of r.actions || []) {
@@ -569,7 +574,7 @@
   }
   D('#cForm').addEventListener('submit', e => { e.preventDefault(); const v = D('#cIn').value; D('#cIn').value = ''; ask(v); });
   D('#cSugg').addEventListener('click', e => { const b = e.target.closest('.gchip'); if (b) ask(b.textContent); });
-  D('#cLoc').addEventListener('click', async () => { await chatMap(); if (await chatLocate()) { C.map.flyTo([C.me.lat, C.me.lon], 10, { duration: .8 }); ask('هاد موقعي، شو في حوالي؟'); } });
+  D('#cLoc').addEventListener('click', async () => { await chatMap(); if (await chatLocate()) { C.map.flyTo([C.me.lat, C.me.lon], 10, { duration: .8 }); ask('هذا موقعي، فماذا يوجد حولي؟'); } });
   D('#cLog').addEventListener('click', async e => {
     const s = e.target.closest('[data-cs]'); if (s) { const site = BY[s.dataset.cs]; if (C.map) C.map.flyTo([site.lat, site.lon], 12, { duration: .8 }); return; }
     if (e.target.closest('[data-cp]')) { closeDock(); if (location.hash !== '#guide') location.hash = '#guide'; show('plan'); setTimeout(() => $('#pOut').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); return; }
@@ -578,8 +583,8 @@
       await chatMap(); l.disabled = true;
       if (await chatLocate()) {
         const last = [...C.log].reverse().find(m => m.pending);
-        if (last) { const rr = await chatRoute(last.pending); if (rr) { const m = { role: 'assistant', content: `رسمتلك الطريق إلى ${BY[last.pending].n}.`, route: { id: last.pending, km: rr.km, min: rr.min, road: rr.road } }; delete last.pending; C.log.push(m); saveChat(); D('#cLog').append(bubble(m)); } }
-        else ask('هاد موقعي، شو في حوالي؟');
+        if (last) { const rr = await chatRoute(last.pending); if (rr) { const m = { role: 'assistant', content: `رسمت لك الطريق إلى ${BY[last.pending].n}.`, route: { id: last.pending, km: rr.km, min: rr.min, road: rr.road } }; delete last.pending; C.log.push(m); saveChat(); D('#cLog').append(bubble(m)); } }
+        else ask('هذا موقعي، فماذا يوجد حولي؟');
       } else l.disabled = false;
     }
   });
@@ -617,6 +622,9 @@
 
   /* ---------- بداية ---------- */
   renderChips(); renderStyles();
+  // رابط «اسأل المرشد» من صفحة موقع: /?ask=petra
+  const asked = BY[new URLSearchParams(location.search).get('ask')];
+  if (asked) { history.replaceState(null, '', location.pathname + location.hash); setTimeout(() => window.dispatchEvent(new CustomEvent('guide:ask', { detail: { site: asked.id, text: `حدّثني عن ${asked.n}، وكيف أرتّب زيارته؟` } })), 600); }
   if (plan.data) renderPlan();
   renderChat();
   window.addEventListener('wing:change', () => setTimeout(() => { if (M.map) M.map.invalidateSize(); if (plan.map) plan.map.invalidateSize(); }, 60));

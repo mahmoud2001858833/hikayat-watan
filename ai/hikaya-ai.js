@@ -12,10 +12,10 @@
 
   const PROMPTS_BY_LANG = {
     ar: [
-      'شو قصة العونة والفزعة في التراث الأردني؟',
-      'احكيلي عن البترا وهندسة المياه عند الأنباط',
-      'شو في حكايات جدات من عجلون والسلط؟',
-      'ليش أم الجمال اسمها الواحة السوداء؟',
+      'ما قصة العونة والفزعة في التراث الأردني؟',
+      'حدّثيني عن البترا وهندسة المياه عند الأنباط',
+      'ماذا في حكايات الجدات من عجلون والسلط؟',
+      'لماذا تُسمّى أم الجمال الواحة السوداء؟',
     ],
     en: [
       'Tell me about Petra water engineering by the Nabataeans',
@@ -138,7 +138,7 @@
         <div class="hai-chips" id="haiChips" aria-label="أسئلة مقترحة"></div>
 
         <div class="hai-text-ask">
-          <input type="text" id="haiAskIn" maxlength="300" placeholder="اكتب سؤالك هنا: مثلاً «شو قصص الجدات عن عجلون؟» أو «احكيلي عن البترا»">
+          <input type="text" id="haiAskIn" maxlength="300" placeholder="اكتب سؤالك هنا: مثلاً «ما قصص الجدات عن عجلون؟» أو «حدّثيني عن البترا»">
           <button type="button" class="btn" id="haiAskBtn">اسأل الجدة</button>
         </div>
 
@@ -813,7 +813,7 @@
             <span class="hai-badge">مقارنة تفاعلية + نقاط شرح أثري</span>
           </h3>
         </div>
-        <p class="note">ارفع صورة تراثية قديمة لترميمها وتلوينها تاريخياً، أو صورة معلم أثري متهدم لتوليد تصوّر بصري كيف كان في عزه قديماً مع الحفاظ على زاوية التصوير الأصلية.</p>
+        <p class="note">ارفع صورة تراثية قديمة لترميمها وتلوينها تاريخياً، أو صورة معلم أثري متهدم لتوليد تصوّر بصري لما كان عليه في أوج ازدهاره مع الحفاظ على زاوية التصوير الأصلية.</p>
 
         <div class="hai-pipe" id="haiResPipe" aria-label="خطوات المعالجة">
           <span class="hai-step" data-s="gate">1. بوابة الأمان والصلة</span>
@@ -1250,7 +1250,7 @@
       const askG = document.getElementById('haiAskGrandmaSite');
       if (askG && askGrandmaFromOutside) {
         askG.addEventListener('click', () => {
-          askGrandmaFromOutside(card.suggestedQuestionAr || `احكيلي عن ${card.detectedElement}`, govEl.value || '');
+          askGrandmaFromOutside(card.suggestedQuestionAr || `حدّثيني عن ${card.detectedElement}`, govEl.value || '');
         });
       }
     }

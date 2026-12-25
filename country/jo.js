@@ -3,7 +3,7 @@
 window.COUNTRY = {
   id: 'jo',
   name: 'الأردن',
-  inName: 'بالأردن',
+  inName: 'في الأردن',
   // حدود تقريبية لتمييز «داخل البلد» من «خارجه»
   bbox: { minLat: 29, maxLat: 33.4, minLon: 34.9, maxLon: 39.3 },
   mapCenter: [31.2, 36.0],

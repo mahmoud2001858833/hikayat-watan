@@ -308,6 +308,9 @@
       plaque.appendChild(uWrap);
     }
 
+    const road = (window.GUIDE_ROAD || {})[s.id];
+    if (road && road[0] >= 5) plaque.appendChild(el('span', 'at-plaque-item', road[0] + ' كم من عمّان'));
+
     const distItem = el('span', 'at-plaque-item at-dist');
     distItem.hidden = true;
     distById.set(s.id, distItem);
@@ -322,7 +325,7 @@
 
     // أزرار الإجراءات
     const acts = el('div', 'at-acts');
-    const dirLink = el('a', 'btn small', 'خذني لهناك');
+    const dirLink = el('a', 'btn small', 'افتح الطريق');
     dirLink.href =
       'https://www.google.com/maps/dir/?api=1&destination=' +
       encodeURIComponent(s.lat + ',' + s.lon);
@@ -336,13 +339,17 @@
         new CustomEvent('guide:ask', {
           detail: {
             site: s.id,
-            text: 'احكيلي عن ' + s.n + ' وكيف أرتب زيارته'
+            text: 'حدّثني عن ' + s.n + '، وكيف أرتّب زيارته؟'
           }
         })
       );
     });
 
+    const pageLink = el('a', 'btn small ghost', 'صفحة الموقع');
+    pageLink.href = '/sites/' + s.id;
+
     acts.appendChild(dirLink);
+    acts.appendChild(pageLink);
     acts.appendChild(askBtn);
     card.appendChild(acts);
 
@@ -512,7 +519,7 @@
   geoBtn.addEventListener('click', function () {
     if (geoDone) return;
     if (!navigator.geolocation) {
-      geoMsg.textContent = 'ما قدرنا نعرف موقعك';
+      geoMsg.textContent = 'تعذّر تحديد موقعك';
       return;
     }
 
@@ -541,7 +548,7 @@
       },
       function () {
         geoBtn.disabled = false;
-        geoMsg.textContent = 'ما قدرنا نعرف موقعك';
+        geoMsg.textContent = 'تعذّر تحديد موقعك';
       },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
     );

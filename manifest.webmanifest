@@ -1,0 +1,21 @@
+{
+  "name": "حكاية وطن",
+  "short_name": "حكاية وطن",
+  "description": "السياحة وتاريخ الأردن في مكان واحد: مواقع ورحلات وحكايات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8F5EF",
+  "theme_color": "#F8F5EF",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/img/icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "مواقع الأردن", "url": "/sites" },
+    { "name": "خطّط رحلتك", "url": "/#tour-plan" }
+  ]
+}

@@ -1,0 +1,78 @@
+/* صفحات المواقع: هوية «متحف الضوء» نفسها (theme/museum.css) دون بقية أنماط الصفحة الرئيسية */
+:root{--sand:#F8F5EF;--card:#fff;--line:#E9E2D6;--line-2:#D3C8B6;--ink:#1D1A17;--ink-2:#5F574F;--thread:#8C3A28;--ochre:#80602F;--gold:#B5924F;--display:"Amiri","Noto Naskh Arabic",serif;--ui:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--sand);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 17px/1.9 var(--ui)}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0}
+h1,h2{font-family:var(--display);line-height:1.25;text-wrap:balance}
+a{color:var(--thread);text-underline-offset:4px}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:#fff;padding:8px 16px;border-radius:6px;z-index:5}.skip:focus{top:12px}
+.st-bar{border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.st-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{font:700 24px var(--display);color:var(--ink);text-decoration:none}
+.st-bar nav{display:flex;gap:4px}
+.st-bar nav a{font-size:15px;font-weight:500;color:var(--ink-2);text-decoration:none;padding:9px 12px;border-radius:999px}
+.st-bar nav a:hover{color:var(--ink)}
+.st-bar nav a[aria-current]{background:var(--ink);color:#FBF8F2}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 22px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:#FBF8F2;font:500 15.5px var(--ui);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}.btn.ghost:hover{border-color:var(--ink)}
+.st-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(32px,6vw,72px)}
+.st-crumb{font-size:14.5px;color:var(--ink-2)}
+.st-hero h1{font-size:clamp(44px,6.4vw,84px);margin-top:6px}
+.st-en{color:var(--ink-2);font-size:16px;text-align:right}
+.st-lead{font:400 clamp(20px,2vw,23px)/1.75 var(--display);margin-top:16px;max-width:46ch}
+.st-tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;font-size:14.5px}
+.st-tags li{border:1px solid var(--line-2);border-radius:999px;padding:2px 14px;color:var(--ink-2)}
+.st-tags .u{background:var(--gold);border-color:var(--gold);color:#1D1A17;font-weight:500}
+.st-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.st-msg{min-height:1.9em;font-size:14.5px;color:var(--ink-2)}
+.st-pic{border-radius:999px 999px 10px 10px;overflow:hidden;background:#EFE8DB;aspect-ratio:1/1.08}
+.st-pic img{width:100%;height:100%;object-fit:cover}
+.st-pic.map{display:grid;place-items:center;padding:19% 12% 6%}
+.st-map path,.st-mini path{fill:#E2D7C2;stroke:var(--sand);stroke-width:2}
+.st-map path.on,.st-mini path.on{fill:#CDB07A}
+.st-map .o{fill:#A08F74}.st-mini .o{fill:none}
+.st-map .r,.st-mini .r{fill:rgba(140,58,40,.18);stroke:var(--thread);stroke-width:1.5}.st-map .p,.st-mini .p{fill:var(--thread)}
+.st-pic.map .st-map{width:100%;height:100%}
+.st-pic.map .st-map path{stroke:#EFE8DB}
+.st-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.st-body h2,.st-near h2{font-size:clamp(28px,3vw,36px);margin-bottom:12px}
+.st-story p{max-width:62ch}.st-story p+p{margin-top:16px}
+.st-see dl>div{padding:14px 0;border-top:1px solid var(--line)}
+.st-see dt{font:700 21px/1.5 var(--display)}.st-see dd{color:var(--ink-2);font-size:16px;line-height:1.8}
+.st-way{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:28px;align-items:center}.st-way.solo{grid-template-columns:minmax(0,1fr)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:right;padding:10px 0;border-bottom:1px solid var(--line);font-weight:400}thead th{font-size:14px;color:var(--ink-2)}tbody th{font-weight:500}
+.st-note{font-size:14px;line-height:1.8;color:var(--ink-2);margin-top:10px}
+.st-tip p+p{margin-top:8px}
+.st-src{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px}
+.st-src h2{font-size:24px}.st-src ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px}
+.st-src a{display:inline-block;padding-block:4px}
+.st-near{padding-block:20px 40px}
+.st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+.st-card{display:grid;align-content:start;color:var(--ink);text-decoration:none}
+.st-card img,.st-ph{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#EFE8DB}
+.st-ph{display:grid;place-items:center;overflow:hidden}.st-mini{height:86%;aspect-ratio:620/696}
+.st-card b{font:700 23px/1.4 var(--display);margin-top:10px}.st-card span:last-child{font-size:14.5px;color:var(--ink-2)}
+.st-card:hover b{color:var(--thread)}
+.st-pn{display:flex;justify-content:space-between;gap:16px;padding-block:26px 56px;border-top:1px solid var(--line)}
+.st-pn a{display:grid;color:var(--ink);text-decoration:none}.st-pn a:last-child{text-align:left}.st-pn span{font-size:14px;color:var(--ink-2)}.st-pn b{font:700 22px/1.4 var(--display)}
+.st-ih{padding-block:clamp(32px,6vw,64px) 32px}.st-ih h1{font-size:clamp(44px,6vw,76px)}
+.st-grid.all{padding-bottom:64px}
+.st-foot{background:#2A2420;color:#E9E2D6;padding-block:32px calc(32px + env(safe-area-inset-bottom,0px))}
+.st-foot b{font:700 24px var(--display)}.st-foot p{font-size:15px;max-width:70ch}.st-foot a{color:#E4C88F}
+@media (max-width:860px){
+  .st-hero,.st-body{grid-template-columns:minmax(0,1fr)}
+  .st-hero{padding-top:20px;gap:24px}.st-pic{order:-1;aspect-ratio:1.15/1}
+  .st-pic.map{padding:13% 12% 5%}
+}
+@media (max-width:600px){
+  .st-grid{grid-template-columns:minmax(0,1fr)}
+  .st-grid.all{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.st-grid.all .st-card b{font-size:20px}
+  .st-way{grid-template-columns:minmax(0,1fr)}.st-way .st-map{width:min(240px,70%);margin-inline:auto}
+  .st-acts .btn{flex:1 1 auto}
+  .st-bar nav a{padding:9px 9px}
+}

@@ -1,4 +1,4 @@
-/* بداية جناح السياحة: «شو بتحب أساعدك فيه؟»، مخطط الثلاث نقرات، والرحلات الجاهزة.
+/* بداية جناح السياحة: «كيف أساعدك؟»، مخطط الثلاث نقرات، والرحلات الجاهزة.
    كلها بتشغّل أدوات دليل الحكاية (guide.js) عبر window.HikayaGuide. */
 (function () {
   'use strict';
@@ -8,11 +8,11 @@
   const BY = Object.fromEntries((window.GUIDE_SITES || []).map(s => [s.id, s]));
   const IMG = window.GUIDE_IMG || {};
 
-  /* 1) شو بتحب أساعدك فيه؟ */
+  /* 1) كيف أساعدك؟ */
   root.addEventListener('click', e => {
     const b = e.target.closest('.tw-opt[data-do]'); if (!b || !G()) return;
     const d = b.dataset.do;
-    if (d === 'day') G().plan({ days: 1, pace: 'normal', request: 'رحلة يوم واحد مريحة من الصبح للمسا' });
+    if (d === 'day') G().plan({ days: 1, pace: 'normal', request: 'رحلة يوم واحد مريحة من الصباح إلى المساء' });
     if (d === 'near') G().near();
     if (d === 'photo') G().tool('id');
   });
@@ -22,7 +22,7 @@
   root.querySelectorAll('.tw-chips').forEach(box => box.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const k = box.dataset.k, v = b.dataset.v;
-    if (!k) return; // صناديق ثانية (مثل «شو بتدوّر عليه؟») إلها منطقها الخاص
+    if (!k) return; // صناديق ثانية (مثل «عمّ تبحث؟») إلها منطقها الخاص
     if (box.dataset.multi) {
       const i = pick[k].indexOf(v);
       if (i >= 0) { if (pick[k].length > 1) pick[k].splice(i, 1); } else pick[k].push(v);
@@ -41,11 +41,11 @@
   /* 3) رحلات جاهزة: المواقع من القائمة الموثّقة، والمرشد بيفصّلها */
   const READY = [
     { t: 'الشمال الأخضر', d: 1, img: 'qais', ids: ['jerash', 'ajloun', 'qais'], i: ['history', 'nature'], w: 'أعمدة جرش، قلعة عجلون بين الغابات، وغروب على طبريا من أم قيس.' },
-    { t: 'عمّان القديمة', d: 1, img: 'citadel', ids: ['citadel', 'theatre', 'museum'], i: ['history', 'family'], w: 'من جبل القلعة للمدرج الروماني، وبعدها متحف الأردن وحكاية عين غزال.' },
-    { t: 'الأرض المقدسة والبحر الميت', d: 1, img: 'madaba', ids: ['madaba', 'nebo', 'maghtas', 'deadsea'], i: ['religious', 'history'], w: 'خريطة الفسيفساء، إطلالة نيبو، موقع المعمودية، وتطفو على أخفض نقطة بالأرض.' },
-    { t: 'قصور الصحراء', d: 1, img: 'amra', ids: ['amra', 'kharanah', 'azraq'], i: ['history', 'adventure'], w: 'جداريات قصير عمرة، قصر الحرانة، وقلعة الأزرق بحجارتها السوداء.' },
-    { t: 'الوردية والرمل', d: 3, img: 'petra', ids: ['petra', 'littlepetra', 'rum'], i: ['history', 'adventure', 'nature'], w: 'يومين بالبترا وسيق البارد، وليلة تحت نجوم وادي رم.' },
-    { t: 'طريق الملوك', d: 4, img: 'karak', ids: ['madaba', 'karak', 'dana', 'shobak', 'petra'], i: ['history', 'nature'], w: 'أقدم طريق بالأردن: قلاع الكرك والشوبك، ومحمية ضانا، وصولاً للبترا.' },
+    { t: 'عمّان القديمة', d: 1, img: 'citadel', ids: ['citadel', 'theatre', 'museum'], i: ['history', 'family'], w: 'من جبل القلعة إلى المدرج الروماني، ثم متحف الأردن وحكاية عين غزال.' },
+    { t: 'الأرض المقدسة والبحر الميت', d: 1, img: 'madaba', ids: ['madaba', 'nebo', 'maghtas', 'deadsea'], i: ['religious', 'history'], w: 'خريطة الفسيفساء، إطلالة نيبو، موقع المعمودية، ثم الطفو في أخفض نقطة على الأرض.' },
+    { t: 'قصور الصحراء', d: 1, img: 'amra', ids: ['amra', 'kharanah', 'azraq'], i: ['history', 'adventure'], w: 'جداريات قصير عمرة، وقصر الحرانة، وقلعة الأزرق بحجارتها السوداء.' },
+    { t: 'الوردية والرمل', d: 3, img: 'petra', ids: ['petra', 'littlepetra', 'rum'], i: ['history', 'adventure', 'nature'], w: 'يومان في البترا وسيق البارد، وليلة تحت نجوم وادي رم.' },
+    { t: 'طريق الملوك', d: 4, img: 'karak', ids: ['madaba', 'karak', 'dana', 'shobak', 'petra'], i: ['history', 'nature'], w: 'من أقدم طرق الأردن: قلعتا الكرك والشوبك، ومحمية ضانا، وصولاً إلى البترا.' },
   ];
   const list = document.getElementById('twReadyList');
   if (list) READY.forEach(r => {
@@ -56,30 +56,30 @@
     if (IMG[r.img]) pic.style.backgroundImage = `url(img/${IMG[r.img]}.webp)`;
     const days = document.createElement('span');
     days.className = 'tw-days';
-    days.textContent = r.d === 1 ? 'يوم واحد' : r.d === 2 ? 'يومين' : `${r.d} أيام`;
+    days.textContent = r.d === 1 ? 'يوم واحد' : r.d === 2 ? 'يومان' : `${r.d} أيام`;
     pic.append(days);
     const h = document.createElement('h3'); h.textContent = r.t;
     const p = document.createElement('p'); p.textContent = r.w;
     const stops = document.createElement('p'); stops.className = 'tw-stops';
     stops.textContent = r.ids.map(id => BY[id] ? BY[id].n.replace(/ \(.*\)$/, '') : '').filter(Boolean).join(' ← ');
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small'; b.textContent = 'صمّم لي هالرحلة';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small'; b.textContent = 'صمّم لي هذه الرحلة';
     b.addEventListener('click', () => G() && G().plan({ days: r.d, interests: r.i, request: `رحلة «${r.t}»: ${r.ids.map(id => BY[id] ? BY[id].n : id).join('، ')}` }));
     a.append(pic, h, p, stops, b);
     list.append(a);
   });
 
-  /* 4) السياحة العلاجية: الينابيع، وفلتر «شو بتدوّر عليه؟»، وقائمة قبل ما تنزل عالمي */
+  /* 4) السياحة العلاجية: الينابيع، وفلتر «عمّ تبحث؟»، وقائمة قبل أن تنزل إلى الماء */
   const SPRINGS = [
-    { id: 'deadsea', k: '−430 م', c: 'أخفض نقطة على اليابسة', type: 'ملح وطين', area: 'الأغوار الجنوبية', w: 'تطفو على مي شديدة الملوحة، والطين الأسود والأملاح معروفة بالعناية بالبشرة.',
-      need: { relax: 'طفو هادي ومنظر مفتوح على البحر.', skin: 'الطين والأملاح أشهر إشي بيقصده الناس للعناية بالبشرة.', family: 'شطوط ومنتجعات فيها خدمات للعيلة، مع انتباه للأطفال بالمي المالحة.' } },
-    { id: 'main', k: 'شلالات', c: 'مي معدنية حارة', type: 'شلالات حارة', area: 'بين مادبا والبحر الميت', w: 'شلالات حارة بتنزل بوادٍ صخري بين مادبا والبحر الميت، من أقدم منتجعات الاستشفاء بالأردن.',
-      need: { relax: 'صوت الشلالات والوادي الصخري بيريّح البال.', skin: 'مي معدنية حارة، وقريبة من البحر الميت فبتجمع الثنتين بيوم.', joints: 'من أشهر الأماكن اللي بيقصدها الناس لتخفيف وجع المفاصل والعضلات.', family: 'منتجع منظم وقريب من عمّان، مناسب ليوم عيلة هادي.' } },
-    { id: 'afra', k: 'ينابيع', c: 'كبريتية بين الصخور', type: 'ينابيع كبريتية حارة', area: 'شمال الطفيلة', w: 'برك مي حارة بوادٍ ضيّق شمال الطفيلة، بيقصدها الناس للراحة وتخفيف وجع المفاصل.',
-      need: { relax: 'وادي ضيق وهادي بعيد عن زحمة المدن.', joints: 'برك حارة بيقصدها الناس للراحة وتخفيف وجع المفاصل.' } },
-    { id: 'himma', k: 'اليرموك', c: 'عرفها الرومان', type: 'ينابيع معدنية حارة', area: 'أقصى الشمال قرب أم قيس', w: 'ينابيع معدنية حارة على ضفة نهر اليرموك بأقصى الشمال، قريبة من أم قيس.',
-      need: { relax: 'زاوية خضرا بأقصى الشمال، وبتنضم لزيارة أم قيس.', joints: 'ينابيع حارة معروفة من زمان الرومان.' } },
+    { id: 'deadsea', k: '−430 م', c: 'أخفض نقطة على اليابسة', type: 'ملح وطين', area: 'الأغوار الجنوبية', w: 'تطفو على ماء شديد الملوحة، والطين الأسود والأملاح معروفة بالعناية بالبشرة.',
+      need: { relax: 'طفو هادئ ومنظر مفتوح على البحر.', skin: 'الطين والأملاح أشهر ما يقصده الناس للعناية بالبشرة.', family: 'شواطئ ومنتجعات فيها خدمات للعائلة، مع الانتباه إلى الأطفال في الماء المالح.' } },
+    { id: 'main', k: 'شلالات', c: 'مياه معدنية حارة', type: 'شلالات حارة', area: 'بين مادبا والبحر الميت', w: 'شلالات حارة تنزل في وادٍ صخري بين مادبا والبحر الميت، من أقدم منتجعات الاستشفاء في الأردن.',
+      need: { relax: 'صوت الشلالات بين الصخور يريح البال.', skin: 'مياه معدنية حارة قريبة من البحر الميت، فتجمع المكانين في يوم.', joints: 'من أشهر الأماكن التي يقصدها الناس لإراحة المفاصل والعضلات.', family: 'منتجع منظم وقريب من عمّان، مناسب ليوم عائلي هادئ.' } },
+    { id: 'afra', k: 'ينابيع', c: 'كبريتية بين الصخور', type: 'ينابيع كبريتية حارة', area: 'شمال الطفيلة', w: 'برك حارة في وادٍ ضيّق شمال الطفيلة، يقصدها الناس للراحة.',
+      need: { relax: 'وادٍ ضيق وهادئ بعيد عن زحام المدن.', joints: 'برك حارة يقصدها الناس لإراحة المفاصل.' } },
+    { id: 'himma', k: 'اليرموك', c: 'عرفها الرومان', type: 'ينابيع معدنية حارة', area: 'أقصى الشمال قرب أم قيس', w: 'ينابيع معدنية حارة على ضفة نهر اليرموك في أقصى الشمال، قريبة من أم قيس.',
+      need: { relax: 'زاوية خضراء في أقصى الشمال، يسهل جمعها مع أم قيس.', joints: 'ينابيع حارة معروفة منذ أيام الرومان.' } },
   ];
-  const NEEDS = { relax: 'استرخاء وراحة بال', skin: 'عناية بالبشرة', joints: 'مفاصل وعضلات', family: 'عطلة هادئة للعيلة' };
+  const NEEDS = { relax: 'استرخاء وراحة بال', skin: 'عناية بالبشرة', joints: 'مفاصل وعضلات', family: 'عطلة هادئة للعائلة' };
   const springs = document.getElementById('twSprings');
   const cards = {};
   if (springs) SPRINGS.forEach((x, i) => {
@@ -95,9 +95,9 @@
     const why = document.createElement('p'); why.className = 'tw-why'; why.hidden = true;
     const row = document.createElement('div'); row.className = 'tw-row';
     const go = document.createElement('a'); go.className = 'btn small'; go.target = '_blank'; go.rel = 'noopener';
-    go.href = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}&travelmode=driving`; go.textContent = 'خذني لهناك';
+    go.href = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}&travelmode=driving`; go.textContent = 'افتح الطريق';
     const q = document.createElement('button'); q.type = 'button'; q.className = 'btn ghost small'; q.textContent = 'اسأل المرشد';
-    q.addEventListener('click', () => G() && G().ask(`احكيلي عن ${s.n} كمكان للاستشفاء: شو بميزه، وأحسن وقت للزيارة، وشو لازم أنتبه له؟`));
+    q.addEventListener('click', () => G() && G().ask(`حدّثني عن ${s.n} مكاناً للاستشفاء: ما الذي يميزه، وما أفضل وقت لزيارته، وإلى ماذا أنتبه؟`));
     row.append(go, q);
     a.append(n, k, c, h, tags, p, why, row);
     springs.append(a);
@@ -120,7 +120,7 @@
       o.why.hidden = !on; o.why.textContent = on ? x.need[key] : ''; });
     if (!key) { match.hidden = true; return; }
     match.hidden = false; match.innerHTML = '';
-    const t = document.createElement('p'); const lb = document.createElement('b'); lb.textContent = 'مناسب إلك: ';
+    const t = document.createElement('p'); const lb = document.createElement('b'); lb.textContent = 'يناسبك لأجل: ';
     t.append(lb, document.createTextNode(hits.map(x => BY[x.id] ? BY[x.id].n : x.id).join('، ')));
     const ask = document.createElement('button'); ask.type = 'button'; ask.className = 'btn ghost small'; ask.textContent = 'خلّي المرشد يرتّبها إلي';
     ask.addEventListener('click', () => G() && G().ask(b.dataset.q));
@@ -131,7 +131,7 @@
   const wellGo = document.getElementById('twWellGo');
   if (wellGo) wellGo.addEventListener('click', () => G() && G().plan({ days: 2, group: pick.group, pace: 'relaxed', interests: ['wellness', 'nature'], request: 'رحلة استشفاء هادئة: البحر الميت، حمامات ماعين، حمامات عفرا، مع وقت راحة طويل' }));
 
-  /* قبل ما تنزل عالمي: بتنحفظ عالجهاز */
+  /* قبل أن تنزل إلى الماء: بتنحفظ عالجهاز */
   const clist = document.getElementById('tcList');
   if (clist) {
     const KEY = 'hw.wellCheck';

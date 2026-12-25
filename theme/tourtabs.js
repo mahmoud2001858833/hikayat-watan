@@ -5,9 +5,9 @@
   const wing = document.getElementById('tourWing'); if (!wing) return;
   const $ = id => document.getElementById(id);
   const SECS = [
-    { id: 'tour-plan', t: 'خطّط رحلتك', k: 'القسم الأول', d: 'اختار مين مسافر وكم يوم وشو بتحب، أو ابدأ من رحلة جاهزة.', parts: ['twPlan', 'twReady'] },
-    { id: 'tour-sites', t: 'المواقع', k: 'القسم الثاني', d: 'أطلس مواقع الأردن من الشمال للجنوب، مع الصور والحكاية والطريق.', parts: ['atlas'], own: 1 },
-    { id: 'tour-well', t: 'الاستشفاء', k: 'القسم الثالث', d: 'البحر الميت والينابيع الحارة، وليش المي بتطلع سخنة.', parts: ['twWell'], own: 1 },
+    { id: 'tour-plan', t: 'خطّط رحلتك', k: 'القسم الأول', d: 'اختر من المسافر وكم يوماً وماذا تحب، أو ابدأ من رحلة جاهزة.', parts: ['twPlan', 'twReady'] },
+    { id: 'tour-sites', t: 'المواقع', k: 'القسم الثاني', d: 'أطلس مواقع الأردن من الشمال إلى الجنوب، مع الصور والحكاية والطريق.', parts: ['atlas'], own: 1 },
+    { id: 'tour-well', t: 'الاستشفاء', k: 'القسم الثالث', d: 'البحر الميت والينابيع الحارة، ولماذا يخرج الماء ساخناً.', parts: ['twWell'], own: 1 },
     { id: 'tour-tools', t: 'الخريطة والأدوات', k: 'القسم الرابع', d: 'خريطة من مكانك، مخطط متقدّم، وصوّر معلماً لتعرف حكايته.', parts: ['guide'] },
   ];
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -28,7 +28,7 @@
       sec.append(a);
     } else {
       const a = el('a', 'ts-next wrap'); a.href = '#tour';
-      const tx = el('span'); tx.append(el('small', null, 'خلصت الجولة؟'), el('b', null, 'ارجع للبداية'));
+      const tx = el('span'); tx.append(el('small', null, 'انتهت الجولة؟'), el('b', null, 'ارجع إلى البداية'));
       a.append(tx, el('i', null, '←'));
       sec.append(a);
     }
