@@ -777,7 +777,7 @@ window.GATE=new Promise(function(done){
  if(RED) I.classList.add('still');
  function finish(){ if(fin) return; fin=true; scrollTo(0,0); done(); H.classList.remove('ld-hold'); I.classList.add('out'); setTimeout(function(){ I.remove(); },800); }
  function go(){
-  if(went) return; went=true;
+  if(went||fin) return; went=true;
   if(RED){ finish(); return; }
   var d=document.getElementById('ikDoor').getBoundingClientRect();
   sc.style.transformOrigin=(d.left+d.width/2)+'px '+(d.top+d.height*.58)+'px';
@@ -831,6 +831,16 @@ window.GATE=new Promise(function(done){
       <div><b>5</b><span>قاعات من تاريخ الأرض</span></div>
       <div><b>12</b><span>ختماً في جواز الحكاية</span></div>
     </div>
+  </section>
+  <section class="wrap ld-start ld-v3" aria-labelledby="ldV3H">
+    <div class="ld-st-h"><h2 id="ldV3H">ادخل المكان قبل أن تصل إليه</h2><p>أربعة مواقع بنيناها بثلاثة أبعاد: امشِ فيها، وغيّر ضوء النهار، واسأل المرشد عما تراه أمامك. تعمل في المتصفح بلا تطبيق.</p></div>
+    <div class="ld-tiles">
+      <a class="ld-tile t-big t-main" href="/visit/petra"><i class="ld-ti" style="background-image:url(/img/visit/petra.webp)" aria-hidden="true"></i><b>البترا</b><span>من السيق إلى الخزنة، ثم المقابر الملكية وقصر البنت.</span></a>
+      <a class="ld-tile t-big" href="/visit/theatre"><i class="ld-ti" style="background-image:url(/img/visit/theatre.webp)" aria-hidden="true"></i><b>المدرج الروماني وجبل القلعة</b><span>وسط عمّان: المدرج والأوديون ومعبد هرقل.</span></a>
+      <a class="ld-tile" href="/visit/jerash"><i class="ld-ti" style="background-image:url(/img/visit/jerash.webp)" aria-hidden="true"></i><b>جرش</b><span>الساحة البيضاوية وشارع الأعمدة.</span></a>
+      <a class="ld-tile" href="/visit/ajloun"><i class="ld-ti" style="background-image:url(/img/visit/ajloun.webp)" aria-hidden="true"></i><b>قلعة عجلون</b><span>الخندق والبوابة وسطح البرج.</span></a>
+    </div>
+    <p class="ld-v3-all"><a class="btn ghost" href="/visit">كل الزيارات ثلاثية الأبعاد</a></p>
   </section>
   <section class="wrap ld-start" aria-labelledby="ldStartH">
     <div class="ld-st-h"><p class="ld-k">من أين تبدأ؟</p><h2 id="ldStartH">ستة أبواب سريعة</h2><p>اختر واحداً منها وستصل إليه مباشرة.</p></div>
@@ -892,6 +902,7 @@ window.GATE=new Promise(function(done){
     <a class="tw-opt" href="#twPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>رحلة لعدة أيام</b><span>صمّمها بثلاث نقرات في الأسفل.</span></a>
     <button type="button" class="tw-opt" data-do="near"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>ما القريب مني؟</b><span>المواقع الأقرب إليك على الخريطة.</span></button>
     <a class="tw-opt" href="#atlas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><b>أريد تصفّح المواقع</b><span>أطلس 33 موقعاً من الشمال إلى الجنوب.</span></a>
+    <a class="tw-opt" href="/visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><b>أريد زيارة افتراضية</b><span>البترا وجرش والمدرج وعجلون بثلاثة أبعاد.</span></a>
     <button type="button" class="tw-opt" data-do="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>صوّرت معلماً</b><span>ارفع الصورة لتعرف حكايته.</span></button>
     <button type="button" class="tw-opt" data-open-guide><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><b>لدي سؤال فقط</b><span>اسأل المرشد كما تسأل صديقاً.</span></button>
     <a class="tw-opt tw-opt-well" href="#twWell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 9 7 12 3z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg><b>أريد رحلة استشفاء</b><span>البحر الميت والينابيع الحارة: رحلة هادئة للجسم والبال.</span><i aria-hidden="true">←</i></a>

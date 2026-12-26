@@ -2,7 +2,7 @@
 // المصادر: guide/sites.js (الأسماء والإحداثيات)، tools/sites-content.mjs (النصوص)، tools/road.json (مسافات الطرق من OSRM).
 // عند ربط نطاق جديد غيّر BASE هنا فقط ثم أعد التشغيل (وعدّل الوسوم المطلقة في index.html تلقائياً).
 import fs from 'node:fs'; import { createHash } from 'node:crypto'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
-import { CONTENT } from './sites-content.mjs';
+import { CONTENT } from './sites-content.mjs'; import { visitPages } from './visit.mjs'; import { VISITS } from './visit-content.mjs';
 export const BASE = 'https://hikayat-watan-f6hi.vercel.app';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const w = {}; vm.runInNewContext(['country/jo.js', 'guide/sites.js', 'atlas/geo.js'].map(f => fs.readFileSync(ROOT + f, 'utf8')).join('\n'), { window: w });
@@ -67,7 +67,7 @@ function page(s, i) {
     <p class="st-en" lang="en" dir="ltr">${esc(s.en)}</p>
     <p class="st-lead">${esc(s.x)}</p>
     <ul class="st-tags">${s.u ? '<li class="u">تراث عالمي</li>' : ''}<li>مدة الزيارة: ${visit(s.min)}</li>${s.tags.map(t => `<li>${TAG[t]}</li>`).join('')}</ul>
-    <div class="st-acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=${s.lat},${s.lon}&amp;travelmode=driving" target="_blank" rel="noopener">افتح الطريق</a><a class="btn ghost" href="/?ask=${s.id}#at-site-${s.id}" rel="nofollow">اسأل المرشد</a><button class="btn ghost" type="button" data-share>شارك الصفحة</button></div>
+    <div class="st-acts">${VISIT[s.id] ? `<a class="btn" href="/visit/${VISIT[s.id]}">ادخله بثلاثة أبعاد</a>` : ''}<a class="btn${VISIT[s.id] ? ' ghost' : ''}" href="https://www.google.com/maps/dir/?api=1&amp;destination=${s.lat},${s.lon}&amp;travelmode=driving" target="_blank" rel="noopener">افتح الطريق</a><a class="btn ghost" href="/?ask=${s.id}#at-site-${s.id}" rel="nofollow">اسأل المرشد</a><button class="btn ghost" type="button" data-share>شارك الصفحة</button></div>
     <p class="st-msg" role="status" aria-live="polite"></p>
   </div>
   ${IMG[s.id] ? `<div class="st-pw"><figure class="st-pic"><img src="/img/${IMG[s.id]}.webp" alt="${esc(CREDIT[s.id]?.alt ?? s.n)}" width="1120" height="630" fetchpriority="high"></figure>${CREDIT[s.id] ? `<p class="st-cr">${esc(CREDIT[s.id].alt)}. الصورة: ${credit(CREDIT[s.id])}، بعد القصّ.</p>` : ''}</div>` : `<figure class="st-pic map">${map(s)}</figure>`}
@@ -84,6 +84,7 @@ function page(s, i) {
 </main>
 ` + foot;
 }
+const VISIT = { ...Object.fromEntries(VISITS.map(v => [v.site, v.id])), citadel: 'theatre' }; // المواقع التي لها زيارة ثلاثية الأبعاد
 function index() {
   const desc = 'ثلاثة وثلاثون موقعاً أردنياً من أم قيس إلى العقبة: حكاية كل موقع، وما تراه فيه، والطريق إليه، ومصادر المعلومات.';
   const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'مواقع الأردن', itemListElement: SITES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.n, url: `${BASE}/sites/${s.id}` })) };
@@ -94,7 +95,8 @@ function index() {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   fs.writeFileSync(ROOT + 'sites/index.html', index());
   SITES.forEach((s, i) => fs.writeFileSync(`${ROOT}sites/${s.id}.html`, page(s, i)));
-  fs.writeFileSync(ROOT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/sites', ...SITES.map(s => '/sites/' + s.id)].map(p => `<url><loc>${BASE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+  const visits = visitPages({ head, foot, esc, BASE, SITES });
+  fs.writeFileSync(ROOT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/sites', ...SITES.map(s => '/sites/' + s.id), ...visits].map(p => `<url><loc>${BASE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(ROOT + 'robots.txt', `User-agent: *\nAllow: /\nDisallow: /*?ask=\n\nSitemap: ${BASE}/sitemap.xml\n`);
   const f = ROOT + 'index.html', h = fs.readFileSync(f, 'utf8'), n = h.replace(/(<link rel="canonical" href=")[^"]*/, `$1${BASE}/`).replace(/(<meta property="og:url" content=")[^"]*/, `$1${BASE}/`).replace(/(<meta property="og:image" content=")[^"]*/, `$1${BASE}/img/og/home.jpg`);
   if (n !== h) fs.writeFileSync(f, n);

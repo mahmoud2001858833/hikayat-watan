@@ -451,3 +451,6 @@ html[data-wing="home"] footer.final{display:none!important}
   .oh-cue{display:none}
 }
 @media (prefers-reduced-motion:reduce){.oh-canopy,.oh-cue i{animation:none}.oh-txt,.oh-tree{transition:none;opacity:1;transform:none}}
+/* الزيارة ثلاثية الأبعاد في الصفحة الرئيسية */
+.ld-tile.t-main{grid-row:span 2}.ld-tile.t-main b{font-size:clamp(34px,4.4vw,60px)}.ld-v3-all{margin:22px 0 0}
+@media (max-width:600px){.ld-tile.t-main{grid-row:auto;min-height:300px}}

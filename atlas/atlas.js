@@ -361,6 +361,8 @@
 
     acts.appendChild(dirLink);
     acts.appendChild(pageLink);
+    const visit3d = { petra: 'petra', jerash: 'jerash', ajloun: 'ajloun', theatre: 'theatre', citadel: 'theatre' }[s.id];
+    if (visit3d) { const v = el('a', 'btn small', 'ادخله بثلاثة أبعاد'); v.href = '/visit/' + visit3d; acts.appendChild(v); }
     acts.appendChild(askBtn);
     card.appendChild(acts);
 

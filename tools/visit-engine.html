@@ -1,0 +1,20 @@
+<canvas id="view" aria-label="مشهد ثلاثي الأبعاد لوسط البلد في عمّان"></canvas>
+<canvas id="veil" aria-hidden="true" hidden></canvas>
+<div id="hands" hidden><div id="stick"><i></i></div><button id="run">ركض</button><div id="lift"><button id="up" aria-label="ارتفاع">▲</button><button id="down" aria-label="هبوط">▼</button></div></div>
+<div class="game">
+<div id="hud" hidden>
+  <div id="place"><b>شارع الملك فيصل</b><span id="clock">10:30</span></div>
+  <div id="tools"><button id="bPhone">الهاتف<i hidden></i></button><button id="bMap" aria-label="خريطة المنطقة">الخريطة</button><button id="bJordan">خريطة الأردن</button><button id="bTime">الوقت</button><button id="bView">من عينيه</button><button id="bDrone">طِر</button><button id="bShot">صورة</button><button id="bSound" aria-pressed="true">الصوت</button><button id="bMore">الإعدادات</button></div>
+  <canvas id="mini" width="300" height="300"></canvas>
+  <p id="say" role="status"></p>
+  <div id="way" hidden><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4M5 11l7-7 7 7"/></svg><p><b></b><span></span></p><button type="button" aria-label="أوقف الإرشاد">×</button></div>
+  <button id="act" type="button" hidden></button>
+  <div id="dash" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M27 97A46 46 0 1 1 93 97" class="ring"/><path d="M27 97A46 46 0 1 1 93 97" class="arc" pathLength="100"/></svg><div><b>0</b><span>كم/س</span><i>P</i></div><p></p><nav><button id="dExit" type="button">انزل</button><button id="dView" type="button">المنظور</button><button id="dHorn" type="button">زمور</button><button id="dSkip" type="button">تخطَّ الطريق</button></nav></div>
+</div>
+<div id="time" class="sheet" hidden><label for="hour">ساعة اليوم <b id="hourT"></b></label><input id="hour" type="range" min="0" max="24" step="0.05"><div class="row"><button data-h="6.4">الشروق</button><button data-h="10.5">الضحى</button><button data-h="18.1">الغروب</button><button data-h="21">الليل</button></div><label class="chk"><input id="flow" type="checkbox"> دع الوقت يمضي</label></div>
+<div id="more" class="sheet" hidden><p>جودة الصورة</p><div class="row" id="tiers"><button data-q="low">خفيفة</button><button data-q="medium">متوسطة</button><button data-q="high">عالية</button><button data-q="ultra">قصوى</button></div><p class="keys">المشي <kbd>W A S D</kbd> أو الأسهم، والركض <kbd>Shift</kbd>، والنظر بالفأرة. الخريطة <kbd>M</kbd>، ومنظور العين <kbd>V</kbd>، والطيران والهبوط <kbd>F</kbd>، والصورة <kbd>P</kbd>، وخريطة الأردن <kbd>J</kbd>، والهاتف <kbd>T</kbd>، وركوب السيارة <kbd>G</kbd>، ودخول المبنى <kbd>E</kbd>.</p><p class="src">الخريطة © المساهمون في OpenStreetMap. الارتفاعات من Copernicus DEM. الخامات من Poly Haven، والشخصيات من Microsoft Rocketbox.</p></div>
+<div id="map" hidden><div id="mapBox"></div><button id="mapX">إغلاق الخريطة</button></div>
+<section id="jordan" role="dialog" aria-modal="true" aria-labelledby="jT" hidden><header><h2 id="jT">خريطة الأردن</h2><button id="jX">إغلاق</button></header><svg id="jMap" viewBox="-34 0 434 450" aria-hidden="true"></svg><div id="jList"><h3>عمّان</h3><div id="jAmman"></div><h3>المطارات والعقبة</h3><div id="jSouth"></div><h3>إربد</h3><div id="jIrbid"></div><h3>طريق عمّان – إربد</h3><div id="jRoad"></div><h3>طريق عمّان – العقبة</h3><div id="jDesert"></div><h3>آثار الأردن</h3><div id="jAthar"></div></div></section>
+<div id="fade"></div><div id="floors" hidden></div><div id="leave" hidden><b></b></div>
+<main id="intro"><h1>عمّان البلد</h1><p>امشِ في وسط البلد كما هو على الخريطة: شارع الملك فيصل، ومطعم هاشم، والمسجد الحسيني، والساحة الهاشمية، والمدرج الروماني، وجبل القلعة.</p><button id="go" disabled><span>يجري التحميل</span></button><button id="goJordan" type="button">اختر مكاناً آخر في الأردن</button><div id="bar"><i></i></div></main>
+</div>
