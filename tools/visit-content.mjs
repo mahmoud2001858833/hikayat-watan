@@ -6,7 +6,9 @@ const at = F => (k, x, y, z) => { const [ox, oz, rx, rz, h] = F[k]; return [ox +
 const walk = F => (k, x, z, l) => { const p = at(F)(k, x, 0, z), q = at(F)(k, ...l); return [p[0], p[2], +Math.atan2(q[0] - p[0], q[2] - p[2]).toFixed(2)]; };
 const PT = { khazneh: [388, 240, 0.2588, -0.9659, 29], pth: [-36, -6, -0.6428, -0.7660, 1], palace: [131.2, -332, 0.1805, 0.9836, 10], corinth: [138.7, -291, 0.1805, 0.9836, 13], silk: [143.3, -266, 0.1805, 0.9836, 14], urn: [149.5, -232, 0.1805, 0.9836, 23], colst: [-330, -434, 0.9903, 0.1392, -18], gtemple: [-400, -395, -0.9903, -0.1392, -14], temenos: [-515, -457, 0.1392, -0.9903, -22], qasr: [-700, -478, -0.9903, -0.1392, -22] };
 const P = at(PT), PW = walk(PT);
-const A = at({ c: [0, 0, 0.34202, -0.93969, 4.28] }), AW = walk({ c: [0, 0, 0.34202, -0.93969, 4.28] });
+const DT = { d: [-18, -29, 0.51504, 0.85717, -2] }, D = at(DT), DW = walk(DT);
+const A = at({ c: [0, 0, 0.88295, -0.46947, -1] }), AW = walk({ c: [0, 0, 0.88295, -0.46947, -1] });
+const UQ = {"ter": [-57.5, -93, 0.0, 1.0, 0.15], "wth": [-59, -16, 0.0, 1.0, -7.45], "foun": [-60, -163, 1.0, -0.0, -3.25], "bath": [-162, -97, 1.0, -0.0, -12.19], "beit": [77, -36, 0.99452, -0.10453, 14.87], "deck": [30, -167, -1.0, -0.0, 0.35]}, Q = at(UQ), QW = walk(UQ); // أم قيس
 const J = at(JR), JW = walk(JR);
 
 export const VISITS = [
@@ -111,7 +113,62 @@ export const VISITS = [
     ],
     src: [['البترا', 'https://en.wikipedia.org/wiki/Petra'], ['الخزنة', 'https://en.wikipedia.org/wiki/Al-Khazneh'], ['السيق', 'https://en.wikipedia.org/wiki/Siq'], ['مسرح البترا', 'https://en.wikipedia.org/wiki/Petra_Theater']],
     made: ['شكل الجبال من نموذج الارتفاعات Copernicus، أما جدران السيق والمنحدرات فمنحوتة رقمياً، والواجهات منمذجة بالشيفرة وفق المقاييس المنشورة. مواضعها تقريبية، وتفاصيل النحت المتآكلة تصوّر تعليمي.', 'The shape of the mountains comes from the Copernicus elevation model. The walls of the Siq and the cliffs are sculpted digitally, and the facades are modelled in code from published sizes. Positions are approximate and worn carvings are an educational interpretation.'],
+  },  {
+    id: 'deir', site: 'petra', region: 'deir', hour: 16.4, mb: [13, 20],
+    n: ['الدير، أعلى واجهات البترا', 'Ad-Deir, the Monastery'],
+    d: ['اصعد إلى أكبر واجهة منحوتة في البترا: 47 متراً عرضاً و48 متراً ارتفاعاً، وأمامها ساحة مفتوحة على الجبال.', 'Climb to the largest carved front in Petra: 47 metres wide and 48 high, before an open court among the mountains.'],
+    air: { c: [-18, 15, -10], r: 120, el: .5, az: 4.2 },
+    stops: [
+      { id: 'court', n: ['ساحة الدير', 'The court'], k: 'دير ساحه', t: ["بعد صعود نحو ثمانمئة درجة من وادي البترا تنفتح أمامك ساحة واسعة سوّاها الأنباط بين الجبال، وفي صدرها أكبر واجهة منحوتة في المدينة.", "After a climb of some eight hundred steps from the valley, a wide court levelled by the Nabataeans opens among the mountains, and at its head stands the largest carved front in the city."], a: D('d', 30, 10, 92), b: D('d', 20, 7, 78), l: D('d', 0, 21, 0), w: DW('d', 6, 60, [0, 0, 0]), pins: [] },
+      { id: 'front', n: ['الواجهة', 'The front'], k: 'واجهه', t: ["عرض الواجهة نحو 47 متراً وارتفاعها نحو 48 متراً، ونُحتت من الأعلى إلى الأسفل في صخرة واحدة. تيجانها النبطية ملساء ذات قرون، خلافاً لتيجان الخزنة المزخرفة.", "The front is about 47 metres wide and 48 high, cut from the top down in a single rock. Its horned Nabataean capitals are plain, unlike the ornate ones of the Treasury."], a: D('d', 4, 2, 40), b: D('d', 2, 2, 34), l: D('d', 0, 23, 0), w: DW('d', 0, 26, [0, 0, 0]), pins: [] },
+      { id: 'urn', n: ['الجرّة', 'The urn'], k: 'جره', t: ["فوق السقف المخروطي جرّة حجرية ضخمة. من هذا العلو يظهر حجم العمل: الناس في الساحة نقاط صغيرة، وباب الدير أعلى من بيت.", "A huge stone urn crowns the conical roof. From this height the scale is clear: people in the court are specks, and the doorway is taller than a house."], a: D('d', 22, 40, 30), b: D('d', 17, 39, 26), l: D('d', 0, 36, 0), w: DW('d', 0, 20, [0, 0, 0]), pins: [] },
+      { id: 'ring', n: ['حلقة الحجارة', 'The stone ring'], k: 'حلقه', t: ["في الساحة أساسات حلقة من الحجارة، وفي داخل الدير غرفة واحدة فيها محراب ومقعدان جانبيان، ولهذا يُرجَّح أنه كان مكان اجتماع ديني لا قبراً. وجاء اسم «الدير» من صلبان نُقشت في الداخل لاحقاً.", "Foundations of a stone ring lie in the court. Inside is one room with a niche and side benches, so it was probably a place of religious gatherings, not a tomb. The name “Monastery” comes from crosses carved inside later."], a: D('d', -92, 26, 122), b: D('d', -80, 21, 112), l: D('d', -10, 14, 10), w: DW('d', -40, 70, [0, 0, 0]), pins: [] },
+    ],
+    src: [['الدير', 'https://en.wikipedia.org/wiki/Ad_Deir'], ['البترا', 'https://en.wikipedia.org/wiki/Petra']],
+    made: ['نُحتت الواجهة بالشيفرة وفق أبعادها المنشورة وصورها، والجبال من نموذج الارتفاعات Copernicus مع صخور أضفنا تفاصيلها. الغرفة الداخلية والساحة تصوّر تعليمي مبسّط.', 'The front is carved in code from its published size and photographs. The mountains come from the Copernicus elevation model, with rock detail added by us. The inner room and the court are a simplified educational interpretation.'],
   },
+
+  {
+    id: 'ummqais', site: 'qais', region: 'ummqais', hour: 16.6, mb: [14, 21],
+    n: ['أم قيس، جدارا القديمة', 'Umm Qais, ancient Gadara'],
+    d: ['مدينة من البازلت الأسود والحجر الكلسي فوق وادي اليرموك: مسرح أسود، وكنيسة مثمّنة، وقرية عثمانية، وإطلالة على بحيرة طبريا والجولان.', 'A city of black basalt and pale limestone above the Yarmouk: a black theatre, an octagonal church, an Ottoman village and a view over Lake Tiberias and the Golan.'],
+    air: { c: [-20, 0, -50], r: 190, el: .5, az: 3.6 },
+    stops: [
+      { id: 'terrace', n: ['الكنيسة المثمّنة', 'The octagonal church'], k: 'كنيسه مثمنه بازيليكا مصطبه اعمده سوداء بيزنطي church octagon terrace basilica columns',
+        t: ['على مصطبة فوق الشارع بُنيت في القرن السادس كنيسة شكلها غير مألوف: مثمّن من الأعمدة داخل مربع. أعمدتها السوداء من البازلت، وتيجانها كورنثية، أُخذت من مبانٍ رومانية أقدم.', 'On a terrace above the street, a church of unusual shape was built in the 6th century: an octagon of columns inside a square. Its black basalt columns with Corinthian capitals were taken from older Roman buildings.'],
+        a: Q('ter', -20, 7, 15), b: Q('ter', -13.5, 3.4, 9), l: Q('ter', 6, 2.6, -3), w: QW('ter', -13, 0, [1, 0, 0]), pins: [[Q('ter', 7.9, 6.9, 2.8), ['أعمدة من البازلت', 'Basalt columns'], ['حجر بركاني أسود من أرض المنطقة نفسها.', 'Black volcanic stone from the land around.']]] },
+      { id: 'court', n: ['فناء الكنيسة', 'The church court'], k: 'فناء ساحه رواق اعمده بيضاء atrium court',
+        t: ['قبل الكنيسة فناء واسع تحيط به أعمدة من الحجر الكلسي. لاحظ لونَي المدينة: أسود البازلت وعسليّ الكلس، وهما علامة أم قيس حتى اليوم.', 'Before the church lies a wide court framed by limestone columns. Notice the two colours of the city, black basalt and honey limestone, the mark of Umm Qais to this day.'],
+        a: Q('ter', -47, 5.6, -4), b: Q('ter', -42, 3.2, -2.4), l: Q('ter', 0, 2.4, .6), w: QW('ter', -40, 0, [0, 0, 0]), pins: [] },
+      { id: 'shops', n: ['شارع الكاردو والدكاكين', 'The cardo and its shops'], k: 'كاردو شارع دكاكين سوق محلات قبو cardo street shops vaults',
+        t: ['شارع مرصوف بالبازلت، وعلى جانبه صف من الدكاكين المعقودة. كانت سقوفها تحمل مصطبة الكنيسة فوقها، فخدم البناء الواحد السوق والعبادة معاً.', 'A street paved with basalt, with a row of vaulted shops along it. Their roofs held up the church terrace, so one structure served both market and worship.'],
+        a: Q('ter', 43, -2.4, 26.5), b: Q('ter', 34, -3.2, 25.4), l: Q('ter', 4, -2.6, 20), w: QW('ter', 30, 25, [0, 0, 21]), pins: [[Q('ter', 22, -2.4, 19.6), ['دكان معقود', 'A vaulted shop'], ['غرفة بسقف نصف أسطواني من الحجر.', 'A room roofed by a half-barrel of stone.']]] },
+      { id: 'theatre', n: ['المسرح الغربي الأسود', 'The black west theatre'], k: 'مسرح غربي اسود بازلت مدرج مقاعد theatre west basalt seats',
+        t: ['مسرح روماني بُني من البازلت الأسود، ويفتح نحو الغرب. تصل إليه من ممرات معقودة، وكان يتسع لنحو ثلاثة آلاف متفرج.', 'A Roman theatre built of black basalt and opening to the west. Vaulted passages lead in, and it held about three thousand spectators.'],
+        a: Q('wth', 15, 8, 17), b: Q('wth', 9, 4, 11), l: Q('wth', -3, 5.4, -12), w: QW('wth', 0, 2, [0, 0, -10]), pins: [] },
+      { id: 'seats', n: ['من أعلى المسرح', 'From the top of the theatre'], k: 'اعلي المسرح مقاعد شرف صفوف top seats honour',
+        t: ['من الصف الأعلى ترى المنصة ووراءها السفح الغربي المزروع بالزيتون. وفي الأسفل، حول الأوركسترا، مقاعد بظهور عالية كانت لوجهاء المدينة.', 'From the top row you see the stage and, behind it, the western slope planted with olives. Down by the orchestra, seats with high backs were kept for the city’s notables.'],
+        a: Q('wth', -8, 13.6, -21), b: Q('wth', -5, 12.8, -20.6), l: Q('wth', 3, 0, 14), w: QW('wth', 2, -17.4, [0, 0, 10]), pins: [] },
+      { id: 'decumanus', n: ['الديكومانوس', 'The decumanus'], k: 'ديكومانوس شارع رئيسي اعمده زيتون غرب decumanus main street olive',
+        t: ['الشارع الرئيس يقطع المدينة من الشرق إلى الغرب، مرصوفاً بالبازلت وعلى جانبيه أعمدة. كانت جدارا واحدة من مدن الديكابولس، واشتهرت بشعرائها وفلاسفتها، ومنهم ملياغروس ومينيبوس.', 'The main street crosses the city from east to west, paved with basalt and lined with columns. Gadara was one of the Decapolis cities, famed for poets and philosophers such as Meleager and Menippus.'],
+        a: [-168, -0.85, -146], b: [-182, -3.45, -143.6], l: [-270, -8.85, -142.6], w: [-150, -145, -1.57], pins: [] },
+      { id: 'fountain', n: ['سبيل الحوريات', 'The nymphaeum'], k: 'سبيل حوريات نافوره ماء nymphaeum fountain water',
+        t: ['عند تقاطع الشارعين بقايا سبيل الحوريات، نافورة المدينة العامة. وكان الماء يصل إلى جدارا في أنفاق محفورة في الصخر من ينابيع بعيدة.', 'Where the two streets meet stand the remains of the nymphaeum, the city’s public fountain. Water reached Gadara through tunnels cut in the rock from distant springs.'],
+        a: Q('foun', 13, 4.6, 19), b: Q('foun', 8, 3, 14.6), l: Q('foun', 0, 2.2, -2), w: QW('foun', 0, 12, [0, 0, 0]), pins: [] },
+      { id: 'village', n: ['القرية العثمانية', 'The Ottoman village'], k: 'قريه عثمانيه بيوت حجر حاره village ottoman houses',
+        t: ['في أواخر العهد العثماني بنى الأهالي قريتهم على تلة المدينة القديمة، واستعملوا حجارتها السوداء والعسلية معاً، فظهرت جدرانهم كرقعة شطرنج.', 'Late in Ottoman times, families built their village on the hill of the old city and reused its black and honey stones together, so that the walls look like a chessboard.'],
+        a: [31, 27, 58], b: [33, 23.4, 51], l: [70, 13, 6], w: [30, 46.5, 1.7], pins: [] },
+      { id: 'museum', n: ['بيت الروسان، متحف أم قيس', 'Beit Rusan, the museum'], k: 'متحف بيت روسان ساحه تابوت museum rusan sarcophagus',
+        t: ['بيت الروسان كان منزل الحاكم العثماني، وصار متحفاً للموقع. في فنائه توابيت من البازلت وتيجان أعمدة، ومن معروضاته تمثال تايكي، حامية المدينة، من الرخام الأبيض.', 'Beit Rusan was the house of the Ottoman governor and is now the site museum. Its court holds basalt sarcophagi and capitals, and its exhibits include a white marble statue of Tyche, guardian of the city.'],
+        a: [69, 21, -15.5], b: [70, 17.6, -18.4], l: [88, 17, -41], w: QW('beit', 3, -12, [-8, 0, 12]), pins: [] },
+      { id: 'view', n: ['ثلاثة بلدان من شرفة واحدة', 'The great view'], k: 'مطل اطلاله بحيره طبريا جولان يرموك منظر view lake tiberias golan yarmouk',
+        t: ['من الحافة الشمالية ينخفض الوادي تحتك إلى نهر اليرموك، وخلفه هضبة الجولان، وإلى الغرب بحيرة طبريا تحت مستوى سطح البحر بأكثر من مئتي متر.', 'From the northern edge the land drops to the Yarmouk river. Beyond it rises the Golan, and to the west lies Lake Tiberias, more than two hundred metres below sea level.'],
+        a: Q('deck', 1, 4.2, 1.5), b: Q('deck', 5, 2.7, 5.4), l: Q('deck', 100, -7, 100), w: QW('deck', 5, 5, [40, 0, 52]), pins: [] },
+    ],
+    src: [['أم قيس', 'https://en.wikipedia.org/wiki/Umm_Qais'], ['موقع تراث أم قيس', 'https://www.ummqaisheritage.com/the-site'], ['زلازل جدارا', 'https://deadseaquake.info/EarthquakeCatalogOfTheDeadSea/Sites/Archaeo/Gadara.html']],
+    made: ['وُضعت الشوارع والمصطبة والمسرح والسبيل والبيوت في أماكنها كما تظهر في صور الأقمار الصناعية، والأرض ومشهد بحيرة طبريا والجولان من نموذج الارتفاعات Copernicus. أما ارتفاع الجدران وعدد الأعمدة القائمة وتفاصيل البيوت فتصوّر تعليمي مبسّط، وليست رفعاً أثرياً.', 'Streets, terrace, theatre, fountain and houses stand where satellite pictures show them, and the land with the view over Lake Tiberias and the Golan comes from the Copernicus elevation model. Wall heights, the number of standing columns and the details of houses are a simplified educational interpretation, not an archaeological survey.'],
+  },
+
   {
     id: 'ajloun', site: 'ajloun', region: 'ajloun', hour: 16.4, mb: [13, 20],
     n: ['قلعة عجلون', 'Ajloun Castle'],
@@ -120,24 +177,25 @@ export const VISITS = [
     stops: [
       { id: 'hill', n: ['القلعة على التلة', 'The castle on its hill'], k: 'قلعه تله جبل عوف منظر عام hill castle overview صلاح الدين',
         t: ['بناها عز الدين أسامة، من قادة صلاح الدين، سنة 1184 على جبل عوف، لتراقب طرق الأودية وتحمي المنطقة من الفرنجة.', 'Izz al-Din Usama, a commander of Saladin, built it in 1184 on Jabal Auf to watch the valley roads and guard the land against the Crusaders.'],
-        a: A('c', 74, 26, 104), b: A('c', 56, 17, 84), l: A('c', 2, 3, 4), w: AW('c', 6, 54, [0, 0, 0]), pins: [] },
+        a: A('c', 128, 34, 40), b: A('c', 104, 24, 30), l: A('c', 14, 3, 2), w: AW('c', 68, 4, [40, 0, 10]), pins: [] },
       { id: 'moat', n: ['الخندق', 'The moat'], k: 'خندق حفر صخر moat ditch',
         t: ['خندق محفور في الصخر يحيط بالقلعة، معدّل عرضه نحو 16 متراً وعمقه بين 12 و15 متراً. كان خط الدفاع الأول.', 'A moat cut in the rock runs round the castle, on average 16 metres wide and 12 to 15 deep. It was the first line of defence.'],
-        a: A('c', 47, 4, 40), b: A('c', 40.5, 1.8, 36), l: A('c', 24, -5, 6), w: AW('c', 30, 50.5, [20, 0, 10]), pins: [] },
+        a: A('c', 60, 3, -47), b: A('c', 52, -2.5, -52), l: A('c', 22, -4, -50), w: AW('c', 47, 40, [15, 0, 25]), pins: [] },
       { id: 'gate', n: ['الجسر والبوابة', 'Bridge and gate'], k: 'بوابه جسر مدخل باب gate bridge entrance',
         t: ['يصل الجسر إلى بوابة خارجية فوقها شرفة دفاع بارزة، ثم بوابة ثانية في الداخل. من يقتحم الأولى يقع تحت أنظار المدافعين قبل الثانية.', 'The bridge leads to an outer gate under a projecting defensive box, then to a second gate within. Whoever forced the first was in full view of the defenders before the second.'],
-        a: A('c', 6, 5, 58), b: A('c', 1.6, 2.4, 49), l: A('c', -.5, 3.6, 33), w: AW('c', -.5, 47, [-.5, 0, 33]), pins: [[A('c', -.5, 7, 34), ['شرفة الدفاع', 'Defensive box'], ['بروز فوق الباب يرمي منه المدافعون من يقترب.', 'A box over the door from which defenders could strike anyone below.']]] },
+        a: A('c', 74, 6, 5), b: A('c', 62, 2.6, 6.2), l: A('c', 42, 6, 9), w: AW('c', 57, 7, [42, 0, 10.8]), pins: [[A('c', 43.6, 6.9, 10.4), ['شرفة الدفاع', 'Defensive box'], ['بروز فوق الباب يرمي منه المدافعون من يقترب.', 'A box over the door from which defenders could strike anyone below.']]] },
+      { id: 'hall', n: ['قاعة المدخل', 'The entrance hall'], k: 'قاعه مدخل قبو عقد hall vault',
+        t: ["بعد البوابة الأولى ممرّ ينكسر بزاوية، ثم بوابة ثانية كانت لها شبكة حديدية تهبط من الأعلى، ثم هذه القاعة المعقودة. كل انعطاف هنا يبطئ المهاجم ويكشفه.", "Past the first gate the passage turns a corner, then a second gate once closed by a grille dropped from above, then this vaulted hall. Every turn slowed an attacker and exposed him."], a: A('c', 20.4, 2.3, 14), b: A('c', 20, 2.1, 11.5), l: A('c', 20, 2.6, -6), w: AW('c', 20, 12, [20, 0, 0]), pins: [] },
       { id: 'court', n: ['الساحة الداخلية', 'The inner court'], k: 'ساحه داخليه غرف بئر قبو court well vault',
-        t: ['ساحة ضيقة تحيط بها قاعات معقودة كانت للسكن والتخزين. وفي القلعة آبار تجمع ماء المطر لتصمد أثناء الحصار.', 'A narrow court between vaulted halls once used for living and storage. Cisterns gathered rainwater so that the castle could outlast a siege.'],
-        a: A('c', 5, 4.4, 17), b: A('c', 6.5, 3, 13), l: A('c', -3, 3.6, -9), w: AW('c', 0, 13, [0, 0, -9]), pins: [] },
-      { id: 'towers', n: ['الأبراج الأربعة', 'The four towers'], k: 'ابراج اربعه برج ايبك مماليك بيبرس towers',
+        t: ["ساحة مكشوفة بين الأسوار، تطل عليها قاعة طويلة ذات أقواس، ومنها يصعد الدرج إلى سطح القلعة. كانت مياه المطر تُجمع في خزانات تحت الأرض لتكفي الحامية أيام الحصار.", "An open court within the walls, overlooked by a long arched hall, with stairs up to the castle roof. Rainwater was stored in cisterns below ground to supply the garrison through a siege."], a: A('c', 25.5, 3.6, -2.6), b: A('c', 24.5, 2.6, -6), l: A('c', 21, 4.6, -30), w: AW('c', 23, -3, [20, 0, -28]), pins: [] },
+      { id: 'towers', n: ['سطح القلعة وأبراجها', 'The upper terrace and its towers'], k: 'ابراج اربعه برج ايبك مماليك بيبرس towers سطح',
         t: ['بدأت القلعة بأربعة أبراج في الزوايا تصل بينها أسوار. وسّعها أيبك نحو 1214 وأضاف البرج الجنوبي الشرقي، ثم رمّمها بيبرس بعد هجوم المغول سنة 1260.', 'It began as four corner towers joined by walls. Aibak enlarged it about 1214 and added the south-east tower, and Baybars repaired it after the Mongol attack of 1260.'],
-        a: A('c', 62, 34, 62), b: A('c', 50, 29, 52), l: A('c', 3, 6, 0), w: AW('c', 8, 52, [16, 0, 20]), pins: [] },
+        a: A('c', -14, 15, 26), b: A('c', -11, 12.6, 22), l: A('c', 2, 11, -10), w: AW('c', -20, 25, [0, 0, 0]), pins: [] },
       { id: 'view', n: ['من سطح البرج', 'From the tower roof'], k: 'سطح برج اطلاله غابات غور منظر view roof valley forest',
         t: ['من هنا تُرى التلال الخضراء والأودية النازلة نحو غور الأردن، وهذا سرّ اختيار المكان.', 'From here you see green hills and valleys falling towards the Jordan Valley, and that is why the place was chosen.'],
-        a: A('c', -11.5, 19.4, -10.5), b: A('c', -14.5, 18.2, -15.5), l: A('c', -60, 4, -70), w: AW('c', -17, -15.5, [-60, 0, -70]), pins: [] },
+        a: A('c', 12, 18.4, -24), b: A('c', 9, 16.8, -26), l: A('c', -40, 4, -60), w: AW('c', 8, -27, [-40, 0, -60]), pins: [] },
     ],
     src: [['قلعة عجلون', 'https://en.wikipedia.org/wiki/Ajloun_Castle']],
-    made: ['شكل التلال من نموذج الارتفاعات Copernicus، والقلعة منمذجة بالشيفرة وفق وصفها المنشور ومقاييس الخندق. توزيع الغرف والأدراج والغابة تصوّر تعليمي مبسّط وليس مخططاً أثرياً.', 'The hills come from the Copernicus elevation model. The castle is modelled in code from its published description and the size of its moat. Rooms, stairs and woods are a simplified educational interpretation, not an archaeological plan.'],
+    made: ['بُنيت الجدران والأبراج والخندق على المخطط الأثري المنشور لدائرة الآثار العامة، والتلال من نموذج الارتفاعات Copernicus. ارتفاع الجدران وأشكال الغرف الداخلية والغابة تقدير مبسّط من الصور.', 'Walls, towers and moat follow the published plan of the Department of Antiquities, and the hills come from the Copernicus elevation model. Wall heights, the inner rooms and the woods are simplified estimates from photographs.'],
   },
 ];

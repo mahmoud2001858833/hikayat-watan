@@ -67,7 +67,7 @@ function page(s, i) {
     <p class="st-en" lang="en" dir="ltr">${esc(s.en)}</p>
     <p class="st-lead">${esc(s.x)}</p>
     <ul class="st-tags">${s.u ? '<li class="u">تراث عالمي</li>' : ''}<li>مدة الزيارة: ${visit(s.min)}</li>${s.tags.map(t => `<li>${TAG[t]}</li>`).join('')}</ul>
-    <div class="st-acts">${VISIT[s.id] ? `<a class="btn" href="/visit/${VISIT[s.id]}">ادخله بثلاثة أبعاد</a>` : ''}<a class="btn${VISIT[s.id] ? ' ghost' : ''}" href="https://www.google.com/maps/dir/?api=1&amp;destination=${s.lat},${s.lon}&amp;travelmode=driving" target="_blank" rel="noopener">افتح الطريق</a><a class="btn ghost" href="/?ask=${s.id}#at-site-${s.id}" rel="nofollow">اسأل المرشد</a><button class="btn ghost" type="button" data-share>شارك الصفحة</button></div>
+    <div class="st-acts">${VISIT[s.id] ? `<a class="btn" href="/visit/${VISIT[s.id]}">ادخله بثلاثة أبعاد</a>` : ''}${VISITS.filter(v => v.site === s.id && v.id !== VISIT[s.id]).map(v => `<a class="btn" href="/visit/${v.id}">${v.n[0]} بثلاثة أبعاد</a>`).join('')}<a class="btn${VISIT[s.id] ? ' ghost' : ''}" href="https://www.google.com/maps/dir/?api=1&amp;destination=${s.lat},${s.lon}&amp;travelmode=driving" target="_blank" rel="noopener">افتح الطريق</a><a class="btn ghost" href="/?ask=${s.id}#at-site-${s.id}" rel="nofollow">اسأل المرشد</a><button class="btn ghost" type="button" data-share>شارك الصفحة</button></div>
     <p class="st-msg" role="status" aria-live="polite"></p>
   </div>
   ${IMG[s.id] ? `<div class="st-pw"><figure class="st-pic"><img src="/img/${IMG[s.id]}.webp" alt="${esc(CREDIT[s.id]?.alt ?? s.n)}" width="1120" height="630" fetchpriority="high"></figure>${CREDIT[s.id] ? `<p class="st-cr">${esc(CREDIT[s.id].alt)}. الصورة: ${credit(CREDIT[s.id])}، بعد القصّ.</p>` : ''}</div>` : `<figure class="st-pic map">${map(s)}</figure>`}
@@ -84,7 +84,7 @@ function page(s, i) {
 </main>
 ` + foot;
 }
-const VISIT = { ...Object.fromEntries(VISITS.map(v => [v.site, v.id])), citadel: 'theatre' }; // المواقع التي لها زيارة ثلاثية الأبعاد
+const VISIT = { ...Object.fromEntries([...VISITS].reverse().map(v => [v.site, v.id])), citadel: 'theatre' }; // المواقع التي لها زيارة ثلاثية الأبعاد
 function index() {
   const desc = 'ثلاثة وثلاثون موقعاً أردنياً من أم قيس إلى العقبة: حكاية كل موقع، وما تراه فيه، والطريق إليه، ومصادر المعلومات.';
   const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'مواقع الأردن', itemListElement: SITES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.n, url: `${BASE}/sites/${s.id}` })) };

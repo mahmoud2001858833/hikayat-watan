@@ -1,1 +1,1 @@
-{"id": "ajloun", "title": "قلعة عجلون", "streets": [], "places": [{"id": "castle", "n": "قلعة عجلون", "x": 70, "z": 30, "yaw": -1.9, "say": ""}], "quarters": [], "houses": 0, "roads": 0, "brt": false, "km": null, "dir": null, "bus": null}
+{"id": "ajloun", "title": "قلعة عجلون", "streets": [], "places": [{"id": "castle", "n": "قلعة عجلون", "x": 70, "z": -24, "yaw": -1.6, "say": ""}], "quarters": [], "houses": 0, "roads": 0, "brt": false, "km": null, "dir": null, "bus": null}
